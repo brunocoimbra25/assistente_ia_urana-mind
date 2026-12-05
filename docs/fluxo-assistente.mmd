@@ -1,0 +1,49 @@
+%%{init: {"theme":"base", "themeVariables":{"fontFamily":"Arial, sans-serif", "fontSize":"20px"}, "flowchart":{"curve":"linear", "htmlLabels":true}}}%%
+flowchart TD
+    A([Início]) --> G["Olá! Eu sou o assistente_ia_urana-mind, uma IA para ajudar você a conhecer Maués. Pode perguntar por voz ou texto. 😊"]
+    G --> Q["Pessoa pergunta por voz ou digita"]
+    Q --> L{"Já usou as dez perguntas deste período de quatro horas?"}
+    L -- Sim --> LM["Você chegou ao limite de perguntas deste navegador. Poderá perguntar de novo daqui a quatro horas. 😊"] --> Z([Aguardar quatro horas])
+    L -- Não --> H{"Pediu para falar com uma pessoa?"}
+    H -- Sim --> H1["Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use o formulário oficial ou a Ouvidoria Municipal. O prazo de resposta não foi informado. Não envie dados sensíveis por aqui. 😊"] --> H2["Mostra formulário, Ouvidoria, estrutura organizacional e os contatos públicos relacionados ao assunto. Lista de contatos no quadro abaixo. O assistente não envia nem guarda a conversa."] --> H3["Contatos informados: Prefeitura (92) 3542-3311 · SEMED 99238-6072 / executiva 98540-5667 · SEMSA 99406-1040 · SECTUR 98436-4023 · SEJEL 98413-7498 / executivo 98621-1111 · SEGER 99509-9798 / executivo 98160-9708 · Câmara 3542-1605 · CETAM 99115-8482 · ASCOM 98174-3068 · SISPREV 99262-6311. Confirmar números e endereços antes da publicação."] --> Z
+    H -- Não --> C{"Mudou ou corrigiu a pergunta?"}
+    C -- Sim --> C1["Sem problema! Vamos trocar de assunto. O que você quer saber sobre Maués? 😊"] --> Q
+    C -- Não --> U{"A pergunta foi entendida?"}
+    U -- Não --> F{"Qual é o nível da falha consecutiva?"}
+    F -- 1ª --> F1["Não consegui entender sua pergunta. Você pode dizer de outro jeito ou escrever aqui?"] --> Q
+    F -- 2ª --> F2["Posso ajudar com localização, história, cultura, lendas, guaraná ou festividades de Maués. Qual desses assuntos você quer consultar? 😊"] --> Q
+    F -- 3ª --> F3["Não consegui entender depois de três tentativas. Você pode procurar a Prefeitura pelo formulário oficial ou pela Ouvidoria Municipal. O prazo de resposta não foi informado. 😊"] --> H2
+    U -- Sim --> AM{"A pergunta está ambígua?"}
+    AM -- Sim --> AM1["Você quer saber sobre a história de Maués ou sobre a história do guaraná na cidade? 😊"] --> AM2["Pessoa escolhe uma das opções"] --> SCOPE
+    AM -- Não --> SCOPE{"A pergunta trata de Maués e está no escopo?"}
+    SCOPE -- Não --> OUT["Posso ajudar com informações sobre Maués, mas esse assunto está fora do que consigo responder. Quer perguntar sobre a história, a cultura ou as festas da cidade? 😊"] --> NEXT{"Quer fazer outra pergunta?"}
+    SCOPE -- Sim --> SEARCH["Vou buscar fontes para conferir essa informação. 🔎"]
+    SEARCH --> ONLINE{"A busca na web está disponível?"}
+    ONLINE -- Não --> ERR["Não consegui acessar a busca agora. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊"] --> NEXT
+    ONLINE -- Sim --> SRC{"Encontrei fonte adequada?"}
+    SRC -- Não --> NOSRC["Não encontrei uma fonte adequada para confirmar isso. Quer tentar outra pergunta sobre Maués? 😊"] --> NEXT
+    SRC -- Sim --> ANS["Sobre [tema]: [resposta em palavras próprias]. Fontes: [nome e link das fontes]. Texto equivalente visível, voz e animação; português simples. Meta: áudio inicia em até 5 s em 90% de 20 perguntas de teste."]
+    ANS --> REF{"Pediu a fonte ou uma explicação?"}
+    REF -- Sim --> REF1["Usei esta fonte para responder: [nome e link]. Quer que eu explique mais algum ponto? 😊"] --> NEXT
+    REF -- Não --> NEXT
+    NEXT -- Sim --> Q
+    NEXT -- Não --> BYE["Foi bom ajudar você a conhecer um pouco mais de Maués! Até logo! 👋"] --> END([Fim])
+
+    PRIV["Não pedir dados sensíveis nem guardar dados pessoais ou histórico. O contador temporário guarda somente a contagem e expira após quatro horas."]
+    SENS["Saúde, direito e finanças: não dar aconselhamento nem enviar dados pessoais. Orientar a procurar o serviço ou profissional adequado."]
+
+    classDef principal fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B1B1B;
+    classDef decisao fill:#FFF8E1,stroke:#F9A825,stroke-width:2px,color:#1B1B1B;
+    classDef alternativo fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#1B1B1B;
+    classDef falha fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#1B1B1B;
+    classDef handoff fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#1B1B1B;
+    classDef regra fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#1B1B1B;
+    classDef terminal fill:#ECEFF1,stroke:#455A64,stroke-width:2px,color:#1B1B1B;
+
+    class G,Q,SEARCH,ANS,BYE principal;
+    class L,H,C,U,AM,SCOPE,ONLINE,SRC,REF,NEXT,F decisao;
+    class C1,AM1,AM2,REF1 alternativo;
+    class LM,F1,F2,ERR,NOSRC,OUT falha;
+    class H1,H2,H3,F3 handoff;
+    class PRIV,SENS regra;
+    class A,Z,END terminal;
