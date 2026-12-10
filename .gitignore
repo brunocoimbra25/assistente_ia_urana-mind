@@ -1,0 +1,41 @@
+# Segredos e configuracao local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Dependencias e cache
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Indice vetorial e modelos locais
+assistente/indice/
+assistente/**/indice/
+
+# Bancos locais gerados (incluindo qualquer banco que possa conter dados reais)
+*.db
+*.sqlite
+*.sqlite3
+
+# Dados reais ou privados: manter esses nomes para identificar arquivos que nao devem ir ao Git
+dados_reais/
+**/dados_reais/
+**/*dados_reais*
+**/*dados_pessoais*
+*_real.csv
+*_real.xlsx
+*_real.json
+*_real.pdf
+*-real.csv
+*-real.xlsx
+*-real.json
+*-real.pdf
+*_privado.csv
+*_privado.xlsx
+*_privado.json
+*_privado.pdf
