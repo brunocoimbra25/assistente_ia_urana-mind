@@ -12,6 +12,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from assistente.backend.mock_api import router as mock_api_router
@@ -132,3 +133,11 @@ async def chat(request: ChatRequest) -> ChatResponse:
             state.current_topic = None
             state.last_sources.clear()
         return _response(session_id, state, result)
+
+
+# A interface e a API são servidas pelo mesmo processo local.
+app.mount(
+    "/",
+    StaticFiles(directory=PROJECT_DIR / "assistente" / "frontend", html=True),
+    name="frontend",
+)

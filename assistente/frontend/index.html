@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d4e45">
+    <meta name="description" content="Assistente de IA para conhecer Maués, Amazonas.">
+    <title>Urana Mind — Maués</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Urana Mind, início">
+          <span class="brand-mark" aria-hidden="true">u</span>
+          <span><strong>urana mind</strong><small>seu guia por Maués</small></span>
+        </a>
+        <span class="local-badge"><span class="status-dot"></span> Assistente local</span>
+      </header>
+
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="mascot" aria-hidden="true">
+          <div class="sun"></div><div class="river"></div>
+          <span class="leaf leaf-one"></span><span class="leaf leaf-two"></span>
+          <span class="mascot-face"><i></i><i></i><b></b></span>
+        </div>
+        <div class="welcome-copy">
+          <p class="eyebrow">UM OLHAR SOBRE O NOSSO LUGAR</p>
+          <h1 id="welcome-title">Oi! Vamos conhecer <em>Maués?</em></h1>
+          <p>Sou o assistente_ia_urana-mind, uma IA acolhedora para ajudar você a descobrir mais sobre a cidade. 😊</p>
+          <p class="disclosure">As respostas são preparadas neste computador. Não envie dados pessoais.</p>
+        </div>
+      </section>
+
+      <section class="chat-card" aria-label="Conversa com o assistente">
+        <div class="chat-heading">
+          <div><span class="live-dot"></span><strong>Conversa</strong></div>
+          <span id="remaining" class="remaining">10 perguntas disponíveis</span>
+        </div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+          <article class="message assistant-message">
+            <span class="message-avatar" aria-hidden="true">u</span>
+            <div class="bubble-wrap"><span class="speaker">Urana Mind <span>· IA</span></span>
+              <div class="bubble">Pode perguntar sobre a história, cultura, guaraná e outros temas de Maués. Por enquanto, digite sua pergunta. 😊</div>
+            </div>
+          </article>
+        </div>
+        <div id="typing" class="typing" hidden><span></span><span></span><span></span><span>Estou preparando a resposta…</span></div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question">Digite sua pergunta sobre Maués</label>
+          <textarea id="question" rows="1" maxlength="2000" placeholder="Escreva sua pergunta sobre Maués…" required></textarea>
+          <button id="send" class="send-button" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-6-8-2Zm8 2 4-5"/></svg>
+          </button>
+        </form>
+        <div class="composer-foot"><span><span aria-hidden="true">⌨</span> Respondo em texto</span><span id="char-count">0 / 2000</span></div>
+      </section>
+
+      <section class="quick-area" aria-label="Sugestões de perguntas">
+        <span class="quick-label">Pode começar por aqui</span>
+        <div class="quick-prompts">
+          <button type="button" data-question="Que temas o assistente cobre?">O que posso perguntar?</button>
+          <button type="button" data-question="O que você sabe sobre o guaraná de Maués?">Guaraná de Maués</button>
+          <button type="button" data-question="Quais são as fontes de informação?">Fontes consultadas</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Feito para ajudar você a conhecer Maués. <span aria-hidden="true">🌿</span></p>
+        <button id="help-button" type="button" class="text-button">Preciso de ajuda</button>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
