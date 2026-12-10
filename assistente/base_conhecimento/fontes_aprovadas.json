@@ -1,0 +1,4 @@
+{
+  "descricao": "Cadastre aqui somente fontes públicas revisadas. Uma fonte sem URL e status aprovada não será enviada ao LLM.",
+  "fontes": []
+}

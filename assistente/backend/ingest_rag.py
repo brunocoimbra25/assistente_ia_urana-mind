@@ -21,6 +21,7 @@ from pypdf import PdfReader
 
 ASSISTENTE_DIR = Path(__file__).resolve().parents[1]
 BASE_DIR = ASSISTENTE_DIR / "base_conhecimento"
+SOURCE_REGISTRY = BASE_DIR / "fontes_aprovadas.json"
 INDEX_DIR = ASSISTENTE_DIR / "indice"
 COLLECTION_NAME = "maues_conhecimento"
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
@@ -221,8 +222,36 @@ def chunk_id(chunk: Chunk) -> str:
     return hashlib.sha256(identity).hexdigest()
 
 
+def load_approved_sources() -> dict[str, dict[str, str]]:
+    """Carrega somente fontes explicitamente aprovadas, com URL pública."""
+    if not SOURCE_REGISTRY.is_file():
+        return {}
+    try:
+        data = json.loads(SOURCE_REGISTRY.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError("Não foi possível ler fontes_aprovadas.json.") from error
+    approved: dict[str, dict[str, str]] = {}
+    for item in data.get("fontes", []):
+        if not isinstance(item, dict):
+            continue
+        path = str(item.get("caminho") or "").strip()
+        url = str(item.get("url") or "").strip()
+        status = str(item.get("status") or "").strip().casefold()
+        if (
+            path
+            and url.startswith(("https://", "http://"))
+            and status == "aprovada"
+        ):
+            approved[path.replace("\\", "/")] = {
+                "url": url,
+                "data_fonte": str(item.get("data_fonte") or "").strip(),
+            }
+    return approved
+
+
 def main() -> None:
     chunks, file_count = collect_chunks()
+    approved_sources = load_approved_sources()
     imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     client = chromadb.PersistentClient(path=str(INDEX_DIR))
     existing = {
@@ -253,7 +282,17 @@ def main() -> None:
                     "source_type": chunk.source_type,
                     "part": chunk.part,
                     "status": chunk.status,
-                    "source_url": "",
+                    "source_status": (
+                        "aprovada"
+                        if chunk.source_path in approved_sources
+                        else "pendente_aprovacao"
+                    ),
+                    "source_url": approved_sources.get(chunk.source_path, {}).get(
+                        "url", ""
+                    ),
+                    "source_date": approved_sources.get(
+                        chunk.source_path, {}
+                    ).get("data_fonte", ""),
                     "imported_at": imported_at,
                 }
                 for chunk in batch
@@ -264,7 +303,7 @@ def main() -> None:
     print(f"Trechos indexados: {collection.count()}")
     print(f"Índice local: {INDEX_DIR}")
     print(f"Coleção: {COLLECTION_NAME}")
-    print("URLs originais não disponíveis foram mantidas vazias.")
+    print(f"Fontes aprovadas com URL: {len(approved_sources)}")
 
 
 if __name__ == "__main__":
