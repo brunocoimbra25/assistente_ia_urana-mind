@@ -1,0 +1,95 @@
+# Como rodar o assistente localmente
+
+Use o Windows PowerShell na pasta raiz do repositório. Mantenha o Ollama, o Whisper.cpp, o backend, os arquivos e o índice no mesmo computador.
+
+## 1. Prepare o ambiente Python
+
+Confira o Python instalado e crie um ambiente virtual:
+
+```powershell
+python --version
+python -m venv assistente\.venv
+.\assistente\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\assistente\.venv\Scripts\python.exe -m pip install -r assistente\backend\requirements.txt
+```
+
+Crie o arquivo local de configuração sem sobrescrever um `.env` existente:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Mantenha os caminhos locais de `WHISPER_CLI_PATH` e `WHISPER_MODEL_PATH` conforme o exemplo. Não preencha nem use uma chave externa para esta demonstração.
+
+## 2. Baixe os modelos do Ollama
+
+Instale o Ollama pelo [site oficial](https://ollama.com/download) se ele ainda não estiver instalado. Abra um novo PowerShell e confira os modelos:
+
+```powershell
+ollama list
+ollama pull qwen3.5:2b
+ollama pull nomic-embed-text-v2-moe
+ollama list
+```
+
+Se o serviço local não estiver disponível, inicie `ollama serve` em outro PowerShell e mantenha essa janela aberta. Não substitua o Ollama por uma API de nuvem.
+
+## 3. Instale o Whisper.cpp e o modelo de voz
+
+Baixe o pacote Windows x64 do release do Whisper.cpp usado neste projeto e o modelo multilíngue `base`. Guarde os arquivos em `assistente/local/whisper/`, que o Git ignora:
+
+```powershell
+$whisperDir = Join-Path $PWD 'assistente\local\whisper'
+New-Item -ItemType Directory -Force -Path $whisperDir | Out-Null
+$archive = Join-Path $whisperDir 'whisper-bin-x64.zip'
+Invoke-WebRequest 'https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip' -OutFile $archive
+Expand-Archive -LiteralPath $archive -DestinationPath $whisperDir -Force
+$modelDir = Join-Path $whisperDir 'models'
+New-Item -ItemType Directory -Force -Path $modelDir | Out-Null
+$model = Join-Path $modelDir 'ggml-base.bin'
+Invoke-WebRequest 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin' -OutFile $model
+$expectedSha1 = '465707469ff3a37a2b9b8d8f89f2f99de7299dac'
+$actualSha1 = (Get-FileHash -LiteralPath $model -Algorithm SHA1).Hash.ToLowerInvariant()
+if ($actualSha1 -ne $expectedSha1) { throw 'O hash do modelo não confere; baixe-o novamente.' }
+Remove-Item -LiteralPath $archive -Force
+& (Join-Path $whisperDir 'Release\whisper-cli.exe') --version
+```
+
+O hash usado para conferir o modelo é o publicado no repositório do Whisper.cpp. [Consulte os modelos e hashes oficiais](https://github.com/ggml-org/whisper.cpp/blob/master/models/README.md). O arquivo de voz fica local e não deve ser enviado ao GitHub.
+
+## 4. Gere o índice do RAG
+
+Confirme que os dois modelos do Ollama estão acessíveis e gere o índice local:
+
+```powershell
+ollama list
+.\assistente\.venv\Scripts\python.exe -m assistente.backend.ingest_rag
+```
+
+O script recria a coleção local do Chroma. Execute-o novamente depois de alterar as fontes. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` está sem fontes aprovadas; por isso, o RAG não usa os trechos atuais para responder fatos sobre Maués até que fontes públicas sejam revisadas, recebam URL e data e sejam aprovadas.
+
+## 5. Inicie o backend e abra o site
+
+Inicie o FastAPI no computador local:
+
+```powershell
+.\assistente\.venv\Scripts\python.exe -m uvicorn assistente.backend.app:app --host 127.0.0.1 --port 8000
+```
+
+Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la.
+
+## 6. Execute os testes fictícios
+
+Abra outro PowerShell na raiz do repositório e rode:
+
+```powershell
+.\assistente\.venv\Scripts\python.exe -m unittest discover -s assistente\testes -v
+```
+
+Os testes usam registros e fontes fictícios. Eles não chamam APIs externas, não usam suas gravações e não dependem do Ollama para passar.
+
+## Cuidados
+
+- Não exponha as portas do FastAPI ou do Ollama à Internet.
+- Não adicione `.env`, bancos reais, arquivos privados, executáveis ou modelos ao Git.
+- A gravação é enviada somente ao backend local, transcrita com Whisper.cpp e removida do arquivo temporário ao final do processamento.

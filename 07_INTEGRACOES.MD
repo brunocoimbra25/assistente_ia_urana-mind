@@ -239,7 +239,7 @@ Resposta interna de ingestão, não exibida como conteúdo factual:
 }
 ~~~
 
-O esquema de metadados e a quantidade de trechos ainda serão implementados. URL original e data sem informação disponível permanecem vazias, sem valores inventados.
+O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Na última geração foram criados 19 trechos. O registro de fontes aprovadas está vazio; por isso, nenhum trecho atual é enviado ao LLM. URL e data ficam vazias enquanto não forem confirmadas.
 
 ## Plano B quando falhar
 
@@ -248,7 +248,7 @@ Como não existe atendente humano nem transferência automática, handoff signif
 | Falha | Tratamento | Fala do assistente |
 |---|---|---|
 | Ollama fora do ar | Verificar disponibilidade local uma vez. Não substituir por API de nuvem. Permitir nova tentativa; se continuar indisponível, oferecer canais públicos. | “Não consegui processar sua pergunta agora. Tente de novo daqui a pouco. Se precisar falar com um órgão municipal, posso mostrar os canais públicos. 😊” |
-| Ollama lento ou timeout | Mostrar espera enquanto processa. Ao atingir timeout ainda A PREENCHER, interromper sem salvar a pergunta e oferecer nova tentativa e canais públicos. | “Ainda estou tentando preparar a resposta. Se demorar, tente novamente daqui a pouco. 😊” |
+| Ollama lento ou timeout | Mostrar o indicador de espera. O cliente local encerra a chamada após 180 segundos; ao falhar, aplicar o fallback e oferecer nova tentativa e canais públicos. | “Ainda estou tentando preparar a resposta. Se demorar, tente novamente daqui a pouco. 😊” |
 | Erro HTTP 4xx | Conferir endereço, formato, modelo e conteúdo obrigatório; não repetir sem corrigir a requisição. | “Não consegui enviar essa consulta no formato esperado. Revise a pergunta ou tente escrever de outro jeito. 😊” |
 | Erro HTTP 5xx | Fazer no máximo uma nova tentativa local. Se falhar novamente, informar indisponibilidade. | “Tive um problema no serviço e a nova tentativa não funcionou. Tente novamente mais tarde. 😊” |
 | Erro HTTP 429 | Aguardar o intervalo indicado pela resposta, se houver, e fazer uma tentativa posterior; se falhar, sugerir nova tentativa mais tarde. | “O serviço está recebendo muitas solicitações agora. Vou aguardar um pouco; você também pode tentar de novo daqui a pouco. 😊” |
@@ -260,7 +260,7 @@ Como não existe atendente humano nem transferência automática, handoff signif
 | API externa indisponível | Nenhuma API externa está aprovada para receber perguntas. No teste, a rota mock é local; futura fonte externa deve falhar sem enviar dados do usuário. | “A fonte não está disponível agora. Não enviei sua pergunta para outro serviço. Tente novamente mais tarde. 😊” |
 | Índice Chroma ausente ou incompatível | Não responder somente com o LLM. Informar que a base não está pronta e reconstruir o índice a partir de arquivos revisados. | “A base de consulta ainda não está pronta. Não consegui confirmar essa informação agora. 😊” |
 
-O limite de uma tentativa adicional para erros 5xx/429 é uma política proposta para evitar repetição indefinida; precisa ser implementada e observada na etapa de código. Timeout, tamanho máximo de entrada e comportamento detalhado do navegador permanecem A PREENCHER até medição e implementação.
+O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. As chamadas da API usam timeout padrão de 5 segundos. O chat limita a entrada a 2.000 caracteres. O endpoint de voz limita o arquivo a 15 MiB e o Whisper tem timeout padrão de 45 segundos; a interface encerra a gravação após 20 segundos. Esses valores foram verificados no código, mas ainda não foram medidos em computadores diferentes.
 
 ## Segurança e privacidade
 
@@ -270,23 +270,26 @@ O limite de uma tentativa adicional para erros 5xx/429 é uma política proposta
 - Envie ao Ollama local somente a pergunta necessária, instruções e trechos necessários à resposta. Não encaminhe pergunta, áudio, histórico ou dados pessoais a serviços externos.
 - Importe conteúdo público a partir de endereços aprovados e salve título, URL original e data de importação localmente. Não inclua perguntas ou histórico nessa importação.
 - Não registre corpo das perguntas, conteúdo da conversa ou dados pessoais em logs. O contador temporário guarda somente a quantidade pelo período descrito em 02_REQUISITOS.MD.
-- O limite máximo de caracteres/tokens por entrada permanece A PREENCHER; definir antes da implementação para reduzir abuso e consumo de memória.
+- Limite a pergunta a 2.000 caracteres, a gravação feita pela interface a 20 segundos e o arquivo enviado ao endpoint a 15 MiB. O arquivo WAV é temporário e o processo local o remove ao terminar.
 - Na demonstração, mantenha site, FastAPI, Ollama, banco, arquivos e índice no mesmo computador. Não exponha Ollama ou FastAPI à Internet.
 
 ## Status da implementação
 
 | Integração | Status | Observação |
 |---|---|---|
-| Site → Assistente /chat | Planejada | Interface e endpoint de chat ainda não implementados. |
-| Assistente → Ollama /api/chat | Planejada | Ollama e cliente ainda precisam ser verificados no computador. |
-| Ingestão → Ollama /api/embed | Planejada | Script e modelo de embeddings ainda não implementados. |
-| RAG → Chroma | Planejada | Índice local ainda não criado; arquivos de origem estão preparados. |
-| Roteador → SQLite | Simulada | Banco local fictício e seed foram criados; conector de leitura não implementado. |
-| Roteador → API mock | Simulada | Código da rota /api/v1/temas foi preparado; serviço não foi executado nem verificado. |
-| Roteador → CSV | Simulada | CSV preparado com dados pendentes; conector não implementado. |
-| Ingestor → PDF | Simulada | PDF demonstrativo foi criado; leitura e indexação não implementadas. |
-| Ingestor → FAQ | Simulada | FAQ preparado; leitura e indexação não implementadas. |
-| Fontes públicas reais | Planejada | Selecionar e importar fontes com URL e data após revisão; sem sincronização em tempo real. |
-| Sistema municipal real | Planejada | Depende de autorização, acesso, tempo e nova revisão de privacidade. |
+| Site → Assistente /chat | Testada | Interface responsiva e endpoint FastAPI conectados; contrato e fluxo de ajuda verificados com cliente ASGI e dados fictícios. O navegador e a conversa completa com modelo ainda precisam de teste manual. |
+| Microfone local → Assistente /transcribe → Whisper.cpp | Testada | Whisper.cpp v1.9.6 e modelo multilíngue base instalados localmente. Endpoint testado com fala sintética; permissão de microfone e fala real em português ainda precisam de teste manual. |
+| Resposta do assistente → voz do navegador | Simulada | Botão usa a síntese de fala disponível no navegador; funcionamento depende das vozes instaladas e ainda não foi validado em diferentes navegadores. |
+| Assistente → Ollama /api/chat | Testada | Ollama e modelo local instalados e acessíveis. A chamada real foi tentada; sem fontes aprovadas, respostas factuais ficam bloqueadas pelo fallback. |
+| Ingestão → Ollama /api/embed | Testada | Script gerou embeddings locais e criou 19 trechos no índice. |
+| RAG → Chroma | Testada | Índice local criado; recuperação real não retorna conteúdo enquanto não houver fontes aprovadas. Testes de recuperação usam índice Chroma efêmero e embeddings fictícios. |
+| Roteador → SQLite | Testada | Conector de somente leitura verificado com registro fictício. |
+| Roteador → API mock | Testada | Rota local e conector verificados; testes cobrem sucesso, 404 e 5xx com respostas simuladas. |
+| Roteador → CSV | Testada | Conector verificado com dados fictícios. |
+| Ingestor → PDF | Testada | Extração de texto verificada no PDF de demonstração; teste de recuperação usa conteúdo fictício. |
+| Ingestor → FAQ | Testada | Leitura e recuperação verificadas com FAQ fictícia. |
+| Suite de testes | Testada | 14 testes passaram com `python -m unittest discover -s assistente\testes -v`; sem chamadas a serviços externos. |
+| Fontes públicas reais | Planejada | `fontes_aprovadas.json` está vazio. Selecionar, revisar e aprovar fontes com URL e data antes de responder fatos; sem sincronização em tempo real. |
+| API externa ou sistema municipal real | Planejada | Nenhum serviço real está conectado. Depende de autorização, acesso e nova revisão de privacidade. |
 
-Nenhuma integração está declarada como testada ou em produção neste estágio.
+Estado atualizado em 10/12/2026. Nenhuma integração está em produção. A validação do microfone em navegador e a revisão de fontes públicas continuam pendentes.
