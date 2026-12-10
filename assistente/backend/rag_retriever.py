@@ -55,7 +55,7 @@ class ChromaRetriever:
         self.index_dir = Path(index_dir)
         self.collection_name = collection_name
 
-    def retrieve(self, question: str, *, limit: int = 4) -> list[RetrievedChunk]:
+    def retrieve(self, question: str, *, limit: int = 2) -> list[RetrievedChunk]:
         if not self.index_dir.is_dir():
             raise RagUnavailable("Índice local do RAG ainda não foi criado.")
         try:

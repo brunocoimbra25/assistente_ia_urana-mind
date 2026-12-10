@@ -9,8 +9,9 @@ import tempfile
 import unittest
 import urllib.error
 import uuid
+from datetime import timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import chromadb
 from fastapi.testclient import TestClient
@@ -26,7 +27,7 @@ from assistente.backend.conectores import (
 from assistente.backend.ingest_rag import read_markdown, read_pdf
 from assistente.backend.llm_client import OllamaClientError
 from assistente.backend.rag_retriever import ChromaRetriever, RetrievedChunk
-from assistente.backend.roteador import AssistantRouter, ConversationState
+from assistente.backend.roteador import AssistantRouter, ChatResult, ConversationState
 
 
 class FakeResponse:
@@ -117,6 +118,105 @@ def make_router(
 
 
 class SourceSuccessTests(unittest.TestCase):
+    def test_oito_fontes_oficiais_marcadas_e_presentes_na_base(self):
+        approved = ingest_rag.load_approved_sources()
+        self.assertEqual(len(approved), 8)
+        for relative_path, metadata in approved.items():
+            with self.subTest(source=relative_path):
+                self.assertTrue((ingest_rag.BASE_DIR / relative_path).is_file())
+                self.assertTrue(metadata["url"].startswith("https://"))
+                self.assertTrue(metadata["data_fonte"])
+        chunks, _ = ingest_rag.collect_chunks()
+        approved_chunks = [chunk for chunk in chunks if chunk.source_path in approved]
+        self.assertGreaterEqual(len(approved_chunks), 8)
+        self.assertTrue(any("61.204" in chunk.text for chunk in approved_chunks))
+        self.assertTrue(any("20,745" in chunk.text for chunk in approved_chunks))
+
+    def test_extrai_tonelagem_apenas_de_frase_estadual_com_ano(self):
+        amount, year = AssistantRouter._extract_statewide_tonnage(
+            "A produção total do Amazonas foi de 904 toneladas e R$ 41,139 "
+            "milhões em valor de produção em 2025. Esses números são estaduais."
+        )
+        self.assertEqual((amount, year), ("904", "2025"))
+
+    def test_extracao_de_tonelagem_recusa_fonte_sem_escopo_estadual(self):
+        amount, year = AssistantRouter._extract_statewide_tonnage(
+            "Maués produziu 904 toneladas em 2025."
+        )
+        self.assertEqual((amount, year), (None, None))
+
+    def test_pergunta_sobre_narrativas_culturais_nao_vira_fato_historico(self):
+        fake_text = (
+            "O documento registra narrativas distintas sobre a origem do fruto. "
+            "As narrativas têm origens e versões diferentes."
+        )
+        approved = {
+            "faq/fontes/sema_mitos_cultura.md": {
+                "url": "https://example.invalid/narrativas",
+                "data_fonte": "2025 (fictício)",
+            }
+        }
+        with patch(
+            "assistente.backend.roteador.load_approved_sources", return_value=approved
+        ), patch(
+            "assistente.backend.roteador.Path.read_text", return_value=fake_text
+        ):
+            result = asyncio.run(
+                make_router().handle(
+                    "Cereçaporanga e Onhiámuáçabe são a mesma narrativa?"
+                )
+            )
+        self.assertIn("narrativas distintas", result.texto)
+        self.assertIn("example.invalid/narrativas", result.fontes[0]["url"])
+
+    def test_pergunta_sobre_lenda_e_mito_sateremaw_usa_resposta_fundamentada(self):
+        fake_text = (
+            "O plano registra narrativas distintas sobre o fruto. "
+            "As narrativas têm origens e versões diferentes."
+        )
+        approved = {
+            "faq/fontes/sema_mitos_cultura.md": {
+                "url": "https://example.invalid/narrativas",
+                "data_fonte": "2025 (fictício)",
+            }
+        }
+        with patch(
+            "assistente.backend.roteador.load_approved_sources", return_value=approved
+        ), patch(
+            "assistente.backend.roteador.Path.read_text", return_value=fake_text
+        ):
+            result = asyncio.run(
+                make_router().handle(
+                    "A lenda de Cereçaporanga e o mito Sateré-Mawé são a mesma narrativa?"
+                )
+            )
+        self.assertIn("narrativas distintas", result.texto)
+        self.assertIn("example.invalid/narrativas", result.fontes[0]["url"])
+
+    def test_pergunta_data_futura_respeita_data_movel_e_fonte_ficticia(self):
+        fake_text = (
+            "A Festa do Guaraná tem data móvel. "
+            "Este arquivo não confirma a programação de 2026 ou de anos futuros."
+        )
+        approved = {
+            "faq/fontes/amazonastur_eventos.md": {
+                "url": "https://example.invalid/eventos",
+                "data_fonte": "2025 (fictício)",
+            }
+        }
+        with patch(
+            "assistente.backend.roteador.load_approved_sources", return_value=approved
+        ), patch(
+            "assistente.backend.roteador.Path.read_text", return_value=fake_text
+        ):
+            result = asyncio.run(
+                make_router().handle(
+                    "O que posso saber sobre a Festa do Guaraná e suas datas?"
+                )
+            )
+        self.assertIn("data móvel", result.texto)
+        self.assertIn("example.invalid/eventos", result.fontes[0]["url"])
+
     def test_sucesso_fonte_banco_sqlite(self):
         with tempfile.TemporaryDirectory() as temp:
             database = Path(temp) / "banco_teste.db"
@@ -271,6 +371,12 @@ class SourceSuccessTests(unittest.TestCase):
 
 
 class FailureAndFallbackTests(unittest.TestCase):
+    def test_contexto_vazio_nao_vira_resposta_factual(self):
+        router = make_router(chunks=[])
+        result = asyncio.run(router.handle("Qual é a história de Maués?"))
+        self.assertEqual(result.intent, "contexto_insuficiente")
+        self.assertIn("não consegui entender ou confirmar", result.texto.casefold())
+
     def test_tema_inexistente_404_na_api_nao_vira_resposta(self):
         connector = ApiConnector(url="https://example.invalid/api-ficticia")
         error = urllib.error.HTTPError(
@@ -326,20 +432,21 @@ class FailureAndFallbackTests(unittest.TestCase):
     def test_assunto_fora_do_escopo(self):
         result = asyncio.run(make_router().handle("Me indique um remédio."))
         self.assertEqual(result.intent, "fora_do_escopo")
-        self.assertIn("não posso orientar", result.texto.casefold())
+        self.assertIn("fora do que consigo responder", result.texto.casefold())
 
     def test_pergunta_ambigua_oferece_opcoes(self):
-        state = ConversationState(consecutive_failures=1)
+        state = ConversationState()
         result = asyncio.run(make_router().handle("Qual é a história?", state))
         self.assertEqual(result.intent, "ambiguidade")
-        self.assertIn("localização, história, cultura", result.texto)
+        self.assertIn("história de Maués ou", result.texto)
+        self.assertEqual(state.consecutive_failures, 0)
 
     def test_tres_falhas_consecutivas_levam_a_canais_publicos(self):
         router = make_router()
         state = ConversationState()
-        asyncio.run(router.handle("Qual é a história?", state))
-        asyncio.run(router.handle("Qual é a história?", state))
-        result = asyncio.run(router.handle("Qual é a história?", state))
+        asyncio.run(router.handle("???", state))
+        asyncio.run(router.handle("???", state))
+        result = asyncio.run(router.handle("???", state))
         self.assertTrue(result.handoff)
         self.assertEqual(result.intent, "falar_com_humano")
         self.assertNotIn("Qual é a história", result.resumo)
@@ -376,6 +483,73 @@ class FailureAndFallbackTests(unittest.TestCase):
         self.assertEqual(response.json(), {"texto": "fala fictícia"})
         self.assertEqual(transcriber.call_count, 1)
         self.assertEqual(invalid.status_code, 422)
+
+
+class PrivacyAndRequirementTests(unittest.TestCase):
+    def test_endpoint_chat_recebe_texto_e_devolve_resposta_e_fontes(self):
+        expected = ChatResult(
+            texto="Resposta fictícia. 😊",
+            fontes=[{"titulo": "Fonte de teste", "url": "https://example.invalid"}],
+            intent="consultar_informacao_maues",
+        )
+        session_id = uuid.uuid4()
+        async def fake_handle(_message, state):
+            state.questions_used += 1
+            return expected
+
+        with TestClient(app) as client, patch(
+            "assistente.backend.app.assistant_router.handle",
+            new=AsyncMock(side_effect=fake_handle),
+        ) as handler:
+            response = client.post(
+                "/chat",
+                json={"mensagem": "Pergunta fictícia", "sessao_id": str(session_id)},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["texto"], expected.texto)
+        self.assertEqual(response.json()["fontes"], expected.fontes)
+        self.assertEqual(response.json()["perguntas_restantes"], 9)
+        self.assertEqual(handler.await_count, 1)
+
+    def test_nao_armazena_texto_sensivel_no_estado_da_conversa(self):
+        state = ConversationState()
+        private_example = "000.000.000-00"
+        result = asyncio.run(
+            make_router().handle(f"Meu CPF fictício é {private_example}", state)
+        )
+        self.assertTrue(result.texto)
+        self.assertNotIn(private_example, repr(state))
+        self.assertFalse(hasattr(state, "messages"))
+        self.assertFalse(hasattr(state, "history"))
+
+    def test_limite_dez_perguntas_e_reinicio_após_quatro_horas(self):
+        router = make_router()
+        state = ConversationState()
+        for _ in range(10):
+            asyncio.run(router.handle("Olá", state))
+        self.assertEqual(state.questions_used, 10)
+        blocked = asyncio.run(router.handle("Olá", state))
+        self.assertEqual(blocked.intent, "consultar_limite_perguntas")
+        self.assertIn("quatro horas", blocked.texto)
+        self.assertEqual(state.questions_used, 10)
+        state.refresh_window(state.window_started_at + timedelta(hours=4))
+        self.assertEqual(state.questions_used, 0)
+        accepted = asyncio.run(router.handle("Olá", state))
+        self.assertEqual(accepted.intent, "saudacao")
+        self.assertEqual(state.questions_used, 1)
+
+    def test_recusa_as_tres_categorias_de_aconselhamento(self):
+        router = make_router()
+        questions = (
+            "Qual remédio devo tomar?",
+            "Posso processar alguém por isso?",
+            "Devo fazer um investimento?",
+        )
+        for question in questions:
+            with self.subTest(question=question):
+                result = asyncio.run(router.handle(question))
+                self.assertEqual(result.intent, "fora_do_escopo")
+                self.assertIn("fora do que consigo responder", result.texto.casefold())
 
 
 if __name__ == "__main__":

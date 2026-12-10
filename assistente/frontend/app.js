@@ -8,18 +8,29 @@ const charCount = document.querySelector("#char-count");
 const toast = document.querySelector("#toast");
 const recordButton = document.querySelector("#record");
 const voiceStatus = document.querySelector("#voice-status");
+const mascot = document.querySelector(".mascot");
 
 const SESSION_KEY = "urana_session_id";
 let toastTimer;
 let recording = null;
 
 function sessionId() {
-  let id = sessionStorage.getItem(SESSION_KEY);
+  let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
     id = crypto.randomUUID();
-    sessionStorage.setItem(SESSION_KEY, id);
+    localStorage.setItem(SESSION_KEY, id);
   }
   return id;
+}
+
+function setMascotState(state) {
+  mascot.dataset.state = state;
+  mascot.setAttribute("aria-label", {
+    idle: "Urana Mind está pronta",
+    listening: "Urana Mind está ouvindo",
+    thinking: "Urana Mind está preparando a resposta",
+    speaking: "Urana Mind está falando",
+  }[state] || "Urana Mind está pronta");
 }
 
 function showToast(message) {
@@ -62,6 +73,20 @@ function addMessage(text, who, sources = []) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "pt-BR";
+      const localVoice = window.speechSynthesis.getVoices().find(
+        (voice) => voice.localService && voice.lang.toLowerCase().startsWith("pt-br"),
+      );
+      if (!localVoice) {
+        showToast("Não encontrei uma voz em português instalada neste navegador. O texto continua disponível.");
+        return;
+      }
+      utterance.voice = localVoice;
+      utterance.onstart = () => setMascotState("speaking");
+      utterance.onend = () => setMascotState("idle");
+      utterance.onerror = () => {
+        setMascotState("idle");
+        showToast("Não consegui reproduzir a voz local. Você pode ler o texto da resposta.");
+      };
       window.speechSynthesis.speak(utterance);
     });
     wrap.append(speak);
@@ -85,6 +110,9 @@ function addMessage(text, who, sources = []) {
       } else {
         list.append(document.createTextNode(title));
       }
+      if (source.data) {
+        list.append(document.createTextNode(` (${source.data})`));
+      }
     });
     wrap.append(list);
   }
@@ -102,6 +130,7 @@ async function submitQuestion(question) {
   charCount.textContent = "0 / 2000";
   sendButton.disabled = true;
   typing.hidden = false;
+  setMascotState("thinking");
   messages.scrollTop = messages.scrollHeight;
   try {
     const response = await fetch("/chat", {
@@ -111,7 +140,7 @@ async function submitQuestion(question) {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const result = await response.json();
-    if (result.sessao_id) sessionStorage.setItem(SESSION_KEY, result.sessao_id);
+    if (result.sessao_id) localStorage.setItem(SESSION_KEY, result.sessao_id);
     addMessage(result.texto || "Não consegui preparar uma resposta agora.", "assistant", result.fontes || []);
     const count = Number.isInteger(result.perguntas_restantes) ? result.perguntas_restantes : null;
     if (count !== null) remaining.textContent = `${count} ${count === 1 ? "pergunta disponível" : "perguntas disponíveis"}`;
@@ -121,6 +150,7 @@ async function submitQuestion(question) {
   } finally {
     typing.hidden = true;
     sendButton.disabled = false;
+    setMascotState("idle");
     input.focus();
   }
 }
@@ -219,6 +249,7 @@ async function finishRecording() {
   await current.context.close();
   recordButton.setAttribute("aria-pressed", "false");
   recordButton.classList.remove("recording");
+  setMascotState("thinking");
   recordButton.disabled = true;
   recordButton.title = "Transcrevendo no computador…";
   voiceStatus.textContent = "Transcrevendo localmente…";
@@ -239,6 +270,7 @@ async function finishRecording() {
   } finally {
     recordButton.disabled = false;
     recordButton.title = "Gravar pergunta por voz";
+    setMascotState("idle");
   }
 }
 
@@ -276,6 +308,7 @@ recordButton.addEventListener("click", async () => {
     };
     recordButton.setAttribute("aria-pressed", "true");
     recordButton.classList.add("recording");
+    setMascotState("listening");
     voiceStatus.textContent = "Gravando localmente. Toque no microfone para parar (máx. 20 s).";
   } catch {
     pendingStream?.getTracks().forEach((track) => track.stop());

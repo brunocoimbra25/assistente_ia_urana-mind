@@ -84,7 +84,7 @@ class OllamaChatClient:
         )
         self.timeout = timeout
         self.num_ctx = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
-        self.num_predict = int(os.getenv("OLLAMA_NUM_PREDICT", "128"))
+        self.num_predict = int(os.getenv("OLLAMA_NUM_PREDICT", "80"))
 
     async def chat(
         self,

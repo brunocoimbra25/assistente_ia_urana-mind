@@ -4,7 +4,7 @@
 
 | Intent | Exemplos de frases | Entidades esperadas | Resposta resumida |
 |---|---|---|---|
-| `consultar_informacao_maues` | “Onde fica Maués?” · “Me conte uma lenda da cidade.” · “Quais são as festas de Maués?” | `tema`, `periodo`, `nome_mencionado` | Pesquisa na web, responde em linguagem simples e cita os links usados. |
+| `consultar_informacao_maues` | “Onde fica Maués?” · “Me conte uma lenda da cidade.” · “Quais são as festas de Maués?” | `tema`, `periodo`, `nome_mencionado` | Recupera fontes públicas aprovadas na base local, responde em linguagem simples e cita título, link e data disponível. |
 | `pedir_fontes` | “Qual é a fonte?” · “De onde veio essa informação?” · “Pode mandar o link?” | `resposta_referida`, `tema` | Mostra as fontes usadas na resposta anterior. |
 | `consultar_limite_perguntas` | “Quantas perguntas ainda posso fazer?” · “Quando posso perguntar de novo?” | Nenhuma; consulta o contador temporário do navegador. | Informa o limite e, se atingido, quando poderá perguntar novamente. |
 | `corrigir_ou_trocar_pergunta` | “Na verdade, queria saber da história.” · “Mudei de ideia.” · “Perguntei errado: queria saber do guaraná.” | `nova_pergunta`, `novo_tema` | Confirma a mudança e segue com a nova pergunta. |
@@ -17,10 +17,10 @@ Os temas de `consultar_informacao_maues` incluem localização, história, mitos
 ## Fluxo principal
 
 1. **Início e apresentação.** Na primeira mensagem, o assistente diz: “Olá! Eu sou o assistente_ia_urana-mind, uma IA para ajudar você a conhecer Maués. Pode perguntar por voz ou texto. 😊”
-2. **Recebimento da pergunta.** Antes de aceitar uma nova pergunta, o site verifica a contagem temporária. **Decisão:** a pessoa já usou as dez perguntas permitidas neste período? Se sim: “Você chegou ao limite de perguntas deste navegador. Poderá perguntar de novo daqui a quatro horas. 😊” O fluxo termina até esse prazo. Se não, aceita a pergunta e a resposta será apresentada em texto, voz e animação. O contador guarda somente a contagem temporária, sem o conteúdo das perguntas, e expira após quatro horas.
+2. **Recebimento da pergunta.** Antes de aceitar uma nova pergunta, o site verifica a contagem temporária. **Decisão:** a pessoa já usou as dez perguntas permitidas neste período? Se sim: “Você chegou ao limite de perguntas deste navegador. Poderá perguntar de novo daqui a quatro horas. 😊” O fluxo termina até esse prazo. Se não, aceita a pergunta e a resposta aparece em texto. Quando houver uma voz pt-BR local compatível, também é falada e acompanhada pela animação. O contador guarda somente a contagem temporária, sem o conteúdo das perguntas, e expira após quatro horas.
 3. **Verificação de escopo.** **Decisão:** a pergunta trata de Maués e está dentro do escopo? Se não: “Posso ajudar com informações sobre Maués, mas esse assunto está fora do que consigo responder. Quer perguntar sobre a história, a cultura ou as festas da cidade? 😊” Se sim, continua.
-4. **Busca na web.** O assistente diz: “Vou buscar fontes para conferir essa informação. 🔎” **Decisão:** encontrou fonte adequada? Se não: “Não encontrei uma fonte adequada para confirmar isso. Quer tentar outra pergunta sobre Maués? 😊” Se sim, continua.
-5. **Resposta fundamentada.** O assistente responde com suas próprias palavras e apresenta os links consultados: “Sobre [tema]: [resposta]. Fontes: [nome e link das fontes].” Não copia trechos das fontes.
+4. **Consulta à base local.** O assistente diz: “Vou conferir as fontes locais sobre essa informação. 🔎” **Decisão:** a base local contém evidência suficiente? Se não: “Não consegui entender ou confirmar sua pergunta. Você pode dizer de outro jeito ou escrever aqui?” Se sim, continua. A pergunta não é enviada à web nem a uma API externa.
+5. **Resposta fundamentada.** O assistente responde com suas próprias palavras: “Sobre [tema]: [resposta].” O site mostra o título, o link e a data das fontes locais recuperadas. O assistente não copia trechos nem inventa fatos além do contexto.
 6. **Próximo passo.** O assistente diz: “Quer saber mais sobre algum outro assunto de Maués? 😊” Se a pessoa fizer outra pergunta, volta ao passo 2. Se quiser encerrar, diz: “Foi bom ajudar você a conhecer um pouco mais de Maués! Até logo! 👋”
 
 ## Fluxos alternativos
@@ -44,12 +44,13 @@ Os temas de `consultar_informacao_maues` incluem localização, história, mitos
 | Não entendeu | Áudio incompleto ou frase que não dá para interpretar | Aplicar o nível de fallback correspondente. | “Não consegui entender sua pergunta. Você pode dizer de outro jeito ou escrever aqui?” |
 | Ambiguidade | “Quero saber a história.” | Perguntar com opções claras, sem presumir o assunto. | “Você quer saber sobre a história de Maués ou sobre a história do guaraná na cidade? 😊” |
 | Entrada inválida | Mensagem vazia ou áudio sem fala reconhecível | Pedir nova entrada por voz ou texto. | “Não recebi uma pergunta completa. Pode falar de novo ou digitar? 😊” |
-| Busca indisponível | O site não consegue acessar a busca na web | Informar a falha e sugerir tentar novamente mais tarde. | “Não consegui acessar a busca agora. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊” |
-| Fora do escopo | Pedido de aconselhamento médico, jurídico ou financeiro | Não responder ao pedido; explicar o limite e oferecer um tema permitido. | “Não posso orientar sobre saúde, direito ou finanças. Posso ajudar com informações sobre Maués. Quer perguntar sobre a cidade? 😊” |
+| Base ou Ollama indisponível | Serviço local parado ou sem resposta | Informar a falha sem buscar em nuvem; oferecer nova tentativa. | “Tive um problema ao consultar a base local. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊” |
+| Informação não encontrada | A base local não contém evidência suficiente | Aplicar o fallback por níveis; nunca completar a resposta com conhecimento próprio. | “Não consegui entender ou confirmar sua pergunta. Você pode dizer de outro jeito ou escrever aqui?” |
+| Fora do escopo | Pedido de aconselhamento médico, jurídico ou financeiro | Não responder ao pedido; explicar o limite e oferecer um tema permitido. | “Posso ajudar com informações sobre Maués, mas esse assunto está fora do que consigo responder. Quer perguntar sobre a cidade? 😊” |
 
-**Fallback em três níveis para falhas consecutivas de entendimento ou entrada:**
+**Fallback em três níveis para falhas consecutivas de entrada, entendimento, fonte insuficiente ou serviço local:**
 
-1. **Primeira falha:** pedir para reformular: “Não consegui entender sua pergunta. Você pode dizer de outro jeito ou escrever aqui?”
+1. **Primeira falha:** para entrada ou entendimento, pedir para reformular: “Não consegui entender sua pergunta. Você pode dizer de outro jeito ou escrever aqui?” Para serviço local indisponível: “Tive um problema ao consultar a base local. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊”
 2. **Segunda falha:** oferecer opções: “Posso ajudar com localização, história, cultura, lendas, guaraná ou festividades de Maués. Qual desses assuntos você quer consultar? 😊”
 3. **Terceira falha consecutiva:** oferecer os canais públicos municipais descritos em “Handoff para humano”. O assistente não transfere a conversa automaticamente.
 

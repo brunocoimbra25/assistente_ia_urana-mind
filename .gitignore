@@ -17,6 +17,7 @@ venv/
 assistente/indice/
 assistente/**/indice/
 assistente/local/whisper/
+assistente/local/piper/
 assistente/bin/
 assistente/modelos/
 

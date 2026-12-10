@@ -66,7 +66,7 @@ ollama list
 .\assistente\.venv\Scripts\python.exe -m assistente.backend.ingest_rag
 ```
 
-O script recria a coleção local do Chroma. Execute-o novamente depois de alterar as fontes. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` está sem fontes aprovadas; por isso, o RAG não usa os trechos atuais para responder fatos sobre Maués até que fontes públicas sejam revisadas, recebam URL e data e sejam aprovadas.
+O script recria a coleção local do Chroma. Execute-o novamente depois de alterar as fontes. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém oito recortes locais de fontes públicas revisadas, com URL e referência temporal. O índice não é versionado; a ingestão não atualiza automaticamente o conteúdo publicado pelas fontes.
 
 ## 5. Inicie o backend e abra o site
 
@@ -76,7 +76,7 @@ Inicie o FastAPI no computador local:
 .\assistente\.venv\Scripts\python.exe -m uvicorn assistente.backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la.
+Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la. Para ouvir uma resposta, toque em **Ouvir resposta**; o navegador precisa ter uma voz pt-BR instalada e marcada como local. O texto continua disponível se não houver voz compatível.
 
 ## 6. Execute os testes fictícios
 

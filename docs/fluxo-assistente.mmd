@@ -10,19 +10,19 @@ flowchart TD
     C -- Sim --> C1["Sem problema! Vamos trocar de assunto. O que você quer saber sobre Maués? 😊"] --> Q
     C -- Não --> U{"A pergunta foi entendida?"}
     U -- Não --> F{"Qual é o nível da falha consecutiva?"}
-    F -- 1ª --> F1["Não consegui entender sua pergunta. Você pode dizer de outro jeito ou escrever aqui?"] --> Q
+    F -- 1ª --> F1["Entrada: Não consegui entender sua pergunta. Diga de outro jeito ou escreva aqui. Serviço local: Tive um problema ao consultar a base. Tente de novo daqui a pouco."] --> Q
     F -- 2ª --> F2["Posso ajudar com localização, história, cultura, lendas, guaraná ou festividades de Maués. Qual desses assuntos você quer consultar? 😊"] --> Q
-    F -- 3ª --> F3["Não consegui entender depois de três tentativas. Você pode procurar a Prefeitura pelo formulário oficial ou pela Ouvidoria Municipal. O prazo de resposta não foi informado. 😊"] --> H2
+    F -- 3ª --> F3["Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use o formulário oficial ou a Ouvidoria Municipal. O prazo de resposta não foi informado. 😊"] --> H2
     U -- Sim --> AM{"A pergunta está ambígua?"}
     AM -- Sim --> AM1["Você quer saber sobre a história de Maués ou sobre a história do guaraná na cidade? 😊"] --> AM2["Pessoa escolhe uma das opções"] --> SCOPE
     AM -- Não --> SCOPE{"A pergunta trata de Maués e está no escopo?"}
     SCOPE -- Não --> OUT["Posso ajudar com informações sobre Maués, mas esse assunto está fora do que consigo responder. Quer perguntar sobre a história, a cultura ou as festas da cidade? 😊"] --> NEXT{"Quer fazer outra pergunta?"}
-    SCOPE -- Sim --> SEARCH["Vou buscar fontes para conferir essa informação. 🔎"]
-    SEARCH --> ONLINE{"A busca na web está disponível?"}
-    ONLINE -- Não --> ERR["Não consegui acessar a busca agora. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊"] --> NEXT
-    ONLINE -- Sim --> SRC{"Encontrei fonte adequada?"}
-    SRC -- Não --> NOSRC["Não encontrei uma fonte adequada para confirmar isso. Quer tentar outra pergunta sobre Maués? 😊"] --> NEXT
-    SRC -- Sim --> ANS["Sobre [tema]: [resposta em palavras próprias]. Fontes: [nome e link das fontes]. Texto equivalente visível, voz e animação; português simples. Meta: áudio inicia em até 5 s em 90% de 20 perguntas de teste."]
+    SCOPE -- Sim --> SEARCH["Vou conferir as fontes locais sobre essa informação. 🔎"]
+    SEARCH --> ONLINE{"A base local e o serviço Ollama estão disponíveis?"}
+    ONLINE -- Não --> F
+    ONLINE -- Sim --> SRC{"A base local contém evidência suficiente?"}
+    SRC -- Não --> F
+    SRC -- Sim --> ANS["Sobre [tema]: [resposta em palavras próprias]. O site mostra o título, o link e a data das fontes recuperadas. Texto sempre visível; voz pt-BR local e animação quando disponíveis."]
     ANS --> REF{"Pediu a fonte ou uma explicação?"}
     REF -- Sim --> REF1["Usei esta fonte para responder: [nome e link]. Quer que eu explique mais algum ponto? 😊"] --> NEXT
     REF -- Não --> NEXT

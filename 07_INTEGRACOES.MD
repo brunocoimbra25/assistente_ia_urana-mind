@@ -40,7 +40,7 @@ Os endpoints documentados do Ollama são POST /api/chat para gerar mensagem e PO
 
 Implementar **Site → Assistente → Ollama → FAQ via RAG**. Esse caminho valida a entrada e a resposta do site, a chamada local ao modelo e a recuperação de fontes antes de adicionar consultas diretas.
 
-O FAQ atual contém respostas de apoio sobre o próprio projeto e marcadores A PREENCHER para fatos de Maués. Esse primeiro caminho demonstra o fluxo e deve recusar respostas factuais municipais sem evidência; ainda não demonstra cobertura completa da cidade.
+O FAQ contém apoio sobre o próprio projeto; os fatos municipais aprovados estão em oito recortes locais de fontes oficiais. O fluxo de teste cobre esses recortes, mas não representa todos os temas da cidade.
 
 ## Dados enviados e recebidos
 
@@ -239,7 +239,7 @@ Resposta interna de ingestão, não exibida como conteúdo factual:
 }
 ~~~
 
-O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Na última geração foram criados 19 trechos. O registro de fontes aprovadas está vazio; por isso, nenhum trecho atual é enviado ao LLM. URL e data ficam vazias enquanto não forem confirmadas.
+O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Em 10/12/2026, o índice local foi recriado com Ollama: 11 arquivos lidos, 29 trechos indexados e oito fontes aprovadas com URL. O índice fica fora do Git e deve ser recriado após alterações nos arquivos locais; isso não atualiza automaticamente o conteúdo publicado pelas fontes.
 
 ## Plano B quando falhar
 
@@ -250,8 +250,8 @@ Como não existe atendente humano nem transferência automática, handoff signif
 | Ollama fora do ar | Verificar disponibilidade local uma vez. Não substituir por API de nuvem. Permitir nova tentativa; se continuar indisponível, oferecer canais públicos. | “Não consegui processar sua pergunta agora. Tente de novo daqui a pouco. Se precisar falar com um órgão municipal, posso mostrar os canais públicos. 😊” |
 | Ollama lento ou timeout | Mostrar o indicador de espera. O cliente local encerra a chamada após 180 segundos; ao falhar, aplicar o fallback e oferecer nova tentativa e canais públicos. | “Ainda estou tentando preparar a resposta. Se demorar, tente novamente daqui a pouco. 😊” |
 | Erro HTTP 4xx | Conferir endereço, formato, modelo e conteúdo obrigatório; não repetir sem corrigir a requisição. | “Não consegui enviar essa consulta no formato esperado. Revise a pergunta ou tente escrever de outro jeito. 😊” |
-| Erro HTTP 5xx | Fazer no máximo uma nova tentativa local. Se falhar novamente, informar indisponibilidade. | “Tive um problema no serviço e a nova tentativa não funcionou. Tente novamente mais tarde. 😊” |
-| Erro HTTP 429 | Aguardar o intervalo indicado pela resposta, se houver, e fazer uma tentativa posterior; se falhar, sugerir nova tentativa mais tarde. | “O serviço está recebendo muitas solicitações agora. Vou aguardar um pouco; você também pode tentar de novo daqui a pouco. 😊” |
+| Erro HTTP 5xx na integração de API | O conector de API tenta uma vez adicional após 500, 502, 503 ou 504. Se falhar novamente, informar indisponibilidade. O cliente Ollama não repete automaticamente. | “Tive um problema na fonte de dados e a nova tentativa não funcionou. Tente novamente mais tarde. 😊” |
+| Erro HTTP 429 na integração de API | O conector da API espera o intervalo indicado, quando houver, e tenta uma vez adicional. O cliente Ollama não repete automaticamente. | “A fonte está recebendo muitas solicitações agora. Tente de novo daqui a pouco. 😊” |
 | Erro HTTP 404 ou tema não encontrado | Conferir rota/tema; não converter ausência de registro em resposta. | “Não encontrei esse tema na base de demonstração. Quer perguntar sobre outro assunto de Maués? 😊” |
 | Banco SQLite indisponível | Abortar consulta, registrar somente o tipo de erro e não gravar a pergunta. Conferir arquivo e permissões antes de tentar novamente. | “Não consegui consultar essa parte da base agora. Posso tentar outra fonte ou mostrar um canal público relacionado. 😊” |
 | CSV indisponível ou inválido | Conferir caminho, cabeçalho e codificação; não usar conteúdo parcial como fato. | “A planilha de consulta não está disponível agora. Tente novamente mais tarde ou escolha outro tema. 😊” |
@@ -260,7 +260,7 @@ Como não existe atendente humano nem transferência automática, handoff signif
 | API externa indisponível | Nenhuma API externa está aprovada para receber perguntas. No teste, a rota mock é local; futura fonte externa deve falhar sem enviar dados do usuário. | “A fonte não está disponível agora. Não enviei sua pergunta para outro serviço. Tente novamente mais tarde. 😊” |
 | Índice Chroma ausente ou incompatível | Não responder somente com o LLM. Informar que a base não está pronta e reconstruir o índice a partir de arquivos revisados. | “A base de consulta ainda não está pronta. Não consegui confirmar essa informação agora. 😊” |
 
-O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. As chamadas da API usam timeout padrão de 5 segundos. O chat limita a entrada a 2.000 caracteres. O endpoint de voz limita o arquivo a 15 MiB e o Whisper tem timeout padrão de 45 segundos; a interface encerra a gravação após 20 segundos. Esses valores foram verificados no código, mas ainda não foram medidos em computadores diferentes.
+O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. As chamadas da API usam timeout padrão de 5 segundos. O cliente Ollama faz uma chamada por solicitação e usa timeout padrão de 180 segundos. O chat limita a entrada a 2.000 caracteres. O endpoint de voz limita o arquivo a 15 MiB e o Whisper tem timeout padrão de 45 segundos; a interface encerra a gravação após 20 segundos. Esses valores foram verificados no código, mas ainda não foram medidos em computadores diferentes.
 
 ## Segurança e privacidade
 
@@ -270,6 +270,7 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 - Envie ao Ollama local somente a pergunta necessária, instruções e trechos necessários à resposta. Não encaminhe pergunta, áudio, histórico ou dados pessoais a serviços externos.
 - Importe conteúdo público a partir de endereços aprovados e salve título, URL original e data de importação localmente. Não inclua perguntas ou histórico nessa importação.
 - Não registre corpo das perguntas, conteúdo da conversa ou dados pessoais em logs. O contador temporário guarda somente a quantidade pelo período descrito em 02_REQUISITOS.MD.
+- O navegador mantém somente um identificador aleatório de sessão em `localStorage` para compartilhar o contador entre abas; o backend guarda em memória somente o contador e o estado mínimo da conversa. Uma reinicialização do backend apaga esses dados temporários e reinicia o limite antes de quatro horas; persistência após reinicialização exigiria nova decisão de privacidade.
 - Limite a pergunta a 2.000 caracteres, a gravação feita pela interface a 20 segundos e o arquivo enviado ao endpoint a 15 MiB. O arquivo WAV é temporário e o processo local o remove ao terminar.
 - Na demonstração, mantenha site, FastAPI, Ollama, banco, arquivos e índice no mesmo computador. Não exponha Ollama ou FastAPI à Internet.
 
@@ -279,17 +280,19 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 |---|---|---|
 | Site → Assistente /chat | Testada | Interface responsiva e endpoint FastAPI conectados; contrato e fluxo de ajuda verificados com cliente ASGI e dados fictícios. O navegador e a conversa completa com modelo ainda precisam de teste manual. |
 | Microfone local → Assistente /transcribe → Whisper.cpp | Testada | Whisper.cpp v1.9.6 e modelo multilíngue base instalados localmente. Endpoint testado com fala sintética; permissão de microfone e fala real em português ainda precisam de teste manual. |
-| Resposta do assistente → voz do navegador | Simulada | Botão usa a síntese de fala disponível no navegador; funcionamento depende das vozes instaladas e ainda não foi validado em diferentes navegadores. |
-| Assistente → Ollama /api/chat | Testada | Ollama e modelo local instalados e acessíveis. A chamada real foi tentada; sem fontes aprovadas, respostas factuais ficam bloqueadas pelo fallback. |
-| Ingestão → Ollama /api/embed | Testada | Script gerou embeddings locais e criou 19 trechos no índice. |
-| RAG → Chroma | Testada | Índice local criado; recuperação real não retorna conteúdo enquanto não houver fontes aprovadas. Testes de recuperação usam índice Chroma efêmero e embeddings fictícios. |
+| Resposta do assistente → voz pt-BR local do navegador | Implementada, validação manual pendente | Web Speech API seleciona somente voz marcada como local e pt-BR; animação acompanha fala. Se não houver voz compatível, mantém texto e informa indisponibilidade. O navegador isolado de teste não alcançou o servidor local, então a voz e a animação não foram verificadas visualmente. |
+| Assistente → Ollama /api/chat | Testada localmente | `qwen3.5:2b` e `qwen3.5:0.8b` foram comparados localmente; perguntas e respostas não foram gravadas em arquivo. Os resultados medidos estão em `assistente/testes/medir_desempenho_local.py` e nesta documentação. |
+| Ingestão → Ollama /api/embed | Testada localmente | O modelo `nomic-embed-text-v2-moe` criou embeddings para os 29 trechos de 11 arquivos; oito fontes tinham URL aprovada. |
+| RAG → Chroma | Testada localmente | Coleção local refeita em 10/12/2026. A bateria RAG+LLM recuperou metadados de fonte em 20/20 respostas. |
 | Roteador → SQLite | Testada | Conector de somente leitura verificado com registro fictício. |
 | Roteador → API mock | Testada | Rota local e conector verificados; testes cobrem sucesso, 404 e 5xx com respostas simuladas. |
 | Roteador → CSV | Testada | Conector verificado com dados fictícios. |
 | Ingestor → PDF | Testada | Extração de texto verificada no PDF de demonstração; teste de recuperação usa conteúdo fictício. |
 | Ingestor → FAQ | Testada | Leitura e recuperação verificadas com FAQ fictícia. |
-| Suite de testes | Testada | 14 testes passaram com `python -m unittest discover -s assistente\testes -v`; sem chamadas a serviços externos. |
-| Fontes públicas reais | Planejada | `fontes_aprovadas.json` está vazio. Selecionar, revisar e aprovar fontes com URL e data antes de responder fatos; sem sincronização em tempo real. |
+| Suite de testes | Testada | 25 testes passaram em `python -m unittest discover -s assistente\testes -v`; dados fictícios, sem chamadas a serviços externos. Inclui integridade das fontes cadastradas, privacidade, limite de quatro horas, chat, contexto ausente, extração com escopo e recusa aos três tipos de aconselhamento. |
+| Conteúdo de fontes públicas oficiais | Curado, aprovado e indexado | Oito recortes locais com URLs oficiais e data/ano de referência. A cópia não é busca em tempo real. Empresas e perfis sociais continuam sem diretório validado. |
+| Desempenho RAG + LLM | Medido; meta não atingida | Com `qwen3.5:2b` e respostas diretas locais para três perguntas exatas, média 5,59 s, P90 10,62 s e 8/20 até 5 s; 20/20 respostas trouxeram metadados de fontes. O cronômetro termina na resposta do backend, sem medir o início do áudio. A revisão manual da última rodada marcou 10/10 respostas corretas. |
+| Teste de usabilidade com participantes | Pendente | O roteiro anônimo está pronto; ainda é necessário aplicar com cinco pessoas reais e registrar resultados sem identificá-las. |
 | API externa ou sistema municipal real | Planejada | Nenhum serviço real está conectado. Depende de autorização, acesso e nova revisão de privacidade. |
 
-Estado atualizado em 10/12/2026. Nenhuma integração está em produção. A validação do microfone em navegador e a revisão de fontes públicas continuam pendentes.
+Estado atualizado em 10/12/2026. Nenhuma integração está em produção. A validação manual de microfone, voz de saída e animação no navegador continua pendente. A meta de velocidade falhou no hardware medido; o teste com participantes ainda não ocorreu.

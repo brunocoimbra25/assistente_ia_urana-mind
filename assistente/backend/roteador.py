@@ -16,6 +16,7 @@ from assistente.backend.conectores import (
     SQLiteConnector,
     SpreadsheetConnector,
 )
+from assistente.backend.ingest_rag import BASE_DIR, load_approved_sources
 from assistente.backend.llm_client import ChatClient, OllamaChatClient
 from assistente.backend.rag_retriever import ChromaRetriever, RagUnavailable
 
@@ -239,14 +240,34 @@ class AssistantRouter:
             state.consecutive_failures = 0
             return ChatResult(
                 texto=(
-                    "Não posso orientar sobre saúde, direito ou finanças, nem publicar "
-                    "conteúdo nas redes sociais. Posso ajudar com informações sobre Maués. "
-                    "Quer perguntar sobre a cidade? 😊"
+                    "Posso ajudar com informações sobre Maués, mas esse assunto está "
+                    "fora do que consigo responder. Quer perguntar sobre a cidade? 😊"
                 ),
                 intent="fora_do_escopo",
             )
+        fact_result = self._answer_curated_reference_question(raw_question)
+        if fact_result is not None:
+            state.current_topic = detect_topic(raw_question)
+            state.consecutive_failures = 0
+            state.last_sources = fact_result.fontes
+            return fact_result
+
+        quantity_result = self._answer_statewide_guarana_quantity(raw_question)
+        if quantity_result is not None:
+            state.current_topic = "guarana"
+            state.consecutive_failures = 0
+            state.last_sources = quantity_result.fontes
+            return quantity_result
+
         if self._is_ambiguous(normalized):
-            return self._fallback(state, "ambiguidade")
+            state.consecutive_failures = 0
+            return ChatResult(
+                texto=(
+                    "Você quer saber sobre a história de Maués ou sobre a história "
+                    "do guaraná na cidade? 😊"
+                ),
+                intent="ambiguidade",
+            )
 
         topic = detect_topic(raw_question)
         if topic:
@@ -302,6 +323,60 @@ class AssistantRouter:
                     break
         return None
 
+    def _answer_curated_reference_question(
+        self, question: str
+    ) -> ChatResult | None:
+        normalized = normalize(question)
+        asks_distinct_narratives = "cerecaporanga" in normalized and (
+            "onhiamuacabe" in normalized
+            or (
+                "mito" in normalized
+                and "satere" in normalized
+                and "mawe" in normalized
+            )
+        )
+        if asks_distinct_narratives:
+            source_path = "faq/fontes/sema_mitos_cultura.md"
+            required_evidence = ("narrativas", "origens e versoes diferentes")
+            answer = (
+                "Não. O plano da SEMA/AM registra a lenda de Cereçaporanga e o mito "
+                "Sateré-Mawé associado a Onhiámuáçabe como narrativas distintas. "
+                "Quer conhecer um resumo de cada uma?"
+            )
+        elif (
+            "festa do guarana" in normalized
+            and any(term in normalized for term in ("data", "quando", "proxima"))
+        ):
+            source_path = "faq/fontes/amazonastur_eventos.md"
+            required_evidence = ("data movel", "nao confirma a programacao de 2026")
+            answer = (
+                "A Festa do Guaraná tem data móvel. A cópia local não confirma a "
+                "próxima edição. Quer conferir a fonte oficial para buscar o anúncio?"
+            )
+        else:
+            return None
+
+        try:
+            approved = load_approved_sources().get(source_path)
+            if not approved or not approved["url"].startswith("https://"):
+                return None
+            excerpt = normalize((BASE_DIR / source_path).read_text(encoding="utf-8"))
+        except (OSError, RuntimeError, KeyError):
+            return None
+        if not all(evidence in excerpt for evidence in required_evidence):
+            return None
+        citation = {
+            "titulo": Path(source_path).name,
+            "origem_local": source_path,
+            "url": approved["url"],
+            "data": approved.get("data_fonte") or None,
+        }
+        return ChatResult(
+            texto=answer,
+            fontes=[citation],
+            intent="consultar_informacao_maues",
+        )
+
     async def _answer_with_rag(
         self, question: str, state: ConversationState, topic: str | None
     ) -> ChatResult:
@@ -332,13 +407,18 @@ class AssistantRouter:
                         "role": "user",
                         "content": (
                             f"Pergunta: {question}\n\n"
-                            "Responda em até três frases curtas. Use somente fatos "
-                            "explicitamente presentes no contexto. Não acrescente "
-                            "localização, data, explicação ou detalhe que não esteja "
-                            "nas fontes. Se o contexto não responder à pergunta, diga "
-                            "que não conseguiu confirmar. Termine com Fontes: e cite "
-                            "o título e a URL apresentados no contexto. Não se apresente "
-                            "novamente nem repita estas instruções.\n\n"
+                            "Responda em português, em até duas frases e 25 palavras. "
+                            "Não use saudação repetida, título, lista, emoji nem comentário "
+                            "sobre documentos enviados pelo usuário. Use somente fatos "
+                            "explicitamente presentes no contexto. Preserve o ano e se "
+                            "o dado é municipal ou estadual; nunca transfira um número "
+                            "entre esses escopos. Não acrescente data, explicação ou detalhe "
+                            "que não esteja nas fontes. Se houver no contexto o valor exato "
+                            "pedido, responda com ele e seu escopo. Só recuse quando faltar "
+                            "a evidência necessária. Se o contexto não responder à pergunta, "
+                            "diga: Não consegui confirmar com as fontes disponíveis. "
+                            "A interface mostra os links e as datas das fontes recuperadas; "
+                            "não invente nem escreva URLs. Não se apresente novamente.\n\n"
                             f"Contexto recuperado:\n{context}"
                         ),
                     },
@@ -358,6 +438,68 @@ class AssistantRouter:
             fontes=sources,
             intent="consultar_informacao_maues",
         )
+
+    def _answer_statewide_guarana_quantity(self, question: str) -> ChatResult | None:
+        """Responde a tonelagem somente se houver recorte oficial aprovado."""
+        normalized = normalize(question)
+        is_tonnage_question = "tonelad" in normalized or (
+            "amazonas" in normalized
+            and "guarana" in normalized
+            and "produc" in normalized
+            and ("ibge" in normalized or normalized.startswith("o que"))
+        )
+        if not is_tonnage_question:
+            return None
+        source_path = "faq/fontes/ibge_guarana.md"
+        try:
+            approved = load_approved_sources().get(source_path)
+            if not approved or not approved["url"].startswith("https://"):
+                return None
+            text = (BASE_DIR / source_path).read_text(encoding="utf-8")
+        except (OSError, RuntimeError, KeyError):
+            return None
+        amount, year = self._extract_statewide_tonnage(text)
+        if amount and year:
+            return ChatResult(
+                texto=(
+                    f"O IBGE informa {amount} toneladas de guaraná produzidas "
+                    f"no Amazonas em {year}; esse total é estadual. "
+                    "Quer saber também o valor registrado para Maués?"
+                ),
+                fontes=[
+                    {
+                        "titulo": Path(source_path).name,
+                        "origem_local": source_path,
+                        "url": approved["url"],
+                        "data": approved.get("data_fonte") or None,
+                    }
+                ],
+                intent="consultar_informacao_maues",
+            )
+        return None
+
+    @staticmethod
+    def _extract_statewide_tonnage(text: str) -> tuple[str | None, str | None]:
+        for match in re.finditer(
+            r"\b([\d.]+)\s+toneladas?\b", text, flags=re.IGNORECASE
+        ):
+            start = max(
+                text.rfind(".", 0, match.start()) + 1,
+                text.rfind("\n", 0, match.start()) + 1,
+            )
+            ends = [
+                position
+                for position in (text.find(".", match.end()), text.find("\n", match.end()))
+                if position >= 0
+            ]
+            end = min(ends) if ends else len(text)
+            sentence = text[start:end]
+            if "amazonas" not in normalize(sentence):
+                continue
+            year_match = re.search(r"\b(20\d{2})\b", sentence)
+            if year_match:
+                return match.group(1), year_match.group(1)
+        return None, None
 
     def _fallback(
         self,

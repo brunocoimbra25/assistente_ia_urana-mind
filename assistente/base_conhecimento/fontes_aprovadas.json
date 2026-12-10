@@ -1,4 +1,53 @@
 {
   "descricao": "Cadastre aqui somente fontes públicas revisadas. Uma fonte sem URL e status aprovada não será enviada ao LLM.",
-  "fontes": []
+  "fontes": [
+    {
+      "caminho": "faq/fontes/ibge_maues.md",
+      "url": "https://www.ibge.gov.br/cidades-e-estados/am/maues.html",
+      "data_fonte": "consulta 2026-12-10; indicadores identificados por ano no conteúdo",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/ibge_guarana.md",
+      "url": "https://www.ibge.gov.br/explica/producao-agropecuaria/guarana/am",
+      "data_fonte": "2025; consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/sema_historia.md",
+      "url": "https://www.sema.am.gov.br/wp-content/uploads/2024/04/PMGIRS-MAUES.pdf#page=11",
+      "data_fonte": "julho de 2012; consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/legisla_guarana_patrimonio.md",
+      "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2016/1/1244",
+      "data_fonte": "2016-01-18; consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/sema_mitos_cultura.md",
+      "url": "https://www.sema.am.gov.br/wp-content/uploads/2024/04/Plano-de-Gestao-Floresta-Estadual-de-Maues.pdf#page=86",
+      "data_fonte": "plano revisado em 2010 e aprovado em 2012; consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/amazonastur_eventos.md",
+      "url": "https://www.amazonastur.am.gov.br/wp-content/uploads/2025/09/amazonastur-calendario-eventos-culturais-2025.pdf#page=47",
+      "data_fonte": "calendário 2025; consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/amazonastur_turismo.md",
+      "url": "https://www.amazonastur.am.gov.br/maues/",
+      "data_fonte": "consulta 2026-12-10",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/prefeitura_estrutura.md",
+      "url": "https://www.maues.am.gov.br/estrutura/",
+      "data_fonte": "consulta 2026-12-10",
+      "status": "aprovada"
+    }
+  ]
 }
