@@ -42,7 +42,7 @@
           <article class="message assistant-message">
             <span class="message-avatar" aria-hidden="true">u</span>
             <div class="bubble-wrap"><span class="speaker">Urana Mind <span>· IA</span></span>
-              <div class="bubble">Pode perguntar sobre a história, cultura, guaraná e outros temas de Maués. Por enquanto, digite sua pergunta. 😊</div>
+              <div class="bubble">Pode perguntar por voz ou texto sobre Maués. A gravação é transcrita neste computador. 😊</div>
             </div>
           </article>
         </div>
@@ -50,11 +50,14 @@
         <form id="chat-form" class="composer">
           <label class="sr-only" for="question">Digite sua pergunta sobre Maués</label>
           <textarea id="question" rows="1" maxlength="2000" placeholder="Escreva sua pergunta sobre Maués…" required></textarea>
+          <button id="record" class="record-button" type="button" aria-label="Gravar pergunta por voz" aria-pressed="false" title="Gravar pergunta por voz">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/></svg>
+          </button>
           <button id="send" class="send-button" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-6-8-2Zm8 2 4-5"/></svg>
           </button>
         </form>
-        <div class="composer-foot"><span><span aria-hidden="true">⌨</span> Respondo em texto</span><span id="char-count">0 / 2000</span></div>
+        <div class="composer-foot"><span id="voice-status" aria-live="polite">Microfone: gravação local de até 20 segundos</span><span id="char-count">0 / 2000</span></div>
       </section>
 
       <section class="quick-area" aria-label="Sugestões de perguntas">

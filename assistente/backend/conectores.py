@@ -48,7 +48,8 @@ class SQLiteConnector:
             raise ConnectorError("Banco SQLite de demonstração não encontrado.")
         try:
             uri = f"{self.path.resolve().as_uri()}?mode=ro"
-            with sqlite3.connect(uri, uri=True, timeout=2) as connection:
+            connection = sqlite3.connect(uri, uri=True, timeout=2)
+            try:
                 connection.row_factory = sqlite3.Row
                 row = connection.execute(
                     """
@@ -60,6 +61,8 @@ class SQLiteConnector:
                     """,
                     (theme.strip(),),
                 ).fetchone()
+            finally:
+                connection.close()
         except sqlite3.Error as error:
             raise ConnectorError("Falha ao consultar o banco SQLite.") from error
         return dict(row) if row is not None else None

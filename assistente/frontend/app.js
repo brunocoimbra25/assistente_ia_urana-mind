@@ -6,9 +6,12 @@ const typing = document.querySelector("#typing");
 const remaining = document.querySelector("#remaining");
 const charCount = document.querySelector("#char-count");
 const toast = document.querySelector("#toast");
+const recordButton = document.querySelector("#record");
+const voiceStatus = document.querySelector("#voice-status");
 
 const SESSION_KEY = "urana_session_id";
 let toastTimer;
+let recording = null;
 
 function sessionId() {
   let id = sessionStorage.getItem(SESSION_KEY);
@@ -171,4 +174,113 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 
 document.querySelector("#help-button").addEventListener("click", () => {
   void submitQuestion("Quero falar com uma pessoa.");
+});
+
+function encodeWav(chunks, sampleRate) {
+  const length = chunks.reduce((total, chunk) => total + chunk.length, 0);
+  const buffer = new ArrayBuffer(44 + length * 2);
+  const view = new DataView(buffer);
+  const write = (offset, value) => {
+    for (let i = 0; i < value.length; i += 1) view.setUint8(offset + i, value.charCodeAt(i));
+  };
+  write(0, "RIFF");
+  view.setUint32(4, 36 + length * 2, true);
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  write(36, "data");
+  view.setUint32(40, length * 2, true);
+  let offset = 44;
+  for (const chunk of chunks) {
+    for (const sample of chunk) {
+      const clipped = Math.max(-1, Math.min(1, sample));
+      view.setInt16(offset, clipped < 0 ? clipped * 32768 : clipped * 32767, true);
+      offset += 2;
+    }
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
+async function finishRecording() {
+  if (!recording) return;
+  const current = recording;
+  recording = null;
+  clearTimeout(current.timer);
+  current.processor.disconnect();
+  current.silence.disconnect();
+  current.source.disconnect();
+  current.stream.getTracks().forEach((track) => track.stop());
+  await current.context.close();
+  recordButton.setAttribute("aria-pressed", "false");
+  recordButton.classList.remove("recording");
+  recordButton.disabled = true;
+  recordButton.title = "Transcrevendo no computador…";
+  voiceStatus.textContent = "Transcrevendo localmente…";
+  try {
+    const formData = new FormData();
+    formData.append("audio", encodeWav(current.chunks, current.sampleRate), "pergunta.wav");
+    const response = await fetch("/transcribe", { method: "POST", body: formData });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || "Não consegui transcrever o áudio.");
+    input.value = result.texto || "";
+    input.dispatchEvent(new Event("input"));
+    input.focus();
+    voiceStatus.textContent = "Transcrição local. Confira o texto antes de enviar.";
+    showToast("Transcrição pronta. Revise o texto antes de enviar. 😊");
+  } catch (error) {
+    voiceStatus.textContent = "A transcrição local não foi concluída.";
+    showToast(error.message || "Não consegui transcrever. Tente digitar a pergunta.");
+  } finally {
+    recordButton.disabled = false;
+    recordButton.title = "Gravar pergunta por voz";
+  }
+}
+
+recordButton.addEventListener("click", async () => {
+  if (recording) {
+    await finishRecording();
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia || !("AudioContext" in window)) {
+    showToast("Este navegador não oferece gravação local de áudio.");
+    return;
+  }
+  let pendingStream;
+  let pendingContext;
+  try {
+    pendingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    pendingContext = new AudioContext();
+    await pendingContext.resume();
+    const source = pendingContext.createMediaStreamSource(pendingStream);
+    const processor = pendingContext.createScriptProcessor(4096, 1, 1);
+    const silence = pendingContext.createGain();
+    silence.gain.value = 0;
+    const chunks = [];
+    processor.onaudioprocess = (event) => {
+      if (recording) chunks.push(event.inputBuffer.getChannelData(0).slice());
+      event.outputBuffer.getChannelData(0).fill(0);
+    };
+    source.connect(processor);
+    processor.connect(silence);
+    silence.connect(pendingContext.destination);
+    recording = {
+      stream: pendingStream, context: pendingContext, source, processor, silence,
+      chunks, sampleRate: pendingContext.sampleRate,
+      timer: setTimeout(() => { if (recording) void finishRecording(); }, 20000),
+    };
+    recordButton.setAttribute("aria-pressed", "true");
+    recordButton.classList.add("recording");
+    voiceStatus.textContent = "Gravando localmente. Toque no microfone para parar (máx. 20 s).";
+  } catch {
+    pendingStream?.getTracks().forEach((track) => track.stop());
+    if (pendingContext && pendingContext.state !== "closed") await pendingContext.close();
+    voiceStatus.textContent = "Não consegui acessar o microfone.";
+    showToast("Permita o uso do microfone para gravar, ou digite sua pergunta.");
+  }
 });

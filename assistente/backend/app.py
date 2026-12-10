@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -23,6 +23,11 @@ from assistente.backend.roteador import (
     ChatResult,
     ConversationState,
 )
+from assistente.backend.voz import (
+    TranscriptionError,
+    WhisperUnavailable,
+    transcribe_wav,
+)
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
@@ -32,6 +37,10 @@ try:
     MAX_INPUT_CHARS = max(1, int(os.getenv("MAX_INPUT_CHARS", "2000")))
 except ValueError:
     MAX_INPUT_CHARS = 2000
+try:
+    MAX_AUDIO_BYTES = max(44, int(os.getenv("MAX_AUDIO_BYTES", "15728640")))
+except ValueError:
+    MAX_AUDIO_BYTES = 15 * 1024 * 1024
 
 
 class ChatRequest(BaseModel):
@@ -90,6 +99,28 @@ def _response(session_id: str, state: ConversationState, result: ChatResult) -> 
 def health() -> dict[str, str]:
     """Retorna disponibilidade do backend sem consultar nem expor dados."""
     return {"status": "ok"}
+
+
+@app.post("/transcribe")
+async def transcribe(audio: UploadFile = File(...)) -> dict[str, str]:
+    """Transcreve uma gravação curta usando apenas o Whisper local."""
+    if audio.content_type not in {"audio/wav", "audio/x-wav", "audio/wave", "application/octet-stream"}:
+        raise HTTPException(status_code=415, detail="Envie uma gravação WAV.")
+    payload = await audio.read(MAX_AUDIO_BYTES + 1)
+    await audio.close()
+    if len(payload) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="A gravação passou do limite de tamanho.")
+    if len(payload) < 44 or payload[:4] != b"RIFF" or payload[8:12] != b"WAVE":
+        raise HTTPException(status_code=422, detail="O áudio precisa estar no formato WAV.")
+    try:
+        text = await asyncio.to_thread(transcribe_wav, payload)
+    except WhisperUnavailable as error:
+        raise HTTPException(status_code=503, detail="Whisper.cpp local não está disponível.") from error
+    except TranscriptionError as error:
+        raise HTTPException(status_code=502, detail="Não consegui transcrever esse áudio localmente. Tente de novo ou digite a pergunta.") from error
+    if not text:
+        raise HTTPException(status_code=422, detail="Não reconheci fala no áudio. Tente de novo ou digite a pergunta.")
+    return {"texto": text}
 
 
 @app.post("/chat", response_model=ChatResponse)

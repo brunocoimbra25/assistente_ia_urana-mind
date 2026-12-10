@@ -16,6 +16,9 @@ venv/
 # Indice vetorial e modelos locais
 assistente/indice/
 assistente/**/indice/
+assistente/local/whisper/
+assistente/bin/
+assistente/modelos/
 
 # Bancos locais gerados (incluindo qualquer banco que possa conter dados reais)
 *.db
