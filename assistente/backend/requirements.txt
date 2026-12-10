@@ -2,4 +2,5 @@ chromadb
 fastapi
 openpyxl
 pypdf
+python-dotenv
 uvicorn

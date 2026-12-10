@@ -1,11 +1,11 @@
 """API local de exemplo; os dados municipais ainda estão pendentes."""
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 
-app = FastAPI(title="API simulada de Maués", version="0.1.0")
+router = APIRouter()
 
 
-@app.get("/api/v1/temas")
+@router.get("/api/v1/temas")
 def listar_temas() -> dict:
     """Retorna categorias de teste sem afirmar fatos sobre a cidade."""
     return {
@@ -16,3 +16,7 @@ def listar_temas() -> dict:
         ],
         "aviso": "Dados de demonstração. Não são informação municipal confirmada.",
     }
+
+
+app = FastAPI(title="API simulada de Maués", version="0.1.0")
+app.include_router(router)
