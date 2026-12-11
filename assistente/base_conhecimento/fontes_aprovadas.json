@@ -17,36 +17,42 @@
       "caminho": "faq/fontes/sema_historia.md",
       "url": "https://www.sema.am.gov.br/wp-content/uploads/2024/04/PMGIRS-MAUES.pdf#page=11",
       "data_fonte": "julho de 2012; consulta 2026-12-10",
+      "sha256_aprovado": "070c861cdcc79c197abdaf3bf38fb6ac8167a1f3d92090442915e3c0ac932e63",
       "status": "aprovada"
     },
     {
       "caminho": "faq/fontes/legisla_guarana_patrimonio.md",
       "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2016/1/1244",
       "data_fonte": "2016-01-18; consulta 2026-12-10",
+      "sha256_aprovado": "e5fae8f6e9bce75c88756a06f185618d437f410950aaa6035d5f1fd70df6202b",
       "status": "aprovada"
     },
     {
       "caminho": "faq/fontes/sema_mitos_cultura.md",
       "url": "https://www.sema.am.gov.br/wp-content/uploads/2024/04/Plano-de-Gestao-Floresta-Estadual-de-Maues.pdf#page=86",
       "data_fonte": "plano revisado em 2010 e aprovado em 2012; consulta 2026-12-10",
+      "sha256_aprovado": "fa162d05c87663277e624442565afc550a3520a5791684e28433d010c847770e",
       "status": "aprovada"
     },
     {
       "caminho": "faq/fontes/amazonastur_eventos.md",
       "url": "https://www.amazonastur.am.gov.br/wp-content/uploads/2025/09/amazonastur-calendario-eventos-culturais-2025.pdf#page=47",
       "data_fonte": "calendário 2025; consulta 2026-12-10",
+      "sha256_aprovado": "c69cb97abec8ad1280092b1d979279d8b2c5309bf454a3f3b9a82db4da5e0ccb",
       "status": "aprovada"
     },
     {
       "caminho": "faq/fontes/amazonastur_turismo.md",
       "url": "https://www.amazonastur.am.gov.br/maues/",
       "data_fonte": "consulta 2026-12-10",
+      "sha256_aprovado": "3ec834933da0c4e09305e8831885b47b841beb945d880354fb0573719f3b2edb",
       "status": "aprovada"
     },
     {
       "caminho": "faq/fontes/prefeitura_estrutura.md",
       "url": "https://www.maues.am.gov.br/estrutura/",
       "data_fonte": "consulta 2026-12-10",
+      "sha256_aprovado": "36457b5dec4979b9f17f15a1a603226bd035cd3349a54d1b8e3add1b2e7c2fca",
       "status": "aprovada"
     }
   ]

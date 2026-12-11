@@ -23,7 +23,7 @@ Site responsivo
 
 As perguntas previstas em `04_FLUXOS.MD` — como consultar limite, pedir fontes, corrigir pergunta, encerrar, sair do escopo ou pedir atendimento — passam por regras específicas. Consultas sobre campos bem definidos podem usar o Banco, a API simulada ou a planilha diretamente. Perguntas abertas sobre história, cultura, lendas e temas semelhantes usam RAG. Se os trechos recuperados não bastarem, o assistente informa que não conseguiu confirmar e oferece os canais públicos indicados no fluxo.
 
-Para respeitar a regra de que o texto do usuário não saia da máquina, as fontes públicas serão selecionadas e importadas para uma cópia local da base. A atualização da cópia será feita a partir de endereços previamente definidos, sem encaminhar perguntas ou histórico a buscadores, APIs externas ou serviços de nuvem. A resposta exibirá os links e a data da fonte importada. Isso mantém as fontes rastreáveis, mas não garante busca em tempo real a cada pergunta; a frequência de atualização da base ainda precisa ser definida.
+Para respeitar a regra de que o texto do usuário não saia da máquina, as perguntas são respondidas somente com a cópia local da base. Um comando manual separado pode baixar fontes HTTPS de domínios institucionais previamente aprovados e gravar extrações em `assistente/base_conhecimento/pendentes/`. Essa coleta não envia perguntas, áudios ou histórico e não atualiza a base ativa nem o índice. O autor revisa cada item e aprova explicitamente as informações antes de paráfrases, citações e reindexação. Não há coleta automática em segundo plano nem busca ao vivo durante a conversa.
 
 ## Plataforma e modelo
 
@@ -86,4 +86,4 @@ As fontes podem ser atualizadas sem transmitir perguntas: o responsável selecio
 | Dependência do Ollama | Verificar a disponibilidade do serviço antes da consulta. Se estiver fora do ar ou exceder o tempo de espera, informar que não conseguiu processar a resposta, permitir nova tentativa e oferecer os canais públicos de `04_FLUXOS.MD`; nunca trocar silenciosamente por LLM de nuvem. |
 | Dependência de arquivo/conector | Se PDF, planilha, SQLite ou API simulada falhar, registrar a falha sem gravar pergunta ou dado pessoal, não inventar o conteúdo e oferecer nova tentativa ou handoff público. |
 | Privacidade ao usar celular | Na demonstração, manter navegador e backend no mesmo computador. Não expor FastAPI ou Ollama à Internet; acesso por outro dispositivo na rede local só após revisão e autorização. |
-| Atualização de fonte pública | Manter uma lista de fontes permitidas e registrar data de importação; downloads não devem incluir a pergunta ou qualquer dado do usuário. |
+| Atualização de fonte pública | Manter uma lista de fontes HTTPS permitidas e um hash da última cópia aprovada. Guardar mudanças em pasta ignorada até a revisão do autor; não enviar pergunta ou qualquer dado do usuário e não indexar automaticamente. |

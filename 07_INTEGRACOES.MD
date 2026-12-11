@@ -15,6 +15,9 @@ Navegador no computador
                  ├─ Chroma: índice de FAQ, PDF e CSV em texto
                  ├─ Ollama /api/embed: embeddings locais
                  └─ Ollama /api/chat: resposta com contexto recuperado
+
+Atualização manual, separada do chat:
+Coletor local → GET HTTPS em fontes oficiais aprovadas → pasta local pendente → revisão do autor → aprovação explícita → atualização manual da base → reindexação
 ~~~
 
 | Origem | Destino | Tipo | O que a integração faz |
@@ -27,6 +30,7 @@ Navegador no computador
 | Roteador | API simulada | HTTP local, GET | Obtém temas e estados de preenchimento na rota preparada /api/v1/temas. |
 | Roteador | Planilha CSV | Leitura local | Pesquisa campos exatos. O conteúdo textual do CSV também pode ser indexado no RAG. |
 | Ingestor/RAG | PDF e FAQ Markdown | Leitura local | Extrai texto e metadados, divide em trechos, gera embeddings e grava-os no índice Chroma. |
+| Coletor local | URLs HTTPS já aprovadas no registro | HTTP, GET | Busca uma cópia para revisão em uma execução manual e salva em `assistente/base_conhecimento/pendentes/`; não altera a base ativa nem o índice. |
 
 Os endpoints documentados do Ollama são POST /api/chat para gerar mensagem e POST /api/embed para gerar embeddings. [API de chat do Ollama](https://docs.ollama.com/api/chat), [API de embeddings do Ollama](https://docs.ollama.com/api/embed).
 
@@ -239,7 +243,9 @@ Resposta interna de ingestão, não exibida como conteúdo factual:
 }
 ~~~
 
-O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Em 10/12/2026, o índice local foi recriado com Ollama: 11 arquivos lidos, 29 trechos indexados e oito fontes aprovadas com URL. O índice fica fora do Git e deve ser recriado após alterações nos arquivos locais; isso não atualiza automaticamente o conteúdo publicado pelas fontes.
+O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Em 10/12/2026, o índice local foi recriado com Ollama: 11 arquivos lidos, 39 trechos indexados e oito fontes aprovadas com URL. O índice fica fora do Git e deve ser recriado após alterações nos arquivos locais; isso não atualiza automaticamente o conteúdo publicado pelas fontes.
+
+O comando manual `python -m assistente.backend.coletar_fontes` busca somente URLs HTTPS de domínios institucionais permitidos no registro aprovado. Ele não envia perguntas, áudios, histórico ou outros dados do usuário. O coletor compara o SHA-256 recebido com `sha256_aprovado`; somente um conteúdo novo ou alterado gera cópia pendente. O texto extraído fica em `assistente/base_conhecimento/pendentes/`, pasta ignorada pelo Git e fora das pastas lidas pelo ingestor. Cada mudança exige revisão do autor; nenhuma fonte é aprovada ou indexada automaticamente. Depois da aprovação, o resumo deve ser parafraseado, manter URL e data da fonte, atualizar o hash aprovado, ser incluído nos arquivos ativos e só então reindexado.
 
 ## Plano B quando falhar
 
@@ -269,6 +275,7 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 - Use somente dados fictícios nos testes e exemplos. Confirme telefones e endereços municipais em fontes oficiais antes de exibi-los.
 - Envie ao Ollama local somente a pergunta necessária, instruções e trechos necessários à resposta. Não encaminhe pergunta, áudio, histórico ou dados pessoais a serviços externos.
 - Importe conteúdo público a partir de endereços aprovados e salve título, URL original e data de importação localmente. Não inclua perguntas ou histórico nessa importação.
+- Faça a coleta de fontes somente por comando manual e apenas para URLs HTTPS cadastradas em domínios permitidos. Trate todo texto coletado como não confiável até a revisão e aprovação explícitas do autor.
 - Não registre corpo das perguntas, conteúdo da conversa ou dados pessoais em logs. O contador temporário guarda somente a quantidade pelo período descrito em 02_REQUISITOS.MD.
 - O navegador mantém somente um identificador aleatório de sessão em `localStorage` para compartilhar o contador entre abas; o backend guarda em memória somente o contador e o estado mínimo da conversa. Uma reinicialização do backend apaga esses dados temporários e reinicia o limite antes de quatro horas; persistência após reinicialização exigiria nova decisão de privacidade.
 - Limite a pergunta a 2.000 caracteres, a gravação feita pela interface a 20 segundos e o arquivo enviado ao endpoint a 15 MiB. O arquivo WAV é temporário e o processo local o remove ao terminar.
@@ -282,7 +289,7 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 | Microfone local → Assistente /transcribe → Whisper.cpp | Testada | Whisper.cpp v1.9.6 e modelo multilíngue base instalados localmente. Endpoint testado com fala sintética; permissão de microfone e fala real em português ainda precisam de teste manual. |
 | Resposta do assistente → voz pt-BR local do navegador | Implementada, validação manual pendente | Web Speech API seleciona somente voz marcada como local e pt-BR; animação acompanha fala. Se não houver voz compatível, mantém texto e informa indisponibilidade. O navegador isolado de teste não alcançou o servidor local, então a voz e a animação não foram verificadas visualmente. |
 | Assistente → Ollama /api/chat | Testada localmente | `qwen3.5:2b` e `qwen3.5:0.8b` foram comparados localmente; perguntas e respostas não foram gravadas em arquivo. Os resultados medidos estão em `assistente/testes/medir_desempenho_local.py` e nesta documentação. |
-| Ingestão → Ollama /api/embed | Testada localmente | O modelo `nomic-embed-text-v2-moe` criou embeddings para os 29 trechos de 11 arquivos; oito fontes tinham URL aprovada. |
+| Ingestão → Ollama /api/embed | Testada localmente | O modelo `nomic-embed-text-v2-moe` criou embeddings para os 39 trechos de 11 arquivos; oito fontes tinham URL aprovada. |
 | RAG → Chroma | Testada localmente | Coleção local refeita em 10/12/2026. A bateria RAG+LLM recuperou metadados de fonte em 20/20 respostas. |
 | Roteador → SQLite | Testada | Conector de somente leitura verificado com registro fictício. |
 | Roteador → API mock | Testada | Rota local e conector verificados; testes cobrem sucesso, 404 e 5xx com respostas simuladas. |
@@ -291,6 +298,7 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 | Ingestor → FAQ | Testada | Leitura e recuperação verificadas com FAQ fictícia. |
 | Suite de testes | Testada | 25 testes passaram em `python -m unittest discover -s assistente\testes -v`; dados fictícios, sem chamadas a serviços externos. Inclui integridade das fontes cadastradas, privacidade, limite de quatro horas, chat, contexto ausente, extração com escopo e recusa aos três tipos de aconselhamento. |
 | Conteúdo de fontes públicas oficiais | Curado, aprovado e indexado | Oito recortes locais com URLs oficiais e data/ano de referência. A cópia não é busca em tempo real. Empresas e perfis sociais continuam sem diretório validado. |
+| Coletor de atualizações públicas | Implementado; revisão manual | Executado em 10/12/2026. Seis fontes foram extraídas e os dados A–F foram aprovados, resumidos e incorporados à base; duas páginas do IBGE responderam HTTP 403. O índice foi reconstruído com 39 trechos. As cópias brutas permanecem em pasta local ignorada e nunca são lidas pelo RAG. |
 | Desempenho RAG + LLM | Medido; meta não atingida | Com `qwen3.5:2b` e respostas diretas locais para três perguntas exatas, média 5,59 s, P90 10,62 s e 8/20 até 5 s; 20/20 respostas trouxeram metadados de fontes. O cronômetro termina na resposta do backend, sem medir o início do áudio. A revisão manual da última rodada marcou 10/10 respostas corretas. |
 | Teste de usabilidade com participantes | Pendente | O roteiro anônimo está pronto; ainda é necessário aplicar com cinco pessoas reais e registrar resultados sem identificá-las. |
 | API externa ou sistema municipal real | Planejada | Nenhum serviço real está conectado. Depende de autorização, acesso e nova revisão de privacidade. |

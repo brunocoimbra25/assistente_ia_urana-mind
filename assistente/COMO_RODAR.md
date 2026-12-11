@@ -57,7 +57,19 @@ Remove-Item -LiteralPath $archive -Force
 
 O hash usado para conferir o modelo é o publicado no repositório do Whisper.cpp. [Consulte os modelos e hashes oficiais](https://github.com/ggml-org/whisper.cpp/blob/master/models/README.md). O arquivo de voz fica local e não deve ser enviado ao GitHub.
 
-## 4. Gere o índice do RAG
+## 4. Reúna fontes para revisão
+
+Quando quiser procurar atualizações nas fontes institucionais já aprovadas, execute:
+
+```powershell
+python -m assistente.backend.coletar_fontes
+```
+
+O coletor faz somente requisições HTTPS GET às fontes cadastradas em `fontes_aprovadas.json`, sem enviar perguntas, áudios ou histórico. Ele compara o hash recebido com a última versão aprovada e grava texto extraído para revisão apenas quando não há hash aprovado ou o conteúdo mudou. Os arquivos ficam em `assistente/base_conhecimento/pendentes/<lote>/`, pasta ignorada pelo Git e não lida pelo RAG. A coleta não aprova, não substitui arquivos ativos e não recria o índice. Abra `revisao.md` e os arquivos indicados, revise cada fonte e peça a aprovação do autor antes de resumir qualquer informação para a base ativa.
+
+Depois que o autor aprovar as informações, atualize manualmente o resumo correspondente em `assistente/base_conhecimento/faq/fontes/`, registre a nova data e o novo `sha256_aprovado` em `fontes_aprovadas.json` e gere novamente o índice. Não copie uma fonte para a base ativa antes da aprovação explícita.
+
+## 5. Gere o índice do RAG
 
 Confirme que os dois modelos do Ollama estão acessíveis e gere o índice local:
 
@@ -66,9 +78,9 @@ ollama list
 .\assistente\.venv\Scripts\python.exe -m assistente.backend.ingest_rag
 ```
 
-O script recria a coleção local do Chroma. Execute-o novamente depois de alterar as fontes. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém oito recortes locais de fontes públicas revisadas, com URL e referência temporal. O índice não é versionado; a ingestão não atualiza automaticamente o conteúdo publicado pelas fontes.
+O script recria a coleção local do Chroma. Execute-o novamente depois de alterar fontes já aprovadas. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém oito recortes locais de fontes públicas revisadas, com URL e referência temporal. A coleta de atualizações é manual e exige revisão; o conteúdo nunca é aprovado ou indexado automaticamente.
 
-## 5. Inicie o backend e abra o site
+## 6. Inicie o backend e abra o site
 
 Inicie o FastAPI no computador local:
 
@@ -78,7 +90,7 @@ Inicie o FastAPI no computador local:
 
 Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la. Para ouvir uma resposta, toque em **Ouvir resposta**; o navegador precisa ter uma voz pt-BR instalada e marcada como local. O texto continua disponível se não houver voz compatível.
 
-## 6. Execute os testes fictícios
+## 7. Execute os testes fictícios
 
 Abra outro PowerShell na raiz do repositório e rode:
 

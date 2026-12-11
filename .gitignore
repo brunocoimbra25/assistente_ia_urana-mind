@@ -16,6 +16,7 @@ venv/
 # Indice vetorial e modelos locais
 assistente/indice/
 assistente/**/indice/
+assistente/base_conhecimento/pendentes/
 assistente/local/whisper/
 assistente/local/piper/
 assistente/bin/
