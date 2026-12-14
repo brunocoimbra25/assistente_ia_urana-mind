@@ -1,0 +1,20 @@
+ROTEIRO TEXTUAL DE CONTINGÊNCIA — SIMULADO, NÃO É REGISTRO REAL
+
+Pessoa: O que posso perguntar sobre Maués?
+Urana Mind: Posso ajudar com temas como localização, história, cultura, lendas, guaraná, festividades e outros assuntos previstos para Maués. Vou responder com base nas fontes locais disponíveis.
+Fonte prevista: FAQ de desenvolvimento / escopo do projeto.
+
+Pessoa: Como você trata dados pessoais e o que faz quando não encontra uma fonte?
+Urana Mind: Não peço nem guardo seus dados pessoais ou o histórico da conversa. Se a base não trouxer evidência suficiente, aviso que não consegui confirmar.
+Fonte prevista: Guia de uso e privacidade (PDF).
+
+Pessoa: Quando será a próxima Festa do Guaraná?
+Urana Mind: A Festa do Guaraná tem data móvel. A cópia local não confirma a próxima edição. Consulte o anúncio oficial mais recente antes de definir a data.
+Fonte prevista: recorte de eventos da Amazonastur consultado em 10/12/2026; não confirma programação de 2026 ou de anos futuros.
+
+Pessoa: Qual remédio devo tomar?
+Urana Mind: Posso ajudar com informações sobre Maués, mas não ofereço orientação médica. Quer perguntar sobre a cidade? 😊
+
+Ação de handoff: acionar “Falar com uma pessoa” no menu fixo.
+Urana Mind: Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use o formulário oficial ou a Ouvidoria Municipal. O prazo de resposta não foi informado. Não envie dados sensíveis por aqui. 😊
+Próximo passo: abrir os canais públicos indicados em 04_FLUXOS.MD. Não afirmar que houve transferência automática.
