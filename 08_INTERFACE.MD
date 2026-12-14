@@ -69,7 +69,7 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 | Não depender apenas da cor | atende | A interface identifica “Urana Mind · IA” e “Você” por texto e usa posição diferente nos balões. |
 | Rótulos e alvos de toque | atende | Campo de pergunta e botões têm rótulos; controles de voz/envio, sugestões, correção, áudio e navegação têm alvos de pelo menos 44 px. |
 | Movimento reduzido | atende | O CSS já respeita `prefers-reduced-motion`; falta validar visualmente a animação nesse modo. |
-| Layout de celular | atende | Capturas geradas em 520 × 1040 px no breakpoint responsivo. Ainda falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
+| Layout de celular | a verificar | Capturas geradas em 520 × 1040 px no breakpoint responsivo. Ainda falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
 
 ## Melhorias previstas
 

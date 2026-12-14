@@ -165,7 +165,7 @@ async function submitQuestion(question) {
     if (!response.ok) {
       const errorBody = await response.json().catch(() => ({}));
       if (response.status === 413 || response.status === 422) {
-        addMessage(errorBody.detail || "Não recebi uma pergunta válida. Resuma a pergunta e tente de novo. 😊", "assistant", [], { correctable: true });
+        addMessage(errorBody.detail || "Não recebi uma pergunta completa. Pode falar de novo ou digitar? 😊", "assistant", [], { correctable: true });
         return;
       }
       throw new Error(`HTTP ${response.status}`);

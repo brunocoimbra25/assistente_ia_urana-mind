@@ -16,7 +16,7 @@ Os temas de `consultar_informacao_maues` incluem localização, história, mitos
 
 ## Fluxo principal
 
-1. **Início e apresentação.** Na primeira mensagem, o assistente diz: “Olá! Eu sou o assistente_ia_urana-mind, uma IA para ajudar você a conhecer Maués. Pode perguntar por voz ou texto. 😊”
+1. **Início e apresentação.** Na primeira mensagem, o assistente diz: “Olá! Eu sou o Urana Mind, uma IA para ajudar você a conhecer Maués. Pode perguntar por voz ou texto. 😊”
 2. **Recebimento da pergunta.** Antes de aceitar uma nova pergunta, o site verifica a contagem temporária. **Decisão:** a pessoa já usou as dez perguntas permitidas neste período? Se sim: “Você chegou ao limite de perguntas deste navegador. Poderá perguntar de novo daqui a quatro horas. 😊” O fluxo termina até esse prazo. Se não, aceita a pergunta e a resposta aparece em texto. Quando houver uma voz pt-BR local compatível, também é falada e acompanhada pela animação. O contador guarda somente a contagem temporária, sem o conteúdo das perguntas, e expira após quatro horas.
 3. **Verificação de escopo.** **Decisão:** a pergunta trata de Maués e está dentro do escopo? Se não: “Posso ajudar com informações sobre Maués, mas esse assunto está fora do que consigo responder. Quer perguntar sobre a história, a cultura ou as festas da cidade? 😊” Se sim, continua.
 4. **Consulta à base local.** O assistente diz: “Vou conferir as fontes locais sobre essa informação. 🔎” **Decisão:** a base local contém evidência suficiente? Se não: “Não consegui entender ou confirmar sua pergunta. Você pode dizer de outro jeito ou escrever aqui?” Se sim, continua. A pergunta não é enviada à web nem a uma API externa.
