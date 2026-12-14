@@ -73,7 +73,7 @@ Bancos SQLite gerados, `.env`, índice vetorial, dependências e modelos locais 
 - **Dados pendentes:** marcadores `A PREENCHER` continuam visíveis em alguns materiais de teste e exemplos de respostas simuladas. Eles indicam ausência de dado confirmado e não devem ser apresentados como fatos.
 - **Fontes municipais:** a base contém nomes e e-mails de trabalho publicados na página de estrutura organizacional da Prefeitura, copiados com a data da consulta. São dados reais de contato público, incluídos conforme aprovação do autor; como não houve confirmação por um segundo canal, revise a atualidade antes de divulgação. Isso é uma exceção explícita ao uso exclusivo de dados fictícios.
 - **Segurança:** a varredura do histórico não encontrou o e-mail pessoal do criador nem padrões conhecidos de token/chave. A lista de arquivos rastreados não contém `.env`, banco SQLite gerado ou índice vetorial. Os nomes e e-mails públicos municipais são dados reais intencionais da base, não credenciais.
-- **GitHub:** repositório remoto configurado; o estado do professor como colaborador não foi confirmado. A página de permissões exigiu reautenticação por e-mail, que não foi acionada.
+- **GitHub:** Maik Elamide ([@maikelamide](https://github.com/maikelamide)) está listado como colaborador do repositório, conforme confirmação do autor.
 
 Veja os requisitos e o status detalhado por item em [BLUEPRINT.MD](BLUEPRINT.MD) e as medições e pendências de integração em [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
 
