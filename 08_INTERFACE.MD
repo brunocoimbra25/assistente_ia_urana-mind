@@ -73,10 +73,8 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 
 ## Melhorias previstas
 
-1. **Prioridade alta:** manter o avatar aprovado e refinar o cabeçalho, a hierarquia visual e a leitura dos balões, sem alterar o tom da persona.
-2. **Prioridade alta:** adicionar o menu fixo “Início” e “Falar com uma pessoa”, preservando a explicação de que a transferência é apenas para canais públicos.
-3. **Prioridade alta:** adicionar “Não era isso?” após respostas e implementar as mensagens desta seção para falhas e handoff.
-4. **Prioridade alta:** aumentar os alvos de toque, espaçamento e tamanho de texto para uso no celular e zoom.
-5. **Prioridade alta:** medir contraste de todos os pares de cores e ajustar os que ficarem abaixo de 4,5:1.
-6. **Prioridade média:** validar teclado, foco, leitor de tela, fonte ampliada e `aria-live` em navegador compatível.
-7. **Prioridade média:** validar teclado, leitor de tela, zoom de 200% e outros tamanhos de celular; aplicar o roteiro de usabilidade com colegas.
+1. **Prioridade alta:** validar a interface em 360 × 640 px e com zoom de 200%, conferindo que não há rolagem horizontal nem controles ocultos.
+2. **Prioridade alta:** percorrer todas as funções com teclado e conferir foco visível, ordem de leitura e anúncios com leitor de tela.
+3. **Prioridade média:** medir os estados e pares de cores restantes; os sete pares principais já passaram da razão 4,5:1.
+4. **Prioridade média:** aplicar `docs/TESTE_USABILIDADE.MD` com 3 a 5 colegas, registrar as observações e corrigir os pontos em que travarem.
+5. **Prioridade baixa:** confirmar em aparelhos reais se Manrope e DM Sans estão disponíveis; manter os fallbacks sans-serif onde não estiverem.
