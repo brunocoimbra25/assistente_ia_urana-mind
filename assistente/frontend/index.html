@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#0d4e45">
     <meta name="description" content="Assistente de IA para conhecer Maués, Amazonas.">
     <title>Urana Mind — Maués</title>
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="Urana Mind, início">
-          <span class="brand-mark" aria-hidden="true">u</span>
+          <span class="brand-mark" aria-hidden="true"><i class="brand-sun"></i><i class="brand-river"></i><i class="brand-leaf"></i></span>
           <span><strong>urana mind</strong><small>seu guia por Maués</small></span>
         </a>
         <span class="local-badge"><span class="status-dot"></span> Assistente local</span>
@@ -28,8 +28,8 @@
         <div class="welcome-copy">
           <p class="eyebrow">UM OLHAR SOBRE O NOSSO LUGAR</p>
           <h1 id="welcome-title">Oi! Vamos conhecer <em>Maués?</em></h1>
-          <p>Sou o assistente_ia_urana-mind, uma IA acolhedora para ajudar você a descobrir mais sobre a cidade. 😊</p>
-          <p class="disclosure">As respostas são preparadas neste computador. Não envie dados pessoais.</p>
+          <p>Sou Urana Mind, uma assistente de IA para ajudar você a conhecer Maués. 😊</p>
+          <p class="disclosure">Respondo com base nas fontes locais. Não dou orientação médica, jurídica ou financeira. Você pode fazer até 10 perguntas a cada 4 horas. Não envie dados pessoais.</p>
         </div>
       </section>
 
@@ -38,7 +38,7 @@
           <div><span class="live-dot"></span><strong>Conversa</strong></div>
           <span id="remaining" class="remaining">10 perguntas disponíveis</span>
         </div>
-        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+        <div id="messages" class="messages" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions text">
           <article class="message assistant-message">
             <span class="message-avatar" aria-hidden="true">u</span>
             <div class="bubble-wrap"><span class="speaker">Urana Mind <span>· IA</span></span>
@@ -46,7 +46,8 @@
             </div>
           </article>
         </div>
-        <div id="typing" class="typing" hidden><span></span><span></span><span></span><span>Estou preparando a resposta…</span></div>
+        <div id="typing" class="typing" role="status" aria-live="polite" hidden><span></span><span></span><span></span><span>Consultando as fontes locais…</span></div>
+        <p id="wait-note" class="wait-note" role="status" hidden>A consulta local está demorando. Você pode aguardar ou tentar de novo em instantes. Sua pergunta não foi enviada à internet. 😊</p>
         <form id="chat-form" class="composer">
           <label class="sr-only" for="question">Digite sua pergunta sobre Maués</label>
           <textarea id="question" rows="1" maxlength="2000" placeholder="Escreva sua pergunta sobre Maués…" required></textarea>
@@ -63,17 +64,21 @@
       <section class="quick-area" aria-label="Sugestões de perguntas">
         <span class="quick-label">Pode começar por aqui</span>
         <div class="quick-prompts">
-          <button type="button" data-question="Que temas o assistente cobre?">O que posso perguntar?</button>
           <button type="button" data-question="O que você sabe sobre o guaraná de Maués?">Guaraná de Maués</button>
-          <button type="button" data-question="Quais são as fontes de informação?">Fontes consultadas</button>
+          <button type="button" data-question="Conte a história de Maués.">História da cidade</button>
+          <button type="button" data-question="Quais são as festas de Maués?">Festividades</button>
+          <button type="button" data-question="Conte uma lenda de Maués.">Cultura e lendas</button>
         </div>
       </section>
 
       <footer class="footer">
         <p>Feito para ajudar você a conhecer Maués. <span aria-hidden="true">🌿</span></p>
-        <button id="help-button" type="button" class="text-button">Preciso de ajuda</button>
       </footer>
     </main>
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <a class="nav-item is-active" href="/" aria-current="page"><span aria-hidden="true">⌂</span><span>Início</span></a>
+      <button id="help-button" class="nav-item" type="button"><span aria-hidden="true">♡</span><span>Falar com uma pessoa</span></button>
+    </nav>
     <div id="toast" class="toast" role="status" hidden></div>
   </body>
 </html>

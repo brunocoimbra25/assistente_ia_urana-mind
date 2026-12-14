@@ -9,6 +9,7 @@ const toast = document.querySelector("#toast");
 const recordButton = document.querySelector("#record");
 const voiceStatus = document.querySelector("#voice-status");
 const mascot = document.querySelector(".mascot");
+const waitNote = document.querySelector("#wait-note");
 
 const SESSION_KEY = "urana_session_id";
 let toastTimer;
@@ -40,13 +41,13 @@ function showToast(message) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, 3800);
 }
 
-function addMessage(text, who, sources = []) {
+function addMessage(text, who, sources = [], options = {}) {
   const article = document.createElement("article");
   article.className = `message ${who}-message`;
   const avatar = document.createElement("span");
   avatar.className = "message-avatar";
   avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = who === "assistant" ? "u" : "Você";
+  avatar.textContent = who === "assistant" ? "" : "Você";
   const wrap = document.createElement("div");
   wrap.className = "bubble-wrap";
   if (who === "assistant") {
@@ -116,9 +117,30 @@ function addMessage(text, who, sources = []) {
     });
     wrap.append(list);
   }
+  if (who === "assistant" && options.correctable) {
+    const correction = document.createElement("button");
+    correction.type = "button";
+    correction.className = "correction-button";
+    correction.textContent = "Não era isso?";
+    correction.setAttribute("aria-label", "Corrigir a resposta do assistente");
+    correction.addEventListener("click", () => {
+      addMessage("Sem problema! Escolha o assunto certo ou escreva o que você queria saber. 😊", "assistant");
+      input.focus();
+    });
+    wrap.append(correction);
+  }
+  if (who === "assistant" && options.retry) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "retry-button";
+    retry.textContent = "Tentar de novo";
+    retry.addEventListener("click", () => void submitQuestion(options.retry));
+    wrap.append(retry);
+  }
   article.append(avatar, wrap);
   messages.append(article);
   messages.scrollTop = messages.scrollHeight;
+  return article;
 }
 
 async function submitQuestion(question) {
@@ -130,6 +152,8 @@ async function submitQuestion(question) {
   charCount.textContent = "0 / 2000";
   sendButton.disabled = true;
   typing.hidden = false;
+  waitNote.hidden = true;
+  const waitTimer = setTimeout(() => { waitNote.hidden = false; }, 5000);
   setMascotState("thinking");
   messages.scrollTop = messages.scrollHeight;
   try {
@@ -138,24 +162,33 @@ async function submitQuestion(question) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mensagem: text, sessao_id: sessionId() }),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      const errorBody = await response.json().catch(() => ({}));
+      if (response.status === 413 || response.status === 422) {
+        addMessage(errorBody.detail || "Não recebi uma pergunta válida. Resuma a pergunta e tente de novo. 😊", "assistant", [], { correctable: true });
+        return;
+      }
+      throw new Error(`HTTP ${response.status}`);
+    }
     const result = await response.json();
     if (result.sessao_id) localStorage.setItem(SESSION_KEY, result.sessao_id);
-    addMessage(result.texto || "Não consegui preparar uma resposta agora.", "assistant", result.fontes || []);
+    addMessage(result.texto || "Não consegui preparar uma resposta agora.", "assistant", result.fontes || [], { correctable: !result.handoff });
     const count = Number.isInteger(result.perguntas_restantes) ? result.perguntas_restantes : null;
     if (count !== null) remaining.textContent = `${count} ${count === 1 ? "pergunta disponível" : "perguntas disponíveis"}`;
-    if (result.handoff) addPublicChannels();
+    if (result.handoff) addPublicChannels(false);
   } catch {
-    addMessage("Tive um problema para chegar ao assistente local. Confira se o backend está iniciado e tente de novo. 😊", "assistant");
+    addMessage("Tive um problema ao consultar a base local. Tente novamente daqui a pouco ou faça outra pergunta sobre Maués. 😊", "assistant", [], { retry: text });
   } finally {
+    clearTimeout(waitTimer);
     typing.hidden = true;
+    waitNote.hidden = true;
     sendButton.disabled = false;
     setMascotState("idle");
     input.focus();
   }
 }
 
-function addPublicChannels() {
+function addPublicChannels(showNotice = true) {
   const article = document.createElement("article");
   article.className = "message assistant-message";
   const avatar = document.createElement("span");
@@ -167,9 +200,14 @@ function addPublicChannels() {
   const speaker = document.createElement("span");
   speaker.className = "speaker";
   speaker.textContent = "Canais públicos de Maués";
-  const bubble = document.createElement("div");
-  bubble.className = "bubble";
-  bubble.textContent = "Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use um dos canais oficiais. O prazo de resposta não foi informado. Não envie dados sensíveis por aqui. 😊";
+  if (showNotice) {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = "Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use o formulário oficial ou a Ouvidoria Municipal. O prazo de resposta não foi informado. Não envie dados sensíveis por aqui. 😊";
+    wrap.append(speaker, bubble);
+  } else {
+    wrap.append(speaker);
+  }
   const list = document.createElement("div");
   list.className = "sources";
   [["Fale com a Prefeitura", "https://www.maues.am.gov.br/fale-conosco/"], ["Ouvidoria Municipal", "https://www.maues.am.gov.br/ouvidoria/"], ["Secretarias municipais", "https://www.maues.am.gov.br/estrutura/"]].forEach(([label, url], index) => {
@@ -181,7 +219,7 @@ function addPublicChannels() {
     link.textContent = label;
     list.append(link);
   });
-  wrap.append(speaker, bubble, list);
+  wrap.append(list);
   article.append(avatar, wrap);
   messages.append(article);
   messages.scrollTop = messages.scrollHeight;
@@ -317,3 +355,26 @@ recordButton.addEventListener("click", async () => {
     showToast("Permita o uso do microfone para gravar, ou digite sua pergunta.");
   }
 });
+
+// Modos locais de captura para documentar a interface sem consultar o Ollama.
+const captureMode = new URLSearchParams(window.location.search).get("captura") || window.location.hash.slice(1);
+if (captureMode === "fluxo" || captureMode === "captura-fluxo") {
+  messages.replaceChildren();
+  addMessage("O que posso perguntar?", "user");
+  addMessage(
+    "Você pode perguntar sobre localização, história, cultura, lendas, guaraná, festividades e outros temas de Maués. 😊",
+    "assistant",
+    [{ titulo: "Requisitos do assistente — escopo" }],
+    { correctable: true },
+  );
+} else if (captureMode === "handoff" || captureMode === "captura-handoff") {
+  messages.replaceChildren();
+  addMessage("Quero falar com uma pessoa.", "user");
+  addMessage(
+    "Não consigo transferir você para uma pessoa por aqui. Para falar com a Prefeitura, use o formulário oficial ou a Ouvidoria Municipal. O prazo de resposta não foi informado. Não envie dados sensíveis por aqui. 😊",
+    "assistant",
+    [],
+    { correctable: false },
+  );
+  addPublicChannels(false);
+}

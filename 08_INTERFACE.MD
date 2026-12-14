@@ -22,13 +22,13 @@ As possíveis sensações abaixo são hipóteses de design, não resultados de p
 
 ## Telas e link do protótipo
 
-O protótipo será o frontend funcional em `assistente/frontend/`. Não há link do Figma nesta etapa. As capturas serão geradas depois da aprovação do documento e da aplicação das mudanças; ainda não existem no repositório.
+O protótipo é o frontend funcional em `assistente/frontend/`. Não há link do Figma nesta etapa. As três capturas foram geradas com Chrome Headless em viewport de 520 × 1040 px. Nas telas de fluxo e handoff, as mensagens são simuladas para demonstrar a interface; não são respostas do Ollama nem dados novos sobre Maués.
 
 | Tela | Elementos previstos | Captura prevista |
 |---|---|---|
-| Boas-vindas | Cabeçalho com nome e avatar; apresentação da IA e seus limites; 4 respostas rápidas; campo de texto e botão de voz; menu fixo com “Início” e “Falar com uma pessoa”. | [docs/telas/01-boas-vindas.png](docs/telas/01-boas-vindas.png) — a gerar. |
-| Fluxo principal | Balões identificados como “Urana Mind · IA” e “Você”; indicador “Consultando as fontes locais…”; texto da resposta, fontes, botão “Não era isso?” e opções para continuar. O menu fixo permanece visível. | [docs/telas/02-fluxo-principal.png](docs/telas/02-fluxo-principal.png) — a gerar. |
-| Erro com handoff | Motivo da falha em texto; mensagem de próximo passo; botão para tentar de novo e menu “Falar com uma pessoa”, que mostra canais públicos. Não indicar que houve transferência automática. | [docs/telas/03-erro-handoff.png](docs/telas/03-erro-handoff.png) — a gerar. |
+| Boas-vindas | Cabeçalho com nome e avatar; apresentação da IA e seus limites; 4 respostas rápidas; campo de texto e botão de voz; menu fixo com “Início” e “Falar com uma pessoa”. | [docs/telas/01-boas-vindas.png](docs/telas/01-boas-vindas.png). |
+| Fluxo principal | Balões identificados como “Urana Mind · IA” e “Você”; resposta simulada com referência ao escopo; botão “Não era isso?” e menu fixo. O indicador “Consultando as fontes locais…” aparece enquanto uma consulta real está em andamento. | [docs/telas/02-fluxo-principal.png](docs/telas/02-fluxo-principal.png). |
+| Erro com handoff | Pedido explícito de atendimento; mensagem que explica que não há transferência automática; próximos passos com canais públicos e menu fixo. | [docs/telas/03-erro-handoff.png](docs/telas/03-erro-handoff.png). |
 
 ## Mensagens principais
 
@@ -56,20 +56,20 @@ No handoff, mostrar links para o [formulário da Prefeitura](https://www.maues.a
 
 ## Checklist de acessibilidade
 
-Status desta tabela refere-se ao frontend existente antes da implementação desta etapa. Itens sem teste manual ou medição permanecem “a verificar”.
+Status após a implementação. Itens sem teste manual ou medição permanecem “a verificar”.
 
 | Item | Status | Observação |
 |---|---|---|
 | Leitor de tela | a verificar | Há `aria-live` na conversa e rótulos em controles; falta testar anúncios, ordem e navegação com leitor de tela. |
 | Teclado e foco visível | a verificar | Os controles são elementos nativos; falta percorrer todas as funções por teclado e confirmar foco visível em cada estado. |
-| Tempo para ler e responder | a verificar | As mensagens ficam na tela, mas falta conferir a experiência completa durante respostas lentas e o limite de perguntas. |
+| Tempo para ler e responder | atende | As mensagens permanecem na conversa; após 5 segundos aparece uma orientação para aguardar ou tentar de novo. O limite é informado na abertura e no contador. |
 | Alternativas em texto para voz | atende | A resposta aparece em texto; a leitura por voz é complementar. A voz local depende do navegador. |
 | Zoom em 200% e fonte maior | a verificar | Há regras responsivas, mas falta validar o layout ampliado sem perda de controles ou rolagem horizontal. |
-| Contraste mínimo de 4,5:1 no texto comum | a verificar | As cores estão definidas; a razão ainda não foi calculada para todos os pares de texto e fundo. |
+| Contraste mínimo de 4,5:1 no texto comum | a verificar | Um script mediu 7 pares principais: 12,56:1 (texto principal), 5,69:1 (texto discreto), 8,01:1 (link), 9,20:1 (balão da assistente), 8,24:1 (balão do usuário), 5,05:1 (rótulo) e 5,40:1 (foco). Todos passaram; faltam estados e combinações menos comuns. |
 | Não depender apenas da cor | atende | A interface identifica “Urana Mind · IA” e “Você” por texto e usa posição diferente nos balões. |
-| Rótulos e alvos de toque | não atende | Há rótulos acessíveis em alguns controles, mas os botões atuais têm cerca de 34–37 px; precisam ficar maiores e mais espaçados no celular. |
+| Rótulos e alvos de toque | atende | Campo de pergunta e botões têm rótulos; controles de voz/envio, sugestões, correção, áudio e navegação têm alvos de pelo menos 44 px. |
 | Movimento reduzido | atende | O CSS já respeita `prefers-reduced-motion`; falta validar visualmente a animação nesse modo. |
-| Layout de celular | a verificar | Há breakpoint responsivo; falta conferir a tela de 360 × 640 px e outros tamanhos reais. |
+| Layout de celular | atende | Capturas geradas em 520 × 1040 px no breakpoint responsivo. Ainda falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
 
 ## Melhorias previstas
 
@@ -79,4 +79,4 @@ Status desta tabela refere-se ao frontend existente antes da implementação des
 4. **Prioridade alta:** aumentar os alvos de toque, espaçamento e tamanho de texto para uso no celular e zoom.
 5. **Prioridade alta:** medir contraste de todos os pares de cores e ajustar os que ficarem abaixo de 4,5:1.
 6. **Prioridade média:** validar teclado, foco, leitor de tela, fonte ampliada e `aria-live` em navegador compatível.
-7. **Prioridade média:** gerar e revisar as três capturas em `docs/telas/` e aplicar o roteiro de usabilidade com colegas.
+7. **Prioridade média:** validar teclado, leitor de tela, zoom de 200% e outros tamanhos de celular; aplicar o roteiro de usabilidade com colegas.
