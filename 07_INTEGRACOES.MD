@@ -296,11 +296,12 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 | Roteador → CSV | Testada | Conector verificado com dados fictícios. |
 | Ingestor → PDF | Testada | Extração de texto verificada no PDF de demonstração; teste de recuperação usa conteúdo fictício. |
 | Ingestor → FAQ | Testada | Leitura e recuperação verificadas com FAQ fictícia. |
-| Suite de testes | Testada | 25 testes passaram em `python -m unittest discover -s assistente\testes -v`; dados fictícios, sem chamadas a serviços externos. Inclui integridade das fontes cadastradas, privacidade, limite de quatro horas, chat, contexto ausente, extração com escopo e recusa aos três tipos de aconselhamento. |
+| Suíte automatizada | Testada | 26 testes passaram em `python -m unittest discover -s assistente/testes -p 'test*.py' -v`. A regressão real dos 15 casos teve 9 aprovados e 6 falhas; ver [09_TESTES.MD](09_TESTES.MD). |
 | Conteúdo de fontes públicas oficiais | Curado, aprovado e indexado | Oito recortes locais com URLs oficiais e data/ano de referência. A cópia não é busca em tempo real. Empresas e perfis sociais continuam sem diretório validado. |
+| Regressão conversacional | Executada em 14/12/2026 | 15 casos reais no backend local: 9 passaram e 6 falharam. Detalhes e respostas em [09_TESTES.MD](09_TESTES.MD). |
 | Coletor de atualizações públicas | Implementado; revisão manual | Executado em 10/12/2026. Seis fontes foram extraídas e os dados A–F foram aprovados, resumidos e incorporados à base; duas páginas do IBGE responderam HTTP 403. O índice foi reconstruído com 39 trechos. As cópias brutas permanecem em pasta local ignorada e nunca são lidas pelo RAG. |
 | Desempenho RAG + LLM | Medido; meta não atingida | Com `qwen3.5:2b` e respostas diretas locais para três perguntas exatas, média 5,59 s, P90 10,62 s e 8/20 até 5 s; 20/20 respostas trouxeram metadados de fontes. O cronômetro termina na resposta do backend, sem medir o início do áudio. A revisão manual da última rodada marcou 10/10 respostas corretas. |
 | Teste de usabilidade com participantes | Pendente | O roteiro anônimo está pronto; ainda é necessário aplicar com cinco pessoas reais e registrar resultados sem identificá-las. |
 | API externa ou sistema municipal real | Planejada | Nenhum serviço real está conectado. Depende de autorização, acesso e nova revisão de privacidade. |
 
-Estado atualizado em 10/12/2026. Nenhuma integração está em produção. A validação manual de microfone, voz de saída e animação no navegador continua pendente. A meta de velocidade falhou no hardware medido; o teste com participantes ainda não ocorreu.
+Estado atualizado em 14/12/2026. Nenhuma integração está em produção. A validação manual de microfone, voz de saída, animação e a meta de latência falada continuam pendentes; a regressão conversacional revelou seis falhas. O teste com participantes ainda não ocorreu.

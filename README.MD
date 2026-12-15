@@ -28,9 +28,12 @@ As perguntas, transcrições, base e índice permanecem no computador durante a 
 - [Tecnologia](06_TECNOLOGIA.MD)
 - [Integrações](07_INTEGRACOES.MD)
 - [Interface e jornada](08_INTERFACE.MD)
+- [Testes e métricas](09_TESTES.MD)
 - [Blueprint do projeto](BLUEPRINT.MD)
 - [Roteiro de usabilidade](docs/TESTE_USABILIDADE.MD)
 - [Roteiro da apresentação](docs/APRESENTACAO.MD)
+- [Conversa de demonstração](docs/DEMO_CONVERSA.MD)
+- [Melhorias pendentes](docs/MELHORIAS_PENDENTES.MD)
 - [Instruções da IA](assistente/instrucoes.md)
 - [Como rodar localmente](assistente/COMO_RODAR.md)
 - Capturas: [boas-vindas](docs/telas/01-boas-vindas.png), [conversa](docs/telas/02-fluxo-principal.png), [handoff](docs/telas/03-erro-handoff.png)
@@ -41,18 +44,18 @@ Siga [assistente/COMO_RODAR.md](assistente/COMO_RODAR.md) para instalar dependê
 
 ## Como testar
 
-No PowerShell, na raiz do repositório:
+No PowerShell, na raiz do repositório, rode os testes automatizados:
 
 ```powershell
-python -m unittest discover -s assistente\testes -v
+python -m unittest discover -s assistente\testes -p 'test*.py' -v
 ```
 
-Os casos usam dados fictícios, sem chamar serviços externos. Na revisão final de 14/12/2026, os 25 testes passaram em 8,0 segundos.
+Os 26 testes automatizados passaram em 2,8 segundos na última execução. Para rodar os 15 casos de conversa, inicie o backend e o Ollama conforme [COMO_RODAR.md](assistente/COMO_RODAR.md) e siga a execução registrada em [09_TESTES.MD](09_TESTES.MD). A bateria mais recente teve 9 casos aprovados e 6 falhas; não está toda aprovada.
 
 ## Estrutura
 
 ```text
-01_PROBLEMA.MD ... 08_INTERFACE.MD   Documentos das etapas
+01_PROBLEMA.MD … 04_FLUXOS.MD, 06_TECNOLOGIA.MD … 09_TESTES.MD
 BLUEPRINT.MD                         Resumo consolidado
 assistente/backend/                  API, roteador, RAG e conectores
 assistente/frontend/                 Site responsivo
@@ -66,11 +69,11 @@ Bancos SQLite gerados, `.env`, índice vetorial, dependências e modelos locais 
 
 ## Status final da revisão
 
-- **Pronto e testado:** backend local, interface web, entrada por texto, transcrição local disponível, roteador híbrido, RAG com fontes aprovadas e 25 testes automatizados.
-- **Parcial:** oito recortes oficiais aprovados; a base ainda não cobre todos os temas, e o desempenho não alcançou a meta de tempo. No último benchmark executado com o Ollama, 8/20 respostas de texto terminaram em até cinco segundos (média 5,59 s; P90 10,62 s). A tentativa de repetir a medição em 14/12/2026 não pôde rodar: Ollama não estava acessível em `127.0.0.1:11434`.
+- **Pronto e testado:** backend e RAG locais; interface web; entrada por texto; transcrição local disponível; proteção de CPF antes do RAG/LLM; 26 testes automatizados passaram.
+- **Parcial:** na regressão de 15 casos, 9 passaram e 6 falharam. A precisão do roteador foi 9/15; o handoff após três falhas ainda não funciona como previsto. A média textual foi 14,083 s, com 13/15 respostas em até cinco segundos; a meta de áudio em 20 perguntas não foi comprovada.
 - **Pendente:** teste de usabilidade com participantes; validação manual de microfone, voz e animação; testes de acessibilidade em leitor de tela, teclado, zoom de 200% e viewport 360 × 640; confirmação de HTTPS antes de publicação pública.
 - **Sem produção:** não há integração com sistema municipal real. Empresas e perfis sociais continuam sem diretório validado; o assistente deve recusar informação sem fonte adequada.
-- **Dados pendentes:** marcadores `A PREENCHER` continuam visíveis em alguns materiais de teste e exemplos de respostas simuladas. Eles indicam ausência de dado confirmado e não devem ser apresentados como fatos.
+- **Dados pendentes:** marcadores `A PREENCHER` continuam visíveis na FAQ, planilha, seed SQL e exemplos de integrações. Eles indicam ausência de dado confirmado e não devem ser apresentados como fatos.
 - **Fontes municipais:** a base contém nomes e e-mails de trabalho publicados na página de estrutura organizacional da Prefeitura, copiados com a data da consulta. São dados reais de contato público, incluídos conforme aprovação do autor; como não houve confirmação por um segundo canal, revise a atualidade antes de divulgação. Isso é uma exceção explícita ao uso exclusivo de dados fictícios.
 - **Segurança:** a varredura do histórico não encontrou o e-mail pessoal do criador nem padrões conhecidos de token/chave. A lista de arquivos rastreados não contém `.env`, banco SQLite gerado ou índice vetorial. Os nomes e e-mails públicos municipais são dados reais intencionais da base, não credenciais.
 - **GitHub:** Maik Elamide ([@maikelamide](https://github.com/maikelamide)) está listado como colaborador do repositório, conforme confirmação do autor.

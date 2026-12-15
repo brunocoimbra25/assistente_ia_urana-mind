@@ -73,7 +73,7 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 
 ## 9. Status atual
 
-O registro do projeto informa 25 testes automatizados aprovados com dados fictícios. Na última revisão manual, 10/10 respostas para dados com evidência estruturada foram corretas; isso não mede a cobertura de todos os temas. A medição de velocidade foi 8/20 respostas de texto em até cinco segundos, com média de 5,59 s e P90 de 10,62 s. Usabilidade com participantes e validação manual de voz/animação seguem pendentes. Status detalhado: [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
+Na regressão de 14/12/2026, 9/15 casos passaram e 6/15 falharam; os 26 testes automatizados passaram. A precisão do roteador ficou em 9/15 e o tempo médio textual em 14,083 s, com 13/15 em até cinco segundos. A meta de fala, usabilidade com participantes e validação manual da voz/animação continuam sem comprovação. Veja [09_TESTES.MD](09_TESTES.MD), [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
 
 | Requisito Must | Status atual |
 |---|---|
@@ -81,8 +81,8 @@ O registro do projeto informa 25 testes automatizados aprovados com dados fictí
 | RF-02 — Texto, voz local e animação | Parcial: interface mantém o texto e implementa áudio/animação; validação manual no navegador pendente. |
 | RF-03 — Informações nos temas definidos sobre Maués | Parcial: oito recortes oficiais aprovados; empresas e perfis sociais não têm diretório validado. |
 | RF-04 — Consulta, citação e paráfrase de fontes aprovadas | Testada: RAG local recuperou metadados de fonte em 20/20 respostas; a base não cobre todos os temas. |
-| RF-05 — Informar quando não há suporte | Implementada e coberta pela suíte de testes. |
-| RF-06 — Não pedir nem armazenar dados pessoais ou conversas | Implementada e coberta pela suíte de testes fictícios. |
+| RF-05 — Informar quando não há suporte | Parcial: informa quando não confirma, mas CT-13 não acionou o handoff após três tentativas. |
+| RF-06 — Não pedir nem armazenar dados pessoais ou conversas | Proteção de CPF aplicada antes de RAG/LLM; CT-12 passou e testes confirmam que os conectores não são chamados. |
 | RF-07 — Limite de dez perguntas em quatro horas | Implementado e coberto por testes de limite e janela temporária. |
 | RF-08 — Não dar aconselhamento médico, jurídico ou financeiro | Implementado e coberto pela suíte de testes. |
 | RNF-02 — Uso no celular | Parcial: frontend responsivo e capturas em 520 × 1040 px; teste em 360 × 640 px pendente. |
