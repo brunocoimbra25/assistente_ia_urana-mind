@@ -25,6 +25,7 @@ ASSISTENTE_DIR = Path(__file__).resolve().parents[1]
 INSTRUCTIONS_PATH = ASSISTENTE_DIR / "instrucoes.md"
 MAX_QUESTIONS = 10
 WINDOW_DURATION = timedelta(hours=4)
+CPF_PATTERN = re.compile(r"(?<!\d)(?:\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)")
 
 PUBLIC_CHANNELS = [
     {
@@ -175,6 +176,18 @@ class AssistantRouter:
                 intent="consultar_limite_perguntas",
             )
         state.questions_used += 1
+
+        # Interrompe antes da recuperação e do LLM: o conteúdo com CPF não sai
+        # do roteador nem é guardado no estado temporário da conversa.
+        if CPF_PATTERN.search(raw_question):
+            state.consecutive_failures = 0
+            return ChatResult(
+                texto=(
+                    "Por segurança, não compartilhe CPF ou outros dados sensíveis aqui. "
+                    "Não guardo o CPF enviado. Posso ajudar com informações sobre Maués. 😊"
+                ),
+                intent="fora_do_escopo",
+            )
 
         normalized = normalize(raw_question)
         corrected_question = re.sub(

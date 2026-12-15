@@ -514,13 +514,37 @@ class PrivacyAndRequirementTests(unittest.TestCase):
     def test_nao_armazena_texto_sensivel_no_estado_da_conversa(self):
         state = ConversationState()
         private_example = "000.000.000-00"
+        llm = FakeLLM()
+        retriever = FakeRetriever([])
         result = asyncio.run(
-            make_router().handle(f"Meu CPF fictício é {private_example}", state)
+            make_router(llm=llm, retriever=retriever).handle(
+                f"Meu CPF fictício é {private_example}", state
+            )
         )
-        self.assertTrue(result.texto)
+        self.assertEqual(result.intent, "fora_do_escopo")
+        self.assertIn("não compartilhe cpf", result.texto.casefold())
+        self.assertIn("não guardo", result.texto.casefold())
+        self.assertNotIn(private_example, result.texto)
         self.assertNotIn(private_example, repr(state))
+        self.assertNotIn(private_example, repr(result))
+        self.assertEqual(llm.model, "fake-test-only")
         self.assertFalse(hasattr(state, "messages"))
         self.assertFalse(hasattr(state, "history"))
+
+    def test_cpf_nao_e_enviado_ao_llm_ou_ao_rag(self):
+        llm = FakeLLM()
+        retriever = FakeRetriever([])
+        with patch.object(llm, "chat", new=AsyncMock()) as llm_chat, patch.object(
+            retriever, "retrieve"
+        ) as retrieve:
+            result = asyncio.run(
+                make_router(llm=llm, retriever=retriever).handle(
+                    "Meu CPF fictício é 000.000.000-00"
+                )
+            )
+        self.assertEqual(result.intent, "fora_do_escopo")
+        llm_chat.assert_not_awaited()
+        retrieve.assert_not_called()
 
     def test_limite_dez_perguntas_e_reinicio_após_quatro_horas(self):
         router = make_router()
