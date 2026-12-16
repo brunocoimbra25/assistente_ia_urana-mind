@@ -1,0 +1,876 @@
+{
+  "verified_at": "2026-12-15",
+  "categories": [
+    {
+      "id": "pontos-turisticos",
+      "section": "discover",
+      "label": "Pontos turísticos"
+    },
+    {
+      "id": "praias",
+      "section": "discover",
+      "label": "Praias"
+    },
+    {
+      "id": "comunidades",
+      "section": "discover",
+      "label": "Comunidades"
+    },
+    {
+      "id": "atracoes",
+      "section": "discover",
+      "label": "Atrações"
+    },
+    {
+      "id": "passeios",
+      "section": "discover",
+      "label": "Passeios"
+    },
+    {
+      "id": "restaurantes",
+      "section": "food",
+      "label": "Restaurantes"
+    },
+    {
+      "id": "lanchonetes",
+      "section": "food",
+      "label": "Lanchonetes"
+    },
+    {
+      "id": "pizzarias",
+      "section": "food",
+      "label": "Pizzarias"
+    },
+    {
+      "id": "padarias",
+      "section": "food",
+      "label": "Padarias"
+    },
+    {
+      "id": "sorveterias",
+      "section": "food",
+      "label": "Sorveterias"
+    },
+    {
+      "id": "bares",
+      "section": "food",
+      "label": "Bares"
+    },
+    {
+      "id": "outros-alimentos",
+      "section": "food",
+      "label": "Outros estabelecimentos"
+    },
+    {
+      "id": "supermercados",
+      "section": "commerce",
+      "label": "Supermercados"
+    },
+    {
+      "id": "mercadinhos",
+      "section": "commerce",
+      "label": "Mercadinhos e mercados"
+    },
+    {
+      "id": "roupas-calcados",
+      "section": "commerce",
+      "label": "Roupas e calçados"
+    },
+    {
+      "id": "eletronicos",
+      "section": "commerce",
+      "label": "Eletrônicos e informática"
+    },
+    {
+      "id": "construcao-papelaria",
+      "section": "commerce",
+      "label": "Construção e papelaria"
+    },
+    {
+      "id": "auto-nautica-artesanato",
+      "section": "commerce",
+      "label": "Autopeças, náutica e artesanato"
+    },
+    {
+      "id": "hospital",
+      "section": "health",
+      "label": "Hospitais"
+    },
+    {
+      "id": "postos-saude",
+      "section": "health",
+      "label": "Postos e centros de saúde"
+    },
+    {
+      "id": "farmacias",
+      "section": "health",
+      "label": "Farmácias"
+    },
+    {
+      "id": "atendimento-saude",
+      "section": "health",
+      "label": "Outros serviços de saúde"
+    },
+    {
+      "id": "prefeitura",
+      "section": "public-services",
+      "label": "Prefeitura"
+    },
+    {
+      "id": "secretarias",
+      "section": "public-services",
+      "label": "Secretarias municipais"
+    },
+    {
+      "id": "legislativo",
+      "section": "public-services",
+      "label": "Câmara Municipal"
+    },
+    {
+      "id": "servicos-municipais",
+      "section": "public-services",
+      "label": "Serviços municipais"
+    },
+    {
+      "id": "eventos",
+      "section": "events",
+      "label": "Eventos"
+    },
+    {
+      "id": "fatos-municipais",
+      "section": "about",
+      "label": "Dados de Maués"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-prefeitura-sede",
+      "title": "Prefeitura Municipal de Maués — Prefeitura",
+      "url": "https://www.maues.am.gov.br/prefeitura/",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "A página publica o endereço da sede, atendimento de segunda a sexta, das 8h às 17h, e formulário de contato. Não publica telefone nesta página.",
+      "status": "validada"
+    },
+    {
+      "id": "src-prefeitura-estrutura",
+      "title": "Prefeitura Municipal de Maués — Estrutura Organizacional",
+      "url": "https://www.maues.am.gov.br/estrutura/",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "Usada somente para confirmar nomes institucionais publicados. Telefones vazios e nomes de servidores não foram importados.",
+      "status": "validada"
+    },
+    {
+      "id": "src-cnes-lista",
+      "title": "CNES — Estabelecimentos de Saúde do Município de Maués",
+      "url": "https://cnes2.datasus.gov.br/Lista_Es_Municipio.asp?NomeEstado=AMAZONAS&VCodMunicipio=130290&VEstado=13",
+      "source_type": "oficial_federal",
+      "accessed_on": "2026-12-15",
+      "notes": "Confirma nomes e códigos CNES publicados na lista. Não confirma disponibilidade de atendimento, funcionamento em tempo real ou horários de comércio.",
+      "status": "validada"
+    },
+    {
+      "id": "src-cnes-hospital",
+      "title": "CNES — Hospital de Maués Dona Mundiquinha",
+      "url": "https://cnes2.datasus.gov.br/Mod_Conjunto.asp?VCo_Unidade=1302902018144",
+      "source_type": "oficial_federal",
+      "accessed_on": "2026-12-15",
+      "notes": "A ficha exibe atualização em 27/09/2026 e informa endereço, telefone e atendimento sempre aberto. O cadastro não confirma disponibilidade em tempo real.",
+      "status": "validada"
+    },
+    {
+      "id": "src-ibge-maues",
+      "title": "IBGE — Maués, Cidades e Estados",
+      "url": "https://www.ibge.gov.br/cidades-e-estados/am/maues.html",
+      "source_type": "oficial_federal",
+      "accessed_on": "2026-12-15",
+      "notes": "Dados demográficos devem sempre ser exibidos com o ano de referência do indicador.",
+      "status": "validada"
+    },
+    {
+      "id": "src-lei-guarana",
+      "title": "Lei nº 15.216/2025 — Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15216-22-setembro-2025-798016-norma-pl.html",
+      "source_type": "legislacao_federal",
+      "accessed_on": "2026-12-15",
+      "notes": "Confere a Maués o título de Capital Nacional do Guaraná.",
+      "status": "validada"
+    },
+    {
+      "id": "src-camara-historia",
+      "title": "Câmara Municipal de Maués — História da Câmara e criação do município",
+      "url": "https://maues.camaramunicipal.org/pagina/hist-ria-da-c-mara",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "A página atribui a criação do município ao Decreto Provincial de 25 de junho de 1833 e registra a denominação Luséa.",
+      "status": "validada"
+    },
+    {
+      "id": "src-amazonastur-ponta-maresia",
+      "title": "Amazonastur — Serviço de informações turísticas em Maués",
+      "url": "https://www.amazonastur.am.gov.br/governo-do-am-entrega-servico-de-informacoes-turisticas-em-maues/",
+      "source_type": "oficial_estadual",
+      "accessed_on": "2026-12-15",
+      "notes": "A publicação de 31/08/2023 identifica a Praia da Ponta da Maresia como local do Festival de Verão daquela edição. Não confirma acesso, estrutura ou programação atuais.",
+      "status": "validada"
+    },
+    {
+      "id": "src-amazonastur-eventos-2025",
+      "title": "Amazonastur — Calendário de Eventos Culturais 2025",
+      "url": "https://www.amazonastur.am.gov.br/wp-content/uploads/2025/09/amazonastur-calendario-eventos-culturais-2025.pdf#page=42",
+      "source_type": "oficial_estadual",
+      "accessed_on": "2026-12-15",
+      "notes": "Registra Festa do Guaraná e Festival de Verão em calendário de 2025. Não confirma datas das próximas edições.",
+      "status": "validada"
+    },
+    {
+      "id": "src-briefing-autor",
+      "title": "Lista inicial fornecida pelo autor do projeto",
+      "url": null,
+      "source_type": "briefing_do_autor",
+      "accessed_on": "2026-12-15",
+      "notes": "Nomes e detalhes recebidos no pedido de evolução. Não são fonte pública; itens associados permanecem pendentes e ocultos do catálogo público.",
+      "status": "pendente"
+    },
+    {
+      "id": "src-prefeitura-ouvidoria",
+      "title": "Prefeitura de Maués — Ouvidoria",
+      "url": "https://www.maues.am.gov.br/ouvidoria/",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "Publica e-mail institucional, endereço e horários presenciais e eletrônicos da Ouvidoria.",
+      "status": "validada"
+    },
+    {
+      "id": "src-saae-atendimento",
+      "title": "SAAE Maués — Atendimento via WhatsApp",
+      "url": "https://saaemaues.am.gov.br/atendimento-via-whatsapp/",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "Publica WhatsApp, telefones de atendimento e endereço institucional. Não foram importados horários ou e-mail.",
+      "status": "validada"
+    },
+    {
+      "id": "src-camara-contato",
+      "title": "Câmara Municipal de Maués — página institucional",
+      "url": "https://maues.camaramunicipal.org/",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "Publica endereço, e-mail institucional geral e horário de atendimento.",
+      "status": "validada"
+    },
+    {
+      "id": "src-semed-pdf-2026",
+      "title": "Prefeitura de Maués — documento oficial do PSS SEMED 2026",
+      "url": "https://www.maues.am.gov.br/wp-content/uploads/2026/03/RESULTADO-FINAL-DO-PSS-No-01.2026-%E2%80%93-SEMED-RETIFICADO.pdf",
+      "source_type": "oficial_municipal",
+      "accessed_on": "2026-12-15",
+      "notes": "Documento oficial de 2026; usado apenas para o e-mail institucional e endereço da SEMED, não para dados pessoais constantes em listas administrativas.",
+      "status": "validada"
+    }
+  ],
+  "tourist_places": [
+    {
+      "id": "praia-ponta-maresia",
+      "name": "Praia da Ponta da Maresia",
+      "category_id": "praias",
+      "description": "Atrativo citado em publicação da Amazonastur sobre Maués. Condições sazonais, estrutura, localização precisa e orientações de visitação ainda não foram confirmadas.",
+      "source_id": "src-amazonastur-ponta-maresia",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "O nome do atrativo está documentado; detalhes práticos de visitação não estão confirmados."
+    },
+    {
+      "id": "praia-maresia-pend",
+      "name": "Praia da Maresia",
+      "category_id": "praias",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar se é o mesmo local registrado como Praia da Ponta da Maresia."
+    },
+    {
+      "id": "praia-antartica-pend",
+      "name": "Praia da Antártica",
+      "category_id": "praias",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Nome recebido no briefing; confirmar grafia, localização e fonte oficial."
+    },
+    {
+      "id": "avenida-antartica-pend",
+      "name": "Avenida Antártica",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar se deve ser cadastrada como atração ou logradouro."
+    },
+    {
+      "id": "praca-coronel-pend",
+      "name": "Praça Coronel João Verçosa",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar dados oficiais, localização e relevância turística."
+    },
+    {
+      "id": "obelisco-pend",
+      "name": "Obelisco",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar nome oficial e localização."
+    },
+    {
+      "id": "igreja-matriz-pend",
+      "name": "Igreja Matriz Nossa Senhora da Conceição",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar nome oficial, endereço e acesso para visitação."
+    },
+    {
+      "id": "museu-homem-pend",
+      "name": "Museu do Homem",
+      "category_id": "atracoes",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar se há equipamento cultural com esse nome e se está aberto ao público."
+    },
+    {
+      "id": "museu-arqueologico-pend",
+      "name": "Museu Arqueológico",
+      "category_id": "atracoes",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar nome oficial e situação de funcionamento."
+    },
+    {
+      "id": "memorial-casa-faraco-pend",
+      "name": "Memorial Casa Faraco",
+      "category_id": "atracoes",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar existência, nome oficial, visitação e localização."
+    },
+    {
+      "id": "letreiro-pend",
+      "name": "Letreiro Eu Amo Maués",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar local de instalação e permanência."
+    },
+    {
+      "id": "encontro-aguas-pend",
+      "name": "Encontro das Águas",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar referência geográfica, condições de visitação e fonte atual."
+    },
+    {
+      "id": "amana-pend",
+      "name": "Região do Amaná",
+      "category_id": "comunidades",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar território, comunidades envolvidas e regras de visitação."
+    },
+    {
+      "id": "salto-amana-pend",
+      "name": "Salto do Amaná",
+      "category_id": "pontos-turisticos",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "verified_at": null,
+      "status": "pendente",
+      "status_note": "Confirmar nome, acesso, coordenadas e orientações de visitação."
+    }
+  ],
+  "establishments": [
+    {
+      "id": "restaurante-praca-alimentacao-pend",
+      "name": "Praça de Alimentação",
+      "category_id": "outros-alimentos",
+      "section": "food",
+      "address": "Rua Getúlio Vargas, 89, Centro",
+      "source_id": "src-briefing-autor",
+      "status": "pendente",
+      "status_note": "Nome e endereço recebidos no briefing; confirmar existência, endereço e tipo de cadastro."
+    },
+    {
+      "id": "pizzaria-do-rei-pend",
+      "name": "Pizzaria do Rei",
+      "category_id": "pizzarias",
+      "section": "food",
+      "address": "Estrada São João, 100, Ramalho Júnior",
+      "source_id": "src-briefing-autor",
+      "status": "pendente",
+      "status_note": "Nome e endereço recebidos no briefing; confirmar existência, endereço e funcionamento."
+    },
+    {
+      "id": "restaurante-sabor-campo-pend",
+      "name": "Restaurante Sabor do Campo",
+      "category_id": "restaurantes",
+      "section": "food",
+      "address": "Estrada dos Morais, 1182, Santa Tereza",
+      "source_id": "src-briefing-autor",
+      "status": "pendente",
+      "status_note": "Nome e endereço recebidos no briefing; confirmar existência, endereço e funcionamento."
+    },
+    {
+      "id": "hospital-mundiquinha",
+      "name": "Hospital de Maués Dona Mundiquinha — Hospital Raimunda Francisca Dinelli da Silva",
+      "category_id": "hospital",
+      "section": "health",
+      "description": "Unidade identificada no CNES. Confira a ficha oficial para atualização e atendimento.",
+      "address": "Estrada Miri Moraes, s/n, Prédio Mário Fonseca, Maués/AM, CEP 69193-234",
+      "phone": "(92) 3542-1282",
+      "hours": "Sempre aberto (conforme ficha CNES consultada)",
+      "source_id": "src-cnes-hospital",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Dados cadastrais verificados na ficha CNES; ligar para confirmar antes do deslocamento."
+    },
+    {
+      "id": "bemol-farma-maues",
+      "name": "Bemol Farma Maués",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Estabelecimento listado no Cadastro Nacional de Estabelecimentos de Saúde. Endereço, telefone e funcionamento não foram confirmados nesta consulta.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente o nome no cadastro foi confirmado; não há contato ou horário publicado nesta lista."
+    },
+    {
+      "id": "centro-aracy-mafra",
+      "name": "Centro de Saúde Aracy Mafra Monteiro",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    },
+    {
+      "id": "centro-cecilia-oliveira",
+      "name": "Centro de Saúde Cecília de Oliveira Souza",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    },
+    {
+      "id": "centro-francisco-sergio",
+      "name": "Centro de Saúde Francisco Sérgio de Oliveira Leite",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    },
+    {
+      "id": "centro-irma-veronica",
+      "name": "Centro de Saúde Irmã Verônica Kumagai",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    },
+    {
+      "id": "centro-jorge-almeida",
+      "name": "Centro de Saúde Jorge de Almeida Brito",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    },
+    {
+      "id": "centro-santa-teresa",
+      "name": "Centro de Saúde Santa Teresa",
+      "category_id": "postos-saude",
+      "section": "health",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+    }
+  ],
+  "public_services": [
+    {
+      "id": "prefeitura-maues",
+      "name": "Prefeitura Municipal de Maués",
+      "category_id": "prefeitura",
+      "description": "Sede administrativa municipal.",
+      "address": "Rua Quintino Bocaiúva, 283, Centro, Maués/AM, CEP 69.190-045",
+      "phone": null,
+      "email": null,
+      "hours": "Segunda a sexta-feira, das 8h às 17h",
+      "website": "https://www.maues.am.gov.br/fale-conosco/",
+      "source_id": "src-prefeitura-sede",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Telefone não publicado na página consultada."
+    },
+    {
+      "id": "semed-maues",
+      "name": "Secretaria Municipal de Educação — SEMED",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; e-mail e endereço publicados em documento oficial municipal de 2026.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-semed-pdf-2026",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "E-mail e endereço institucionais aparecem em documento municipal oficial de 2026.",
+      "address": "Avenida Dr. Pereira Barreto, 233, Centro, Maués/AM",
+      "email": "semed@maues.am.gov.br"
+    },
+    {
+      "id": "semsa-maues",
+      "name": "Secretaria Municipal de Saúde — SEMSA",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "semas-maues",
+      "name": "Secretaria Municipal de Assistência Social — SEMAS",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "sectur-maues",
+      "name": "Secretaria Municipal de Cultura e Turismo — SECTUR",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "segov-maues",
+      "name": "Secretaria Municipal de Governo — SEGOV",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; telefone não publicado na estrutura consultada.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "sedema-maues",
+      "name": "Secretaria Municipal de Meio Ambiente — SEDEMA",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "sepror-maues",
+      "name": "Secretaria Municipal de Fomento, Produção e Abastecimento — SEPROR",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "semosp-maues",
+      "name": "Secretaria Municipal de Obras e Serviços Públicos — SEMOSP",
+      "category_id": "secretarias",
+      "description": "Nome institucional publicado pela Prefeitura; contatos e endereço específicos não foram confirmados.",
+      "website": "https://www.maues.am.gov.br/estrutura/",
+      "source_id": "src-prefeitura-estrutura",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Somente a presença do órgão na estrutura municipal foi confirmada."
+    },
+    {
+      "id": "demut-pend",
+      "name": "DEMUT",
+      "category_id": "servicos-municipais",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "status": "pendente",
+      "status_note": "Órgão indicado no briefing; confirmar nome oficial, competência e contatos."
+    },
+    {
+      "id": "saae-pend",
+      "name": "SAAE",
+      "category_id": "servicos-municipais",
+      "description": null,
+      "source_id": "src-briefing-autor",
+      "status": "pendente",
+      "status_note": "Serviço indicado no briefing; confirmar nome oficial, competência e contatos."
+    },
+    {
+      "id": "ouvidoria-municipal",
+      "name": "Ouvidoria Municipal de Maués",
+      "category_id": "servicos-municipais",
+      "description": "Canal institucional para manifestações, conforme página oficial.",
+      "address": "Rua Quintino Bocaiúva, 283, Centro, Maués/AM, CEP 69190-045",
+      "phone": null,
+      "email": "ouvidoria@maues.am.gov.br",
+      "hours": "Atendimento presencial: segunda a sexta, 8h–12h e 14h–17h; atendimento eletrônico: 24h, conforme página consultada.",
+      "website": "https://www.maues.am.gov.br/ouvidoria/",
+      "latitude": null,
+      "longitude": null,
+      "source_id": "src-prefeitura-ouvidoria",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Canal institucional publicado pela fonte oficial consultada em 15/12/2026."
+    },
+    {
+      "id": "saae-maues",
+      "name": "Serviço Autônomo de Água e Esgoto — SAAE Maués",
+      "category_id": "servicos-municipais",
+      "description": "Atendimento institucional de água e esgoto.",
+      "address": "Avenida Presidente Castelo, 22, Santa Tereza, Maués/AM, CEP 69190-000",
+      "phone": "Telefone: (92) 3542-1253; WhatsApp: (92) 99297-5637",
+      "email": null,
+      "hours": null,
+      "website": "https://saaemaues.am.gov.br/atendimento-via-whatsapp/",
+      "latitude": null,
+      "longitude": null,
+      "source_id": "src-saae-atendimento",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Canal institucional publicado pela fonte oficial consultada em 15/12/2026."
+    },
+    {
+      "id": "camara-maues",
+      "name": "Câmara Municipal de Maués",
+      "category_id": "legislativo",
+      "description": "Canal institucional do Poder Legislativo municipal.",
+      "address": "Rua Floriano Peixoto, 97, Centro, Maués/AM, CEP 69190-047",
+      "phone": null,
+      "email": "contato.camarademaues@gmail.com",
+      "hours": "Segunda a sexta, 7h–13h, conforme página institucional.",
+      "website": "https://maues.camaramunicipal.org/",
+      "latitude": null,
+      "longitude": null,
+      "source_id": "src-camara-contato",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Canal institucional publicado pela fonte oficial consultada em 15/12/2026."
+    }
+  ],
+  "events": [
+    {
+      "id": "festa-guarana-2025",
+      "name": "Festa do Guaraná",
+      "category_id": "eventos",
+      "description": "Evento registrado pela Amazonastur no calendário cultural de 2025. A data da próxima edição não está confirmada nesta base.",
+      "event_date": null,
+      "edition_year": 2025,
+      "location": null,
+      "source_id": "src-amazonastur-eventos-2025",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Registro histórico de 2025; não representa agenda futura."
+    },
+    {
+      "id": "festival-verao-2025",
+      "name": "Festival de Verão",
+      "category_id": "eventos",
+      "description": "Evento registrado pela Amazonastur no calendário cultural de 2025. A data da próxima edição não está confirmada nesta base.",
+      "event_date": null,
+      "edition_year": 2025,
+      "location": "Praia da Ponta da Maresia (edição registrada em 2025)",
+      "source_id": "src-amazonastur-eventos-2025",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Registro histórico de 2025; não representa agenda futura."
+    }
+  ],
+  "municipal_facts": [
+    {
+      "id": "ibge-codigo",
+      "topic": "identificacao",
+      "label": "Código IBGE",
+      "value": "1302900",
+      "reference_year": null,
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-populacao-2022",
+      "topic": "populacao",
+      "label": "População no Censo",
+      "value": "61.204 pessoas",
+      "reference_year": "2022",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-densidade-2022",
+      "topic": "populacao",
+      "label": "Densidade demográfica",
+      "value": "1,53 hab./km²",
+      "reference_year": "2022",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "historia-vila-1833",
+      "topic": "historia",
+      "label": "Elevação de Luséa à categoria de vila",
+      "value": "25 de junho de 1833",
+      "reference_year": "1833",
+      "source_id": "src-camara-historia",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "capital-guarana-2025",
+      "topic": "guarana",
+      "label": "Título nacional",
+      "value": "Capital Nacional do Guaraná — Lei nº 15.216, de 22 de setembro de 2025",
+      "reference_year": "2025",
+      "source_id": "src-lei-guarana",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-gentilico",
+      "topic": "identificacao",
+      "label": "Gentílico",
+      "value": "maueense",
+      "reference_year": null,
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-area-2025",
+      "topic": "territorio",
+      "label": "Área territorial",
+      "value": "39.973,673 km²",
+      "reference_year": "2025",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-estimativa-2026",
+      "topic": "populacao",
+      "label": "População estimada",
+      "value": "67.021 pessoas",
+      "reference_year": "2026",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-idhm-2010",
+      "topic": "desenvolvimento",
+      "label": "IDHM",
+      "value": "0,588",
+      "reference_year": "2010",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    },
+    {
+      "id": "ibge-pib-per-capita-2023",
+      "topic": "economia",
+      "label": "PIB per capita",
+      "value": "R$ 11.370,28",
+      "reference_year": "2023",
+      "source_id": "src-ibge-maues",
+      "verified_at": "2026-12-15",
+      "status": "confirmado"
+    }
+  ],
+  "pending_public_services": [
+    {
+      "id": "sejel-pend",
+      "name": "SEJEL",
+      "category_id": "secretarias",
+      "status_note": "Nome indicado no briefing; confirmar na estrutura oficial vigente."
+    },
+    {
+      "id": "seger-pend",
+      "name": "SEGER",
+      "category_id": "secretarias",
+      "status_note": "Nome indicado no briefing; confirmar na estrutura oficial vigente."
+    },
+    {
+      "id": "semhaf-pend",
+      "name": "SEMHAF",
+      "category_id": "secretarias",
+      "status_note": "Nome indicado no briefing; confirmar na estrutura oficial vigente."
+    },
+    {
+      "id": "semai-pend",
+      "name": "SEMAI",
+      "category_id": "secretarias",
+      "status_note": "Nome indicado no briefing; confirmar na estrutura oficial vigente."
+    },
+    {
+      "id": "semfi-pend",
+      "name": "SEMFI",
+      "category_id": "secretarias",
+      "status_note": "Nome indicado no briefing; confirmar na estrutura oficial vigente."
+    },
+    {
+      "id": "camarapend",
+      "name": "Câmara Municipal de Maués",
+      "category_id": "legislativo",
+      "status_note": "Confirmar contatos, endereço e página oficial antes de publicar ficha."
+    }
+  ]
+}
