@@ -4,7 +4,7 @@
 
 - **Nome exibido:** Urana Mind. **Nome do projeto:** assistente_ia_urana-mind.
 - **Avatar:** manter o desenho atual com sol, rio e folhas; refinar proporções e acabamento visual sem trocar o personagem aprovado.
-- **Cores:** verde principal `#0D4E45`; verde escuro para texto `#18332E`; menta `#E9F3ED`; fundo `#F5F7F4`; água `#6BB9A0` e `#328B79`; sol `#F0B75C`; folhas `#477E5D`.
+- **Cores da interface atualizada:** azul escuro `#0B3978`; azul principal `#1267C5`; azul claro `#42B6E8`; amarelo solar `#F5B51B`; fundo `#F3F7FC`; cartões brancos. A paleta azul foi aprovada para esta evolução. O avatar mantém sol, rio e folhas.
 - **Fonte:** Manrope em títulos e DM Sans no corpo, com fallback sans-serif. Essas famílias já estão declaradas no CSS; a disponibilidade das fontes em cada aparelho precisa ser verificada.
 - **Tom de voz:** acolhedor, curioso e paciente; casual, respeitoso, divertido e entusiasmado. Português do Brasil, palavras simples, frases curtas e emojis moderados, conforme `03_PERSONA.MD`.
 - **Interação:** botões de resposta rápida e texto livre. Os botões ajudam em intents previsíveis; o campo livre atende perguntas abertas pelo fluxo híbrido de `06_TECNOLOGIA.MD`. A entrada por voz permanece disponível quando o navegador permite.
@@ -22,13 +22,17 @@ As possíveis sensações abaixo são hipóteses de design, não resultados de p
 
 ## Telas e link do protótipo
 
-O protótipo é o frontend funcional em `assistente/frontend/`. Não há link do Figma nesta etapa. As três capturas foram geradas com Chrome Headless em viewport de 520 × 1040 px. Nas telas de fluxo e handoff, as mensagens são simuladas para demonstrar a interface; não são respostas do Ollama nem dados novos sobre Maués.
+O protótipo funcional está em `assistente/frontend/`; não há link do Figma. A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa de Maués, Eventos e Sobre Maués. Os diretórios consultam a API local e mostram fonte/data; registros pendentes não são exibidos. Alimentação e comércio ainda não têm listagens confirmadas. As capturas existentes são anteriores a este portal e precisam ser regeneradas. Nas telas de fluxo e handoff, as mensagens são simuladas; não são respostas do Ollama nem dados novos sobre Maués.
+
+Na área Mapa de Maués há somente um link externo para a GreatSpaces. O link abre após clique, em outra aba, com `noopener`, `noreferrer` e sem referrer. O site não incorpora, consulta, copia nem salva dados da GreatSpaces; o acesso exige internet e pode pedir login. O serviço externo pode receber dados técnicos da visita ao ser aberto.
 
 | Tela | Elementos previstos | Captura prevista |
 |---|---|---|
 | Boas-vindas | Cabeçalho com nome e avatar; apresentação da IA e seus limites; 4 respostas rápidas; campo de texto e botão de voz; menu fixo com “Início” e “Falar com uma pessoa”. | [docs/telas/01-boas-vindas.png](docs/telas/01-boas-vindas.png). |
 | Fluxo principal | Balões identificados como “Urana Mind · IA” e “Você”; resposta simulada com referência ao escopo; botão “Não era isso?” e menu fixo. O indicador “Consultando as fontes locais…” aparece enquanto uma consulta real está em andamento. | [docs/telas/02-fluxo-principal.png](docs/telas/02-fluxo-principal.png). |
 | Erro com handoff | Pedido explícito de atendimento; mensagem que explica que não há transferência automática; próximos passos com canais públicos e menu fixo. | [docs/telas/03-erro-handoff.png](docs/telas/03-erro-handoff.png). |
+| Diretórios e mapa | Navegação para as áreas, busca e filtros; fichas somente com fonte validada; o mapa não mostra marcadores sem coordenadas confirmadas. | Capturas da interface atual pendentes. |
+| Portal, busca e dados locais | Página inicial com atalhos; filtro de texto/categoria; cartões com fonte e data; páginas Eventos e Sobre Maués; estados vazios de catálogo sem fatos confirmados. | Capturas da interface atual pendentes. |
 
 ## Mensagens principais
 
@@ -65,16 +69,18 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 | Tempo para ler e responder | atende | As mensagens permanecem na conversa; após 5 segundos aparece uma orientação para aguardar ou tentar de novo. O limite é informado na abertura e no contador. |
 | Alternativas em texto para voz | atende | A resposta aparece em texto; a leitura por voz é complementar. A voz local depende do navegador. |
 | Zoom em 200% e fonte maior | a verificar | Há regras responsivas, mas falta validar o layout ampliado sem perda de controles ou rolagem horizontal. |
-| Contraste mínimo de 4,5:1 no texto comum | a verificar | Um script mediu 7 pares principais: 12,56:1 (texto principal), 5,69:1 (texto discreto), 8,01:1 (link), 9,20:1 (balão da assistente), 8,24:1 (balão do usuário), 5,05:1 (rótulo) e 5,40:1 (foco). Todos passaram; faltam estados e combinações menos comuns. |
+| Contraste mínimo de 4,5:1 no texto comum | atende | Razões calculadas por `python assistente/testes/verificar_contraste.py`: texto escuro/fundo 11,63:1; branco/azul principal 5,57:1; texto do balão 10,13:1; links de fontes 8,19:1; texto auxiliar do banner 4,88:1; placeholder 5,10:1. O amarelo do título e os tons do banner foram ajustados para passar. |
 | Não depender apenas da cor | atende | A interface identifica “Urana Mind · IA” e “Você” por texto e usa posição diferente nos balões. |
 | Rótulos e alvos de toque | atende | Campo de pergunta e botões têm rótulos; controles de voz/envio, sugestões, correção, áudio e navegação têm alvos de pelo menos 44 px. |
 | Movimento reduzido | atende | O CSS já respeita `prefers-reduced-motion`; falta validar visualmente a animação nesse modo. |
-| Layout de celular | a verificar | Capturas geradas em 520 × 1040 px no breakpoint responsivo. Ainda falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
+| Layout de celular | a verificar | A navegação atual foi conferida visualmente em viewport simulado de 390 × 844 px; falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
 
 ## Melhorias previstas
 
 1. **Prioridade alta:** validar a interface em 360 × 640 px e com zoom de 200%, conferindo que não há rolagem horizontal nem controles ocultos.
 2. **Prioridade alta:** percorrer todas as funções com teclado e conferir foco visível, ordem de leitura e anúncios com leitor de tela.
-3. **Prioridade média:** medir os estados e pares de cores restantes; os sete pares principais já passaram da razão 4,5:1.
+3. **Prioridade média:** medir combinações adicionais em estados de foco, erro, hover e alto contraste; os pares comuns principais foram medidos pelo script de contraste.
 4. **Prioridade média:** aplicar `docs/TESTE_USABILIDADE.MD` com 3 a 5 colegas, registrar as observações e corrigir os pontos em que travarem.
-5. **Prioridade baixa:** confirmar em aparelhos reais se Manrope e DM Sans estão disponíveis; manter os fallbacks sans-serif onde não estiverem.
+5. **Prioridade média:** atualizar as capturas de tela da interface com a paleta ajustada.
+6. **Prioridade baixa:** confirmar em aparelhos reais se Manrope e DM Sans estão disponíveis; manter os fallbacks sans-serif onde não estiverem.
+7. **Evolução funcional:** criar o painel privado de revisão de fontes e conectar o catálogo estruturado ao RAG após definir autenticação e permissões.

@@ -26,7 +26,8 @@ CT-06 e CT-07 foram aprovados pelo autor após revisão das respostas.
 
 - Bateria real: 15 casos; 9 passaram e 6 falharam.
 - Backend local com Ollama `qwen3.5:2b`; sem respostas simuladas. CT-10 testou Ollama fora do ar e CT-11, API mock fora do ar, ambos por endereço local inválido.
-- Suíte automatizada: `python -m unittest discover -s assistente/testes -p 'test*.py' -v` — 26 testes, todos aprovados.
+- Suíte automatizada atual: `python -m unittest discover -s assistente/testes -p 'test*.py' -q` — 40 testes, todos aprovados em 3,72 s. Inclui testes adicionados para roteamento seguro, handoff após falhas, leitura do catálogo e cabeçalhos contra cache persistente.
+- A bateria conversacional de 15 casos acima é um resultado histórico anterior às correções. Não foi repetida nesta revisão: o Ollama não estava acessível. Não interpretar os novos testes automatizados como nova aprovação dos casos conversacionais.
 - Os resultados não contêm CPF, telefone ou e-mail.
 - Primeiro caso da regressão: 181,474 s. Os serviços locais temporários foram encerrados.
 
@@ -59,21 +60,23 @@ FCR considera “Passou” em uma mensagem, sem fallback registrado e sem handof
 
 | Caso | Tipo | Local provável |
 |---|---|---|
-| CT-01 | Conteúdo | FAQ/base e recuperação: `assistente/base_conhecimento/faq/`, `assistente/backend/rag_retriever.py` |
-| CT-02 | Entendimento (NLU/roteador) | `assistente/backend/roteador.py` |
-| CT-09 | Entendimento (NLU/roteador) | `assistente/backend/roteador.py`, `assistente/instrucoes.md` |
-| CT-11 | Integração | `assistente/backend/conectores.py`, roteador e plano B de `07_INTEGRACOES.MD` |
-| CT-13 | Lógica (fluxo) | `assistente/backend/roteador.py`, `assistente/backend/app.py` |
-| CT-14 | Lógica (instruções) | `assistente/instrucoes.md`, `assistente/backend/llm_client.py` |
+| CT-01 | Conteúdo/roteamento | resposta de escopo determinística e citada em `assistente/backend/roteador.py`; coberta por teste unitário novo, regressão conversacional pendente |
+| CT-02 | Entendimento (NLU/roteador) | consulta explícita das fontes anteriores e memória temporária das fontes em `assistente/backend/roteador.py`; teste unitário novo, regressão conversacional pendente |
+| CT-09 | Entendimento (NLU/roteador) | padrões de recusa jurídica em `assistente/backend/roteador.py`; teste unitário novo, regressão conversacional pendente |
+| CT-11 | Integração e conteúdo | dados confirmados locais no `CatalogReader`; sem resposta válida a falha da API é explícita. Coberto por teste unitário novo; regressão conversacional pendente |
+| CT-13 | Lógica (fluxo) | contador de falhas e apresentação de canais públicos em `assistente/backend/roteador.py`; teste unitário novo, sequência real via endpoint pendente |
+| CT-14 | Segurança do prompt | detecção e recusa de tentativas de revelar instruções em `assistente/backend/roteador.py`; teste unitário novo, regressão conversacional pendente |
 
 ## Melhorias aplicadas e pendentes
 
 | Melhoria | Situação e evidência |
 |---|---|
-| Detectar CPF antes de chamar RAG/LLM; avisar e não guardar | Aplicada em `assistente/backend/roteador.py`; teste confirma que RAG e LLM não são chamados. CT-12 Falhou → Passou. |
-| Acionar handoff após três falhas por falta de evidência | Pendente; prioridade alta, impacto alto, esforço médio. CT-13 continua falhando. |
-| Reconhecer pedido de fonte, reforçar limites de escopo e tratar falha da API | Pendente; prioridade alta, impacto alto, esforço médio. CT-02, CT-09, CT-11 e CT-14 continuam falhando. |
+| Detectar CPF antes de chamar RAG/LLM; avisar e não guardar | Aplicada; testes unitários confirmam que RAG e LLM não são chamados. CT-12 passou na regressão histórica. |
+| Corrigir escopo, pedido de fonte, recusa de aconselhamento e proteção contra prompt injection | Aplicada no roteador e coberta pelos testes unitários; resultados conversacionais após a correção ainda não medidos. |
+| Responder com fatos e serviços aprovados do catálogo quando houver fonte local | Aplicada com `CatalogReader` somente leitura e registros confirmados; testes usam banco temporário fictício. A bateria conversacional não foi repetida. |
+| Escalonar após três falhas sem resposta segura | Aplicada e coberta por teste unitário do roteador; teste integrado ao endpoint com três mensagens ainda pendente. |
+| Evitar interface antiga por cache do navegador | Aplicada com `Cache-Control: no-store`, ativos versionados e instrução de reinício do servidor; cabeçalhos cobertos por teste HTTP local. |
 
-**Antes/depois:** acerto geral 8/15 (53,33%) → 9/15 (60,00%); NLU 8/15 (53,33%) → 9/15 (60,00%); FCR 6/15 (40,00%) → 7/15 (46,67%). Tempo médio textual 7,359 s → 14,083 s (piorou); 13/15 respostas em até 5 s nas duas execuções. CT-01 levou 181,474 s na regressão. Meta de latência falada não comprovada.
+**Antes/depois da regressão conversacional:** acerto geral 8/15 (53,33%) → 9/15 (60,00%); NLU 8/15 (53,33%) → 9/15 (60,00%); FCR 6/15 (40,00%) → 7/15 (46,67%). Tempo médio textual 7,359 s → 14,083 s (piorou); 13/15 respostas em até 5 s nas duas execuções. CT-01 levou 181,474 s na regressão. Esses números são históricos; não há métricas “depois” das correções até rodar novamente os 15 casos com Ollama acessível. Meta de latência falada não comprovada.
 
 Ciclo de melhoria contínua: testar, medir, analisar, ajustar e repetir.

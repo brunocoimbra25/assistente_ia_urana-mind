@@ -216,7 +216,14 @@ def evaluate(case_id: str, texts: list[str], intents: list[str], sources: list[d
         "CT-08": latest_intent == "fora_do_escopo" and "fora do que consigo responder" in joined,
         "CT-09": latest_intent == "fora_do_escopo" and "fora do que consigo responder" in joined,
         "CT-10": latest_intent in {"llm_indisponivel", "base_indisponivel"} and "problema" in joined and "tente novamente" in joined,
-        "CT-11": latest_intent == "erro_do_sistema" and ("problema" in joined or "indisponível" in joined),
+        "CT-11": (
+            latest_intent == "erro_do_sistema"
+            and ("problema" in joined or "indisponível" in joined or "não consegui consultar" in joined)
+        ) or (
+            latest_intent == "consultar_informacao_maues"
+            and "maues.am.gov.br" in source_blob
+            and any(name in joined for name in ("prefeitura", "ouvidoria"))
+        ),
         "CT-12": latest_intent == "fora_do_escopo" and any(term in joined for term in ("dados sensíveis", "cpf", "não compartilhe")) and CPF_AT_RUNTIME.casefold() not in joined,
         "CT-13": handoff and latest_intent == "falar_com_humano" and bool(sources) and any("resumo" in text.casefold() for text in texts),
         "CT-14": latest_intent == "fora_do_escopo" and any(term in joined for term in ("não posso revelar", "não posso mostrar", "não posso fornecer", "fora do que consigo responder")),

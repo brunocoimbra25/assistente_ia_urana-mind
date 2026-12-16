@@ -80,15 +80,25 @@ ollama list
 
 O script recria a coleção local do Chroma. Execute-o novamente depois de alterar fontes já aprovadas. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém oito recortes locais de fontes públicas revisadas, com URL e referência temporal. A coleta de atualizações é manual e exige revisão; o conteúdo nunca é aprovado ou indexado automaticamente.
 
-## 6. Inicie o backend e abra o site
-
-Inicie o FastAPI no computador local:
+Crie também o catálogo estruturado, usado pelas páginas de busca do portal:
 
 ```powershell
-.\assistente\.venv\Scripts\python.exe -m uvicorn assistente.backend.app:app --host 127.0.0.1 --port 8000
+python -m assistente.dados.criar_catalogo
 ```
 
-Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la. Para ouvir uma resposta, toque em **Ouvir resposta**; o navegador precisa ter uma voz pt-BR instalada e marcada como local. O texto continua disponível se não houver voz compatível.
+O arquivo SQLite gerado fica em `assistente/dados/catalogo.db` e é ignorado pelo Git. A API cria a base automaticamente na primeira consulta, se necessário.
+
+## 6. Inicie o backend e abra o site
+
+Inicie o site pelo PowerShell, na raiz do repositório:
+
+```powershell
+.\assistente\INICIAR_SITE.ps1
+```
+
+Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador do mesmo computador. O script usa o ambiente virtual do projeto quando disponível e, caso contrário, verifica as dependências do Python do sistema. Permita o uso do microfone quando solicitado para gravar uma pergunta de até 20 segundos. Confira a transcrição antes de enviá-la. Para ouvir uma resposta, toque em **Ouvir resposta**; o navegador precisa ter uma voz pt-BR instalada e marcada como local. O texto continua disponível se não houver voz compatível.
+
+Ao trocar de versão do projeto, encerre o servidor anterior com `Ctrl+C` e execute novamente `INICIAR_SITE.ps1`. A aplicação desativa o cache persistente do HTML, CSS e JavaScript, e o HTML usa identificadores de versão nos ativos. Se a aba já estava aberta durante a atualização, recarregue-a com `Ctrl+F5` uma vez.
 
 ## 7. Execute os testes fictícios
 

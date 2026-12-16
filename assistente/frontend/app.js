@@ -241,6 +241,7 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 });
 
 document.querySelector("#help-button").addEventListener("click", () => {
+  setSection("assistant");
   void submitQuestion("Quero falar com uma pessoa.");
 });
 
@@ -356,6 +357,230 @@ recordButton.addEventListener("click", async () => {
   }
 });
 
+const sections = {
+  home: { title: "Início", description: "Um guia local para conhecer Maués e encontrar informações com fonte indicada.", categories: [], icon: "⌂" },
+  assistant: {
+    title: "Assistente IA",
+    description: "Converse sobre Maués por texto ou voz. As respostas usam fontes locais e citam a origem das informações.",
+    categories: [],
+    icon: "✦",
+  },
+  discover: {
+    title: "Conheça Maués",
+    description: "Explore pontos turísticos, praias, comunidades, atrações e passeios da cidade.",
+    categories: ["Pontos turísticos", "Praias", "Comunidades", "Atrações", "Passeios"],
+    icon: "⌖",
+  },
+  food: {
+    title: "Alimentação",
+    description: "Encontre restaurantes, lanchonetes, pizzarias e outros estabelecimentos de alimentação.",
+    categories: ["Restaurantes", "Lanchonetes", "Pizzarias", "Outros estabelecimentos"],
+    icon: "♨",
+  },
+  commerce: {
+    title: "Comércio",
+    description: "Consulte lojas, supermercados, mercados e outros estabelecimentos comerciais.",
+    categories: ["Lojas", "Supermercados", "Mercados", "Outros estabelecimentos"],
+    icon: "▣",
+  },
+  health: {
+    title: "Saúde",
+    description: "Consulte informações confirmadas sobre hospital, postos de saúde, farmácias e serviços de atendimento. Esta área não oferece aconselhamento médico.",
+    categories: ["Hospital", "Postos de saúde", "Farmácias", "Serviços de atendimento"],
+    icon: "✚",
+  },
+  "public-services": {
+    title: "Serviços públicos",
+    description: "Consulte órgãos públicos, telefones úteis, endereços e serviços municipais com fonte verificada.",
+    categories: ["Órgãos públicos", "Telefones úteis", "Endereços", "Serviços municipais"],
+    icon: "▤",
+  },
+  map: {
+    title: "Mapa de Maués",
+    description: "Veja a localização de estabelecimentos e pontos de interesse quando os nomes e as coordenadas forem confirmados.",
+    categories: [],
+    icon: "⌖",
+  },
+  events: { title: "Eventos", description: "Consulte registros com referência de edição. Datas futuras só aparecem quando houver anúncio confirmado.", categories: ["Eventos"], icon: "✺" },
+  about: { title: "Sobre Maués", description: "Informações municipais acompanhadas de fonte e ano de referência.", categories: [], icon: "ⓘ" },
+};
+
+const sidebar = document.querySelector("#sidebar");
+const mobileScrim = document.querySelector("#mobile-scrim");
+const menuToggle = document.querySelector("#menu-toggle");
+const pageTitle = document.querySelector("#page-title");
+const assistantView = document.querySelector("#assistant-view");
+const directoryView = document.querySelector("#directory-view");
+const directoryTitle = document.querySelector("#directory-title");
+const directoryDescription = document.querySelector("#directory-description");
+const directoryIcon = document.querySelector("#directory-icon");
+const categoryList = document.querySelector("#category-list");
+const emptyTitle = document.querySelector("#empty-title");
+const emptyDescription = document.querySelector("#empty-description");
+const directoryTools = document.querySelector("#directory-tools");
+const directorySearch = document.querySelector("#directory-search");
+const categoryFilter = document.querySelector("#category-filter");
+const catalogResults = document.querySelector("#catalog-results");
+const catalogEmpty = document.querySelector("#catalog-empty");
+const homeView = document.querySelector("#home-view");
+const factsView = document.querySelector("#facts-view");
+const sectionLinks = [...document.querySelectorAll("[data-section]")];
+let catalogTimer;
+
+function closeMobileMenu() {
+  sidebar.classList.remove("is-open");
+  sidebar.inert = matchMedia("(max-width:700px)").matches;
+  mobileScrim.hidden = true;
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Abrir menu");
+}
+
+function makeCard(item) {
+  const card = document.createElement("article"); card.className = "catalog-card";
+  const category = document.createElement("span"); category.className = "catalog-card-category"; category.textContent = item.category || item.topic || "Maués";
+  const title = document.createElement("h3"); title.textContent = item.name || item.label || "Informação";
+  card.append(category, title);
+  const summary = item.description || item.value;
+  if (summary) { const paragraph = document.createElement("p"); paragraph.textContent = summary; card.append(paragraph); }
+  const details = [item.address, item.hours, item.phone, item.email, item.location,
+    item.edition_year ? `Edição registrada: ${item.edition_year}` : null,
+    item.reference_year ? `Referência: ${item.reference_year}` : null, item.status_note].filter(Boolean);
+  if (details.length) { const list = document.createElement("ul"); list.className = "catalog-details"; details.forEach((text) => { const li = document.createElement("li"); li.textContent = text; list.append(li); }); card.append(list); }
+  const source = document.createElement("p"); source.className = "catalog-source";
+  source.append(document.createTextNode(`Fonte: ${item.source_title || "fonte registrada"}${item.source_date ? ` · consultada em ${item.source_date}` : ""} `));
+  if (item.source_url) { const link = document.createElement("a"); link.href = item.source_url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Abrir fonte"; source.append(link); }
+  card.append(source); return card;
+}
+
+function renderHome() {
+  homeView.replaceChildren();
+  const hero = document.createElement("div"); hero.className = "home-hero";
+  const kicker = document.createElement("p"); kicker.className = "eyebrow"; kicker.textContent = "SEU GUIA LOCAL";
+  const title = document.createElement("h2"); title.textContent = "Maués, com informação de confiança.";
+  const intro = document.createElement("p"); intro.textContent = "Explore a cidade, consulte serviços ou converse com Urana Mind. As informações públicas mostram sua fonte.";
+  const action = document.createElement("button"); action.type = "button"; action.className = "primary-action"; action.textContent = "Conversar com a IA"; action.addEventListener("click", () => setSection("assistant"));
+  hero.append(kicker, title, intro, action); homeView.append(hero);
+  const grid = document.createElement("div"); grid.className = "home-links";
+  [["discover", "Conheça Maués", "Pontos de interesse e praias"], ["food", "Alimentação", "Estabelecimentos com cadastro verificado"], ["commerce", "Comércio", "Lojas e mercados"], ["health", "Saúde", "Unidades listadas em fontes oficiais"], ["public-services", "Serviços públicos", "Órgãos municipais e contatos disponíveis"], ["map", "Mapa de Maués", "Localizações com coordenadas confirmadas"], ["events", "Eventos", "Edições documentadas"], ["about", "Sobre Maués", "Dados com ano de referência"]].forEach(([id, label, hint]) => {
+    const button = document.createElement("button"); button.type = "button"; button.className = "home-link-card";
+    const heading = document.createElement("strong"); heading.textContent = label; const text = document.createElement("span"); text.textContent = hint;
+    button.append(heading, text); button.addEventListener("click", () => setSection(id)); grid.append(button);
+  });
+  homeView.append(grid);
+}
+
+async function loadCatalog(sectionId) {
+  catalogResults.replaceChildren(); catalogEmpty.hidden = true;
+  emptyTitle.textContent = "Carregando informações confirmadas…";
+  try {
+    const params = new URLSearchParams({ section: sectionId, q: directorySearch.value.trim() });
+    if (categoryFilter.value) params.set("category", categoryFilter.value);
+    const response = await fetch(`/api/v1/catalogo?${params}`);
+    if (!response.ok) throw new Error("Consulta indisponível");
+    const result = await response.json();
+    if (!sectionLinks.some((link) => link.classList.contains("is-active") && link.dataset.section === sectionId)) return;
+    const selected = categoryFilter.value; categoryFilter.replaceChildren(new Option("Todas as categorias", ""));
+    result.categorias.forEach((item) => categoryFilter.add(new Option(item.label, item.id)));
+    categoryFilter.value = selected;
+    result.itens.forEach((item) => catalogResults.append(makeCard(item)));
+    catalogEmpty.hidden = result.itens.length > 0;
+    emptyTitle.textContent = directorySearch.value ? "Nenhum resultado confirmado" : "Ainda não há itens confirmados nesta área";
+    emptyDescription.textContent = "Estamos pesquisando e validando informações. Itens sem fonte verificada não são exibidos.";
+  } catch {
+    catalogEmpty.hidden = false; emptyTitle.textContent = "Não consegui carregar o catálogo local";
+    emptyDescription.textContent = "Confira se o backend está ativo e tente novamente.";
+  }
+}
+
+async function renderFacts() {
+  factsView.replaceChildren();
+  try { const response = await fetch("/api/v1/fatos"); if (!response.ok) throw new Error(); const result = await response.json(); result.fatos.forEach((fact) => factsView.append(makeCard(fact))); }
+  catch { factsView.textContent = "Não consegui carregar os dados locais. Tente novamente quando o site estiver conectado ao backend."; }
+}
+
+function renderMap() {
+  directoryTools.hidden = true; categoryList.hidden = true; catalogEmpty.hidden = true;
+  const note = document.createElement("div"); note.className = "map-empty";
+  const title = document.createElement("h3"); title.textContent = "Consulte Maués na GreatSpaces";
+  const text = document.createElement("p"); text.textContent = "Abra o site da GreatSpaces e pesquise Maués. A plataforma exige internet e pode pedir que você entre ou crie uma conta; os recursos gratuitos seguem os limites definidos por ela.";
+  const privacy = document.createElement("p"); privacy.textContent = "O Urana Mind não envia sua pergunta nem salva dados ou mapas da GreatSpaces. Ao abrir o link, seu navegador se conecta diretamente à plataforma, que pode receber dados técnicos da visita.";
+  const link = document.createElement("a");
+  link.className = "external-map-link";
+  link.href = "https://greatspaces.com.br/gs/auth/";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.referrerPolicy = "no-referrer";
+  link.textContent = "Abrir GreatSpaces (requer internet)";
+  link.setAttribute("aria-label", "Abrir a GreatSpaces em outra aba; requer internet e pode solicitar acesso à conta");
+  note.append(title, text, privacy, link); catalogResults.replaceChildren(note);
+}
+
+directorySearch.addEventListener("input", () => {
+  clearTimeout(catalogTimer); catalogTimer = setTimeout(() => { const current = sectionLinks.find((link) => link.classList.contains("is-active"))?.dataset.section; if (current) void loadCatalog(current); }, 180);
+});
+categoryFilter.addEventListener("change", () => { const current = sectionLinks.find((link) => link.classList.contains("is-active"))?.dataset.section; if (current) void loadCatalog(current); });
+
+function setSection(sectionId) {
+  const section = sections[sectionId] || sections.assistant;
+  directorySearch.value = "";
+  categoryFilter.replaceChildren(new Option("Todas as categorias", ""));
+  pageTitle.textContent = section.title;
+  document.title = `${section.title} — Urana Mind`;
+  assistantView.hidden = sectionId !== "assistant";
+  directoryView.hidden = sectionId === "assistant";
+
+  sectionLinks.forEach((link) => {
+    const active = link.dataset.section === sectionId;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  if (sectionId !== "assistant") {
+    directoryTitle.textContent = section.title;
+    directoryDescription.textContent = section.description;
+    directoryIcon.textContent = section.icon;
+    categoryList.replaceChildren();
+    categoryList.hidden = section.categories.length === 0;
+    directoryTools.hidden = !["discover", "food", "commerce", "health", "public-services", "events"].includes(sectionId);
+    homeView.hidden = sectionId !== "home";
+    factsView.hidden = sectionId !== "about";
+    catalogResults.replaceChildren();
+    catalogEmpty.hidden = true;
+    if (sectionId === "home") renderHome();
+    else if (sectionId === "about") void renderFacts();
+    else if (sectionId === "map") renderMap();
+    else void loadCatalog(sectionId);
+  }
+
+  document.querySelector("#mobile-home").classList.toggle("is-active", sectionId === "home");
+  closeMobileMenu();
+}
+
+sectionLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    setSection(link.dataset.section);
+  });
+});
+
+menuToggle.addEventListener("click", () => {
+  const open = !sidebar.classList.contains("is-open");
+  sidebar.classList.toggle("is-open", open);
+  sidebar.inert = !open && matchMedia("(max-width:700px)").matches;
+  mobileScrim.hidden = !open;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+});
+
+mobileScrim.addEventListener("click", closeMobileMenu);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileMenu();
+});
+document.querySelector("#mobile-home").addEventListener("click", () => setSection("home"));
+document.querySelector("#mobile-help").addEventListener("click", () => document.querySelector("#help-button").click());
+closeMobileMenu();
+
 // Modos locais de captura para documentar a interface sem consultar o Ollama.
 const captureMode = new URLSearchParams(window.location.search).get("captura") || window.location.hash.slice(1);
 if (captureMode === "fluxo" || captureMode === "captura-fluxo") {
@@ -378,3 +603,4 @@ if (captureMode === "fluxo" || captureMode === "captura-fluxo") {
   );
   addPublicChannels(false);
 }
+if (!captureMode) setSection("home");

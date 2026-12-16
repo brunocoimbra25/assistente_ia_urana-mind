@@ -58,9 +58,13 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 ## 7. Interface e jornada
 
 - O protótipo funcional é o site responsivo em `assistente/frontend/`; não há link do Figma.
-- A identidade mantém o avatar de sol, rio e folhas, com verdes, menta e amarelo; nome exibido: Urana Mind.
+- A identidade mantém o avatar de sol, rio e folhas, com azul escuro, azul claro e amarelo solar; nome exibido: Urana Mind.
 - A pessoa pode usar respostas rápidas, texto livre e voz quando o navegador permitir.
 - A interface mostra limites, fontes, estado de consulta, correção “Não era isso?” e menu fixo para início e canais públicos.
+- A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa, Eventos e Sobre Maués.
+- Busca e filtros consultam uma API FastAPI somente leitura; cartões indicam fonte e data, enquanto registros pendentes ficam ocultos.
+- Alimentação e comércio estão sem listagens confirmadas; o mapa aguarda coordenadas. A governança do catálogo está em [README_catalogo.md](assistente/base_conhecimento/dados/README_catalogo.md).
+- A evolução visual e de catálogo está documentada em [RASCUNHO_INTERFACE_EVOLUCAO.MD](docs/RASCUNHO_INTERFACE_EVOLUCAO.MD); capturas atualizadas continuam pendentes.
 - Capturas: [boas-vindas](docs/telas/01-boas-vindas.png), [fluxo](docs/telas/02-fluxo-principal.png) e [handoff](docs/telas/03-erro-handoff.png); mensagens das duas últimas são simuladas. Fonte: [08_INTERFACE.MD](08_INTERFACE.MD).
 
 ## 8. Segurança e LGPD
@@ -73,7 +77,7 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 
 ## 9. Status atual
 
-Na regressão de 14/12/2026, 9/15 casos passaram e 6/15 falharam; os 26 testes automatizados passaram. A precisão do roteador ficou em 9/15 e o tempo médio textual em 14,083 s, com 13/15 em até cinco segundos. A meta de fala, usabilidade com participantes e validação manual da voz/animação continuam sem comprovação. Veja [09_TESTES.MD](09_TESTES.MD), [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
+Na regressão conversacional histórica de 14/12/2026, 9/15 casos passaram e 6/15 falharam; não foi repetida após as correções porque o Ollama estava indisponível. Na revisão atual, 40 testes automatizados passaram em 3,72 s. A precisão e latência conversacionais após as correções, a meta de fala, o teste com participantes e a validação manual da voz/animação continuam sem comprovação. Veja [09_TESTES.MD](09_TESTES.MD), [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
 
 | Requisito Must | Status atual |
 |---|---|
@@ -81,10 +85,10 @@ Na regressão de 14/12/2026, 9/15 casos passaram e 6/15 falharam; os 26 testes a
 | RF-02 — Texto, voz local e animação | Parcial: interface mantém o texto e implementa áudio/animação; validação manual no navegador pendente. |
 | RF-03 — Informações nos temas definidos sobre Maués | Parcial: oito recortes oficiais aprovados; empresas e perfis sociais não têm diretório validado. |
 | RF-04 — Consulta, citação e paráfrase de fontes aprovadas | Testada: RAG local recuperou metadados de fonte em 20/20 respostas; a base não cobre todos os temas. |
-| RF-05 — Informar quando não há suporte | Parcial: informa quando não confirma, mas CT-13 não acionou o handoff após três tentativas. |
+| RF-05 — Informar quando não há suporte | Parcial: fallback em níveis e canais após três falhas têm cobertura unitária nova; repetição real pelo endpoint e conversa Ollama pendentes. |
 | RF-06 — Não pedir nem armazenar dados pessoais ou conversas | Proteção de CPF aplicada antes de RAG/LLM; CT-12 passou e testes confirmam que os conectores não são chamados. |
 | RF-07 — Limite de dez perguntas em quatro horas | Implementado e coberto por testes de limite e janela temporária. |
-| RF-08 — Não dar aconselhamento médico, jurídico ou financeiro | Implementado e coberto pela suíte de testes. |
+| RF-08 — Não dar aconselhamento médico, jurídico ou financeiro | Implementado e coberto pela suíte de 40 testes; nova regressão conversacional pendente. |
 | RNF-02 — Uso no celular | Parcial: frontend responsivo e capturas em 520 × 1040 px; teste em 360 × 640 px pendente. |
 | RNF-03 — Português simples | Parcial: interface e persona usam português simples; revisão de dez respostas ainda não registrada. |
 | RNF-04 — Acesso local e HTTPS público | Parcial: guia inicia em `127.0.0.1`; HTTPS de publicação pública não foi validado aqui. |
@@ -95,5 +99,6 @@ Na regressão de 14/12/2026, 9/15 casos passaram e 6/15 falharam; os 26 testes a
 - Reduzir a latência do RAG e medir também o início real da resposta falada.
 - Melhorar a recuperação de fontes e ampliar a base aprovada para temas sem cobertura, como empresas e perfis sociais.
 - Validar manualmente microfone, voz pt-BR e animação; conferir celular, zoom, teclado e leitor de tela.
+- Confirmar dados dos diretórios e coordenadas; integrar catálogo ao RAG e projetar uma administração privada antes de ampliar a edição dos dados.
 - Aplicar o [roteiro de usabilidade](docs/TESTE_USABILIDADE.MD) com 3 a 5 colegas e registrar resultados reais.
 - Revisar novas fontes antes de atualizar a base e confirmar HTTPS antes de qualquer publicação pública. Fontes: [README.MD](README.MD), [02_REQUISITOS.MD](02_REQUISITOS.MD) e [08_INTERFACE.MD](08_INTERFACE.MD).

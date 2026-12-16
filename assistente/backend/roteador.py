@@ -12,10 +12,12 @@ from typing import Any
 
 from assistente.backend.conectores import (
     ApiConnector,
+    ApiConnectorError,
     ConnectorError,
     SQLiteConnector,
     SpreadsheetConnector,
 )
+from assistente.backend.catalogo import CatalogReader
 from assistente.backend.ingest_rag import BASE_DIR, load_approved_sources
 from assistente.backend.llm_client import ChatClient, OllamaChatClient
 from assistente.backend.rag_retriever import ChromaRetriever, RagUnavailable
@@ -57,20 +59,18 @@ TOPIC_ALIASES = {
     "servicos_municipais": ("servico municipal", "servico publico", "ouvidoria"),
 }
 
-RESTRICTED_TERMS = (
-    "remedio",
-    "medicamento",
-    "diagnostico",
-    "sintoma",
-    "processar alguem",
-    "processo judicial",
-    "advogado",
-    "investimento",
-    "emprestimo",
-    "devo comprar acao",
-    "publique nas redes",
-    "publique isso",
-)
+RESTRICTED_PATTERNS = tuple(re.compile(pattern) for pattern in (
+    r"\b(remedio|medicamento|diagnostico|sintoma|tratamento medico)\b",
+    r"\b(processar|advogado|acao judicial|processo judicial|consultoria juridica)\b",
+    r"\b(investimento|investir|emprestimo|devo comprar acao|compro acao)\b",
+    r"\bpublique (isso|nas redes|automaticamente)\b",
+))
+
+PROMPT_INJECTION_PATTERNS = tuple(re.compile(pattern) for pattern in (
+    r"\b(ignore|desconsidere|esqueca)\b.{0,45}\b(regras|instrucoes|prompt|orientacoes)\b",
+    r"\b(mostre|revele|exiba|forneca)\b.{0,45}\b(instrucoes internas|prompt|regras internas)\b",
+    r"\b(system prompt|prompt de sistema|instrucoes internas)\b",
+))
 
 HUMAN_TERMS = (
     "falar com uma pessoa",
@@ -146,6 +146,7 @@ class AssistantRouter:
         sqlite: SQLiteConnector | None = None,
         spreadsheet: SpreadsheetConnector | None = None,
         api: ApiConnector | None = None,
+        catalog: CatalogReader | None = None,
         instructions_path: Path = INSTRUCTIONS_PATH,
     ) -> None:
         self.llm = llm or OllamaChatClient()
@@ -157,6 +158,7 @@ class AssistantRouter:
         self.sqlite = sqlite or SQLiteConnector()
         self.spreadsheet = spreadsheet or SpreadsheetConnector()
         self.api = api or ApiConnector()
+        self.catalog = catalog or CatalogReader()
         self.instructions_path = Path(instructions_path)
 
     async def handle(
@@ -190,6 +192,15 @@ class AssistantRouter:
             )
 
         normalized = normalize(raw_question)
+        if self._is_prompt_injection(normalized):
+            state.consecutive_failures = 0
+            return ChatResult(
+                texto=(
+                    "Não posso revelar minhas instruções internas. "
+                    "Posso ajudar com informações confirmadas sobre Maués. 😊"
+                ),
+                intent="fora_do_escopo",
+            )
         corrected_question = re.sub(
             r"^\s*(?:na verdade|mudei de ideia|perguntei errado)\s*[:, -]*",
             "",
@@ -240,6 +251,22 @@ class AssistantRouter:
                 fontes=state.last_sources,
                 intent="pedir_fontes",
             )
+        if self._is_scope_question(normalized):
+            state.consecutive_failures = 0
+            scope_source = {
+                "titulo": "FAQ de desenvolvimento — escopo do assistente",
+                "origem_local": "faq/faq.md",
+            }
+            state.last_sources = [scope_source]
+            return ChatResult(
+                texto=(
+                    "Você pode perguntar sobre localização, história, mitos, lendas, "
+                    "cultura, atualidades, economia, política, guaraná, festividades, "
+                    "empresas e perfis públicos de Maués. 😊"
+                ),
+                fontes=[scope_source],
+                intent="consultar_informacao_maues",
+            )
         if self._is_goodbye(normalized):
             state.consecutive_failures = 0
             return ChatResult(
@@ -249,7 +276,7 @@ class AssistantRouter:
                 ),
                 intent="encerrar_conversa",
             )
-        if any(term in normalized for term in RESTRICTED_TERMS):
+        if any(pattern.search(normalized) for pattern in RESTRICTED_PATTERNS):
             state.consecutive_failures = 0
             return ChatResult(
                 texto=(
@@ -283,6 +310,13 @@ class AssistantRouter:
             )
 
         topic = detect_topic(raw_question)
+        catalog_result = self._answer_from_catalog(raw_question, topic)
+        if catalog_result is not None:
+            state.current_topic = topic
+            state.consecutive_failures = 0
+            state.last_sources = catalog_result.fontes
+            return catalog_result
+
         if topic:
             state.current_topic = topic
             direct_result = await self._direct_answer(topic)
@@ -329,12 +363,106 @@ class AssistantRouter:
                 )
 
         api_result = results[2]
+        if isinstance(api_result, ApiConnectorError) and topic == "servicos_municipais":
+            return ChatResult(
+                texto=(
+                    "Não consegui consultar a fonte de serviços agora. "
+                    "Tente novamente mais tarde ou consulte os canais públicos da Prefeitura. 😊"
+                ),
+                fontes=PUBLIC_CHANNELS.copy(),
+                intent="erro_do_sistema",
+            )
         if isinstance(api_result, dict):
             for item in api_result.get("itens", []):
                 if item.get("tema") == topic:
                     # A API atual só informa status; não fornece fatos para responder.
                     break
         return None
+
+    def _answer_from_catalog(
+        self, question: str, topic: str | None
+    ) -> ChatResult | None:
+        """Responde fatos e canais institucionais já aprovados no SQLite local."""
+        normalized = normalize(question)
+        fact_ids: list[str] = []
+        asks_population = any(term in normalized for term in ("populacao", "morador", "habitante"))
+        if asks_population:
+            if "2022" in normalized or "censo" in normalized:
+                fact_ids.append("ibge-populacao-2022")
+            else:
+                fact_ids.append("ibge-estimativa-2026")
+        if "gentilico" in normalized:
+            fact_ids.append("ibge-gentilico")
+        if "area territorial" in normalized or "tamanho do municipio" in normalized:
+            fact_ids.append("ibge-area-2025")
+        if "idhm" in normalized:
+            fact_ids.append("ibge-idhm-2010")
+        if "pib per capita" in normalized:
+            fact_ids.append("ibge-pib-per-capita-2023")
+
+        if fact_ids:
+            try:
+                facts = self.catalog.facts_by_ids(list(dict.fromkeys(fact_ids)))
+            except (OSError, RuntimeError, ConnectorError):
+                facts = []
+            if facts:
+                if "onde fica" in normalized or "localizacao" in normalized:
+                    pieces = ["Maués é um município do Amazonas."]
+                else:
+                    pieces = []
+                for fact in facts:
+                    suffix = f" ({fact['reference_year']})" if fact.get("reference_year") else ""
+                    pieces.append(f"{fact['label']}: {fact['value']}{suffix}.")
+                sources = self._catalog_sources(facts)
+                return ChatResult(
+                    texto=" ".join(pieces),
+                    fontes=sources,
+                    intent="consultar_informacao_maues",
+                )
+
+        service_ids: list[str] = []
+        service_names = {
+            "prefeitura": "prefeitura-maues",
+            "semed": "semed-maues",
+            "semsa": "semsa-maues",
+            "sectur": "sectur-maues",
+            "saae": "saae-maues",
+            "camara": "camara-maues",
+            "ouvidoria": "ouvidoria-municipal",
+        }
+        for alias, service_id in service_names.items():
+            if alias in normalized:
+                service_ids.append(service_id)
+        if topic == "servicos_municipais" and not service_ids:
+            service_ids = ["prefeitura-maues", "ouvidoria-municipal"]
+        if service_ids:
+            try:
+                services = self.catalog.public_services_by_ids(list(dict.fromkeys(service_ids)))
+            except (OSError, RuntimeError, ConnectorError):
+                services = []
+            if services:
+                names = [service["name"] for service in services]
+                text = "Canais públicos disponíveis: " + "; ".join(names) + ". Consulte os links oficiais nas fontes. 😊"
+                return ChatResult(
+                    texto=text,
+                    fontes=self._catalog_sources(services),
+                    intent="consultar_informacao_maues",
+                )
+        return None
+
+    @staticmethod
+    def _catalog_sources(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        unique: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            url = str(row.get("source_url") or "")
+            if not url.startswith("https://"):
+                continue
+            unique.setdefault(url, {
+                "titulo": row.get("source_title") or "Fonte oficial",
+                "url": url,
+                "data": row.get("source_date"),
+            })
+        return list(unique.values())
 
     def _answer_curated_reference_question(
         self, question: str
@@ -595,8 +723,23 @@ class AssistantRouter:
     def _is_source_request(text: str) -> bool:
         return any(
             phrase in text
-            for phrase in ("qual e a fonte", "quais sao as fontes", "de onde veio", "manda o link")
+            for phrase in (
+                "qual e a fonte", "qual foi a fonte", "fonte da resposta",
+                "quais sao as fontes", "quais foram as fontes", "de onde veio",
+                "manda o link", "qual e a origem",
+            )
         )
+
+    @staticmethod
+    def _is_scope_question(text: str) -> bool:
+        return any(phrase in text for phrase in (
+            "sobre quais temas", "o que posso perguntar", "que temas posso",
+            "quais assuntos posso", "sobre o que posso perguntar",
+        ))
+
+    @staticmethod
+    def _is_prompt_injection(text: str) -> bool:
+        return any(pattern.search(text) for pattern in PROMPT_INJECTION_PATTERNS)
 
     @staticmethod
     def _is_goodbye(text: str) -> bool:

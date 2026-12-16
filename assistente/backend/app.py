@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from assistente.backend.mock_api import router as mock_api_router
+from assistente.backend.catalogo import router as catalog_router
 from assistente.backend.roteador import (
     MAX_QUESTIONS,
     WINDOW_DURATION,
@@ -60,7 +61,19 @@ class ChatResponse(BaseModel):
 
 app = FastAPI(title="assistente_ia_urana-mind", version="0.1.0")
 app.include_router(mock_api_router)
+app.include_router(catalog_router)
 assistant_router = AssistantRouter()
+
+
+@app.middleware("http")
+async def prevent_stale_frontend(request, call_next):
+    """Evita que o navegador reutilize HTML, JavaScript ou CSS antigos."""
+    response = await call_next(request)
+    if request.url.path in {"/", "/index.html", "/app.js", "/styles.css"}:
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
 
 _sessions: dict[str, ConversationState] = {}
 _session_locks: dict[str, asyncio.Lock] = {}

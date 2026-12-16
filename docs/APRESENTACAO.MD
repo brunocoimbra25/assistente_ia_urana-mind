@@ -9,7 +9,7 @@
 | Fluxos e tecnologia | 0:50 | “O site responsivo envia a pergunta ao FastAPI local. O roteador aplica regras às intents previstas e usa RAG com Ollama para perguntas abertas. A base reúne FAQ, PDF, planilha e conexões locais de banco e API.” |
 | Decisões e justificativa | 0:45 | “A execução local evita enviar perguntas a provedores externos. A contrapartida é depender da memória do computador e da velocidade do modelo. As fontes entram na base depois de revisão.” |
 | Demonstração | 1:15 | “Vou mostrar uma resposta real sobre a produção de guaraná, uma recusa de aconselhamento, uma falha controlada do Ollama e o handoff para os canais públicos.” |
-| Testes e riscos | 0:40 | “Os 26 testes automatizados passaram. Na regressão de 15 casos, 9 passaram e 6 falharam. O tempo médio textual foi 14,083 segundos; a meta de resposta falada ainda não foi medida.” |
+| Testes e riscos | 0:40 | “Na revisão, os 40 testes automatizados passaram. A regressão conversacional anterior teve 9 acertos em 15 e 6 falhas; ainda não foi repetida depois das correções porque o Ollama não estava acessível. A média textual histórica foi 14,083 segundos; a meta de resposta falada ainda não foi medida.” |
 | Aprendizados e próximos passos | 0:20 | “A proteção de CPF já bloqueia o dado antes do RAG e do modelo. Ainda preciso corrigir o handoff após falta de evidência, melhorar o roteamento e reduzir a lentidão.” |
 
 ## 2. Roteiro da demonstração ao vivo
@@ -34,7 +34,7 @@ Se o Ollama estiver lento ou parado, ou se o site local não abrir, use as captu
 - [ ] Iniciar o Ollama, confirmar `qwen3.5:2b` com `ollama list` e fazer uma pergunta de aquecimento sobre Maués. A primeira resposta pode demorar bastante.
 - [ ] Gerar o índice local do RAG e conferir que as fontes aprovadas foram indexadas.
 - [ ] Iniciar FastAPI e frontend; confirmar que o site abre no celular ou no tamanho de tela planejado.
-- [ ] Rodar os 26 testes automatizados e registrar o estado atual. Explicar que a bateria de 15 casos teve 9 aprovações e 6 falhas; não dizer que todos os testes de conversa passaram.
+- [ ] Rodar os 40 testes automatizados e registrar o estado atual. Repetir a bateria conversacional de 15 casos quando o Ollama estiver acessível; explicar que a execução anterior teve 9 aprovações e 6 falhas e não afirmar que a regressão após as correções passou.
 - [ ] Confirmar que a conversa usa somente dados locais; Internet não é necessária para consultar a base, mas pode ser necessária ao abrir links das fontes.
 - [ ] Enviar os commits aprovados ao GitHub e conferir se o repositório está atualizado.
 - [x] Professor adicionado como colaborador, conforme confirmação do autor.
