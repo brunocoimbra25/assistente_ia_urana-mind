@@ -47,6 +47,8 @@ Siga [assistente/COMO_RODAR.md](assistente/COMO_RODAR.md) para instalar dependê
 
 O catálogo é criado localmente na primeira consulta ou manualmente com `python -m assistente.dados.criar_catalogo`. A API de leitura oferece `/api/v1/catalogo?section=health`, `/api/v1/catalogo?section=public-services` e `/api/v1/fatos`. As buscas ocorrem no SQLite local e não consultam a web.
 
+As respostas ficam sempre em texto; a pessoa pode também ativar a leitura local por voz ou ouvir uma resposta individual. No campo da pergunta, **Enter** envia e **Shift+Enter** cria outra linha. Para a área administrativa, configure as credenciais locais com `python -m assistente.dados.configurar_admin` e acesse `/#admin`. A senha fica somente como hash no `.env`, ignorado pelo Git. Novos registros aguardam conferência e publicação.
+
 ## Como testar
 
 No PowerShell, na raiz do repositório, rode os testes automatizados:
@@ -55,7 +57,7 @@ No PowerShell, na raiz do repositório, rode os testes automatizados:
 python -m unittest discover -s assistente\testes -p 'test*.py' -v
 ```
 
-Os 40 testes automatizados passaram em 3,72 segundos nesta execução, incluindo testes de roteamento, integração e catálogo. Para rodar os 15 casos de conversa, inicie o backend e o Ollama conforme [COMO_RODAR.md](assistente/COMO_RODAR.md) e siga a execução registrada em [09_TESTES.MD](09_TESTES.MD). A regressão real mais recente continua sendo a de 15 casos: 9 passaram e 6 falharam; ainda não foi repetida após as correções porque o Ollama não estava acessível.
+Na última execução, antes das mudanças atuais de teclado e administração, os 40 testes automatizados passaram em 3,72 segundos. Rode-os novamente depois destas mudanças. Para rodar os 15 casos de conversa, inicie o backend e o Ollama conforme [COMO_RODAR.md](assistente/COMO_RODAR.md) e siga [09_TESTES.MD](09_TESTES.MD). A regressão real mais recente continua sendo a de 15 casos: 9 passaram e 6 falharam; ainda não foi repetida após as correções porque o Ollama não estava acessível.
 
 ## Estrutura
 
@@ -75,10 +77,10 @@ Bancos SQLite gerados, `.env`, índice vetorial, dependências e modelos locais 
 
 ## Status final da revisão
 
-- **Pronto e testado:** backend e RAG locais; interface web; entrada por texto; transcrição local disponível; proteção de CPF antes do RAG/LLM; 40 testes automatizados passaram. HTML, JavaScript e CSS agora enviam cabeçalhos para impedir cache persistente e HTML referencia ativos com versão.
+- **Pronto e testado antes das mudanças atuais:** backend e RAG locais; interface web; entrada por texto; transcrição local disponível; proteção de CPF antes do RAG/LLM; 40 testes automatizados passaram. HTML, JavaScript e CSS agora enviam cabeçalhos para impedir cache persistente e HTML referencia ativos com versão.
 - **Evolução do portal:** Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa (link externo para GreatSpaces), Eventos e Sobre Maués; busca e filtro local em áreas de catálogo; API FastAPI somente leitura e base SQLite gerada localmente.
-- **Dados disponíveis:** fontes associadas e data de consulta são exibidas; fatos municipais, estrutura da Prefeitura, registros cadastrais CNES e eventos históricos selecionados. Alimentação, comércio e dados que ainda não foram confirmados ficam vazios/ocultos.
-- **Pendente nesta evolução:** mapa com marcadores (faltam coordenadas confirmadas), painel administrativo, fluxo formal de revisão de atualizações e integração do catálogo estruturado ao RAG. As rotas determinísticas do chat consultam fatos e serviços aprovados do catálogo local; o RAG ainda não o indexa.
+- **Dados disponíveis:** fontes associadas e data de consulta são exibidas; fatos municipais, estrutura da Prefeitura, 67 nomes e códigos listados no CNES e eventos históricos selecionados. Os registros CNES não confirmam funcionamento, endereço, telefone ou disponibilidade. Alimentação, comércio e dados ainda não verificados ficam ocultos.
+- **Parcial nesta evolução:** interface de texto/voz, atalhos de teclado e painel administrativo local implementados. O login ainda precisa ser configurado pelo script local e a área precisa de validação prática; registros ficam pendentes até revisão/publicação. Mapa com marcadores (faltam coordenadas confirmadas), fluxo formal de revisão e integração do catálogo ao RAG seguem pendentes.
 - **Parcial:** na regressão real de 15 casos, 9 passaram e 6 falharam antes das correções recentes. A precisão do roteador foi 9/15; o handoff após três falhas ainda não funcionava nessa execução. Foram adicionados testes de regressão para os problemas identificados, mas os 15 casos com Ollama ainda precisam ser repetidos. A média textual histórica foi 14,083 s, com 13/15 respostas em até cinco segundos; a meta de áudio em 20 perguntas não foi comprovada.
 - **Pendente:** teste de usabilidade com participantes; validação manual de microfone, voz e animação; testes de acessibilidade em leitor de tela, teclado, zoom de 200% e viewport 360 × 640; confirmação de HTTPS antes de publicação pública.
 - **Sem produção:** não há integração com sistema municipal real. Empresas e perfis sociais continuam sem diretório validado; o assistente deve recusar informação sem fonte adequada.
@@ -97,4 +99,4 @@ Veja os requisitos e o status detalhado por item em [BLUEPRINT.MD](BLUEPRINT.MD)
 4. Ampliar a base somente com fontes revisadas e aprovadas pelo autor.
 5. Verificar HTTPS, autorização e privacidade antes de qualquer integração ou publicação pública.
 6. Confirmar independentemente os registros pendentes, inclusive estabelecimentos de alimentação e comércio, e preencher coordenadas verificadas antes de ativar o mapa.
-7. Integrar a consulta do catálogo ao contexto do assistente e projetar painel administrativo privado para revisão, histórico e publicação dos dados.
+7. Configurar e validar o painel administrativo local; depois integrar ao RAG apenas dados aprovados e fontes revisadas.

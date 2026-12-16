@@ -8,6 +8,9 @@
 - **Fonte:** Manrope em títulos e DM Sans no corpo, com fallback sans-serif. Essas famílias já estão declaradas no CSS; a disponibilidade das fontes em cada aparelho precisa ser verificada.
 - **Tom de voz:** acolhedor, curioso e paciente; casual, respeitoso, divertido e entusiasmado. Português do Brasil, palavras simples, frases curtas e emojis moderados, conforme `03_PERSONA.MD`.
 - **Interação:** botões de resposta rápida e texto livre. Os botões ajudam em intents previsíveis; o campo livre atende perguntas abertas pelo fluxo híbrido de `06_TECNOLOGIA.MD`. A entrada por voz permanece disponível quando o navegador permite.
+- **Texto e voz:** toda resposta fica visível por escrito. A pessoa pode ouvir uma resposta pelo botão “Ouvir resposta” ou ativar/desativar a leitura automática local; a voz não substitui o texto.
+- **Teclado:** Enter envia a pergunta; Shift+Enter insere uma quebra de linha no campo multilinha.
+- **Administração:** a aba não aparece antes da autenticação. A rota local `/#admin` mostra o login; após autenticar, aparecem formulário de rascunhos, lista de pendências, confirmação explícita antes de publicar e botão de saída.
 
 ## Mapa da jornada
 
@@ -32,6 +35,7 @@ Na área Mapa de Maués há somente um link externo para a GreatSpaces. O link a
 | Fluxo principal | Balões identificados como “Urana Mind · IA” e “Você”; resposta simulada com referência ao escopo; botão “Não era isso?” e menu fixo. O indicador “Consultando as fontes locais…” aparece enquanto uma consulta real está em andamento. | [docs/telas/02-fluxo-principal.png](docs/telas/02-fluxo-principal.png). |
 | Erro com handoff | Pedido explícito de atendimento; mensagem que explica que não há transferência automática; próximos passos com canais públicos e menu fixo. | [docs/telas/03-erro-handoff.png](docs/telas/03-erro-handoff.png). |
 | Diretórios e mapa | Navegação para as áreas, busca e filtros; fichas somente com fonte validada; o mapa não mostra marcadores sem coordenadas confirmadas. | Capturas da interface atual pendentes. |
+| Administração local | Rota de login não listada na navegação; após login, formulário de rascunho, lista de pendências, confirmação antes de publicar e saída. | Captura não criada. |
 | Portal, busca e dados locais | Página inicial com atalhos; filtro de texto/categoria; cartões com fonte e data; páginas Eventos e Sobre Maués; estados vazios de catálogo sem fatos confirmados. | Capturas da interface atual pendentes. |
 
 ## Mensagens principais
@@ -65,7 +69,7 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 | Item | Status | Observação |
 |---|---|---|
 | Leitor de tela | a verificar | Há `aria-live` na conversa e rótulos em controles; falta testar anúncios, ordem e navegação com leitor de tela. |
-| Teclado e foco visível | a verificar | Os controles são elementos nativos; falta percorrer todas as funções por teclado e confirmar foco visível em cada estado. |
+| Teclado e foco visível | a verificar | Enter envia; Shift+Enter preserva a quebra de linha. Os controles são elementos nativos; falta percorrer todas as funções por teclado e confirmar foco visível em cada estado. |
 | Tempo para ler e responder | atende | As mensagens permanecem na conversa; após 5 segundos aparece uma orientação para aguardar ou tentar de novo. O limite é informado na abertura e no contador. |
 | Alternativas em texto para voz | atende | A resposta aparece em texto; a leitura por voz é complementar. A voz local depende do navegador. |
 | Zoom em 200% e fonte maior | a verificar | Há regras responsivas, mas falta validar o layout ampliado sem perda de controles ou rolagem horizontal. |
@@ -83,4 +87,4 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 4. **Prioridade média:** aplicar `docs/TESTE_USABILIDADE.MD` com 3 a 5 colegas, registrar as observações e corrigir os pontos em que travarem.
 5. **Prioridade média:** atualizar as capturas de tela da interface com a paleta ajustada.
 6. **Prioridade baixa:** confirmar em aparelhos reais se Manrope e DM Sans estão disponíveis; manter os fallbacks sans-serif onde não estiverem.
-7. **Evolução funcional:** criar o painel privado de revisão de fontes e conectar o catálogo estruturado ao RAG após definir autenticação e permissões.
+7. **Evolução funcional:** testar o painel privado de revisão de fontes e conectar o catálogo estruturado ao RAG após definir permissões de publicação.

@@ -10,10 +10,51 @@ const recordButton = document.querySelector("#record");
 const voiceStatus = document.querySelector("#voice-status");
 const mascot = document.querySelector(".mascot");
 const waitNote = document.querySelector("#wait-note");
+const voiceMode = document.querySelector("#voice-mode");
 
 const SESSION_KEY = "urana_session_id";
 let toastTimer;
 let recording = null;
+let autoSpeakResponses = false;
+
+function speakResponse(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("A leitura em voz não está disponível neste navegador. O texto continua visível.");
+    return;
+  }
+  const localVoice = window.speechSynthesis.getVoices().find(
+    (voice) => voice.localService && voice.lang.toLowerCase().startsWith("pt-br"),
+  );
+  if (!localVoice) {
+    showToast("Não encontrei uma voz local em português neste navegador. O texto continua visível.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pt-BR";
+  utterance.voice = localVoice;
+  utterance.onstart = () => setMascotState("speaking");
+  utterance.onend = () => setMascotState("idle");
+  utterance.onerror = () => {
+    setMascotState("idle");
+    showToast("Não consegui reproduzir a voz local. Você pode ler o texto da resposta.");
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+voiceMode.addEventListener("click", () => {
+  autoSpeakResponses = !autoSpeakResponses;
+  voiceMode.setAttribute("aria-pressed", String(autoSpeakResponses));
+  voiceMode.textContent = autoSpeakResponses ? "Voz ativada" : "Ativar voz";
+  voiceMode.setAttribute(
+    "aria-label",
+    autoSpeakResponses
+      ? "Desativar leitura automática; respostas também aparecem por escrito"
+      : "Ativar leitura automática; respostas também aparecerão por escrito",
+  );
+  if (!autoSpeakResponses && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (autoSpeakResponses) showToast("As respostas continuam em texto e também serão lidas em voz alta.");
+});
 
 function sessionId() {
   let id = localStorage.getItem(SESSION_KEY);
@@ -66,30 +107,7 @@ function addMessage(text, who, sources = [], options = {}) {
     speak.type = "button";
     speak.className = "speak-button";
     speak.textContent = "▶ Ouvir resposta";
-    speak.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        showToast("A leitura em voz não está disponível neste navegador.");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "pt-BR";
-      const localVoice = window.speechSynthesis.getVoices().find(
-        (voice) => voice.localService && voice.lang.toLowerCase().startsWith("pt-br"),
-      );
-      if (!localVoice) {
-        showToast("Não encontrei uma voz em português instalada neste navegador. O texto continua disponível.");
-        return;
-      }
-      utterance.voice = localVoice;
-      utterance.onstart = () => setMascotState("speaking");
-      utterance.onend = () => setMascotState("idle");
-      utterance.onerror = () => {
-        setMascotState("idle");
-        showToast("Não consegui reproduzir a voz local. Você pode ler o texto da resposta.");
-      };
-      window.speechSynthesis.speak(utterance);
-    });
+    speak.addEventListener("click", () => speakResponse(text));
     wrap.append(speak);
   }
 
@@ -140,6 +158,7 @@ function addMessage(text, who, sources = [], options = {}) {
   article.append(avatar, wrap);
   messages.append(article);
   messages.scrollTop = messages.scrollHeight;
+  if (who === "assistant" && autoSpeakResponses) speakResponse(text);
   return article;
 }
 
@@ -228,6 +247,14 @@ function addPublicChannels(showNotice = true) {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   void submitQuestion(input.value);
+});
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    if (!sendButton.disabled) form.requestSubmit();
+  }
+  // Shift+Enter mantém o comportamento padrão de inserir outra linha no textarea.
 });
 
 input.addEventListener("input", () => {
@@ -403,6 +430,7 @@ const sections = {
   },
   events: { title: "Eventos", description: "Consulte registros com referência de edição. Datas futuras só aparecem quando houver anúncio confirmado.", categories: ["Eventos"], icon: "✺" },
   about: { title: "Sobre Maués", description: "Informações municipais acompanhadas de fonte e ano de referência.", categories: [], icon: "ⓘ" },
+  admin: { title: "Administração", description: "Rascunhos privados e informações conferidas.", categories: [], icon: "⚙" },
 };
 
 const sidebar = document.querySelector("#sidebar");
@@ -411,6 +439,17 @@ const menuToggle = document.querySelector("#menu-toggle");
 const pageTitle = document.querySelector("#page-title");
 const assistantView = document.querySelector("#assistant-view");
 const directoryView = document.querySelector("#directory-view");
+const adminView = document.querySelector("#admin-view");
+const adminNav = document.querySelector("#admin-nav");
+const adminLoginCard = document.querySelector("#admin-login-card");
+const adminWorkspace = document.querySelector("#admin-workspace");
+const adminLoginForm = document.querySelector("#admin-login-form");
+const adminLoginMessage = document.querySelector("#admin-login-message");
+const adminCatalogForm = document.querySelector("#admin-catalog-form");
+const adminKind = document.querySelector("#admin-kind");
+const adminCategory = document.querySelector("#admin-category");
+const adminPendingList = document.querySelector("#admin-pending-list");
+const adminSaveMessage = document.querySelector("#admin-save-message");
 const directoryTitle = document.querySelector("#directory-title");
 const directoryDescription = document.querySelector("#directory-description");
 const directoryIcon = document.querySelector("#directory-icon");
@@ -527,7 +566,8 @@ function setSection(sectionId) {
   pageTitle.textContent = section.title;
   document.title = `${section.title} — Urana Mind`;
   assistantView.hidden = sectionId !== "assistant";
-  directoryView.hidden = sectionId === "assistant";
+  directoryView.hidden = sectionId === "assistant" || sectionId === "admin";
+  adminView.hidden = sectionId !== "admin";
 
   sectionLinks.forEach((link) => {
     const active = link.dataset.section === sectionId;
@@ -536,7 +576,7 @@ function setSection(sectionId) {
     else link.removeAttribute("aria-current");
   });
 
-  if (sectionId !== "assistant") {
+  if (sectionId !== "assistant" && sectionId !== "admin") {
     directoryTitle.textContent = section.title;
     directoryDescription.textContent = section.description;
     directoryIcon.textContent = section.icon;
@@ -552,10 +592,166 @@ function setSection(sectionId) {
     else if (sectionId === "map") renderMap();
     else void loadCatalog(sectionId);
   }
+  if (sectionId === "admin") void loadAdminWorkspace();
 
   document.querySelector("#mobile-home").classList.toggle("is-active", sectionId === "home");
   closeMobileMenu();
 }
+
+const adminSectionByKind = {
+  tourist_place: ["discover"],
+  establishment: ["food", "commerce", "health"],
+  public_service: ["public-services"],
+  event: ["events"],
+  municipal_fact: ["about"],
+};
+
+function setAdminMessage(element, message, isError = false) {
+  element.textContent = message;
+  element.classList.toggle("is-error", isError);
+}
+
+function updateAdminFields() {
+  const kind = adminKind.value;
+  adminCategory.required = kind !== "municipal_fact";
+  adminCategory.disabled = kind === "municipal_fact";
+  document.querySelectorAll("[data-record-kind]").forEach((group) => {
+    group.hidden = !group.dataset.recordKind.split(" ").includes(kind);
+  });
+  const expectedSections = adminSectionByKind[kind] || [];
+  [...adminCategory.options].forEach((option) => {
+    option.hidden = option.value !== "" && !expectedSections.includes(option.dataset.section);
+  });
+  if (adminCategory.selectedOptions[0]?.hidden) adminCategory.value = "";
+}
+
+async function loadAdminWorkspace() {
+  const sessionResponse = await fetch("/api/v1/admin/session", { credentials: "same-origin" }).catch(() => null);
+  const authenticated = Boolean(sessionResponse?.ok && (await sessionResponse.json().catch(() => ({}))).autenticado);
+  adminNav.hidden = !authenticated;
+  adminLoginCard.hidden = authenticated;
+  adminWorkspace.hidden = !authenticated;
+  if (!authenticated) {
+    setAdminMessage(adminLoginMessage, "Entre com a conta administrativa configurada neste computador.");
+    return;
+  }
+  await loadAdminOptions();
+  await loadPendingAdminRecords();
+}
+
+async function loadAdminOptions() {
+  const response = await fetch("/api/v1/admin/opcoes", { credentials: "same-origin" });
+  if (!response.ok) throw new Error("Não consegui carregar as categorias.");
+  const result = await response.json();
+  adminCategory.replaceChildren(new Option("Escolha uma categoria", ""));
+  result.categorias.forEach((category) => {
+    const option = new Option(category.label, category.id);
+    option.dataset.section = category.section;
+    adminCategory.add(option);
+  });
+  updateAdminFields();
+}
+
+async function loadPendingAdminRecords() {
+  const response = await fetch("/api/v1/admin/catalogo", { credentials: "same-origin" });
+  if (!response.ok) throw new Error("Não consegui carregar os rascunhos.");
+  const { itens } = await response.json();
+  adminPendingList.replaceChildren();
+  if (!itens.length) {
+    adminPendingList.textContent = "Nenhum rascunho pendente.";
+    return;
+  }
+  itens.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "admin-pending-card";
+    const title = document.createElement("h4"); title.textContent = item.name;
+    const description = document.createElement("p"); description.textContent = item.description || "Sem descrição.";
+    const sourceLine = document.createElement("p"); sourceLine.textContent = `Fonte indicada: ${item.source_title || "não informada"}`;
+    card.append(title, description, sourceLine);
+    if (item.source_url && /^https:\/\//i.test(item.source_url)) {
+      const link = document.createElement("a"); link.href = item.source_url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Conferir fonte"; card.append(link);
+    } else {
+      const missing = document.createElement("p"); missing.textContent = "Sem link HTTPS de fonte; não pode ser publicado."; card.append(missing);
+    }
+    const publish = document.createElement("button");
+    publish.type = "button"; publish.className = "secondary-action"; publish.textContent = "Publicar após conferência";
+    publish.disabled = !item.source_url || !/^https:\/\//i.test(item.source_url);
+    publish.addEventListener("click", async () => {
+      const approved = window.confirm(`Você conferiu a informação e a fonte “${item.source_title || "fonte indicada"}” e confirma que sustentam o registro?`);
+      if (!approved) return;
+      const result = await fetch(`/api/v1/admin/catalogo/${encodeURIComponent(item.kind)}/${encodeURIComponent(item.id)}/publicar`, {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirma_revisao: true }),
+      });
+      if (result.ok) { setAdminMessage(adminSaveMessage, "Registro publicado com a fonte conferida."); await loadPendingAdminRecords(); }
+      else { const error = await result.json().catch(() => ({})); setAdminMessage(adminSaveMessage, error.detail || "Não consegui publicar o registro.", true); }
+    });
+    card.append(publish); adminPendingList.append(card);
+  });
+}
+
+adminLoginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const username = adminLoginForm.elements.username.value.trim();
+  const password = adminLoginForm.elements.password.value;
+  setAdminMessage(adminLoginMessage, "Conferindo o acesso local…");
+  const response = await fetch("/api/v1/admin/login", {
+    method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  }).catch(() => null);
+  adminLoginForm.elements.password.value = "";
+  if (response?.ok) {
+    adminNav.hidden = false;
+    adminLoginCard.hidden = true;
+    adminWorkspace.hidden = false;
+    await loadAdminWorkspace();
+  } else {
+    const error = await response?.json().catch(() => ({}));
+    const detail = error?.detail || "Não consegui validar o login local.";
+    setAdminMessage(adminLoginMessage, detail === "Configure o acesso administrativo local antes de entrar."
+      ? "A administração ainda não foi configurada. No PowerShell, execute: python -m assistente.dados.configurar_admin"
+      : detail, true);
+  }
+});
+
+adminKind.addEventListener("change", updateAdminFields);
+
+adminCatalogForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!adminCatalogForm.reportValidity()) return;
+  const formData = new FormData(adminCatalogForm);
+  const payload = Object.fromEntries(formData.entries());
+  payload.confirma_fonte = formData.get("admin-confirm-source") === "on";
+  payload.name = payload.kind === "municipal_fact" ? (payload.label || payload.name) : payload.name;
+  for (const field of ["edition_year", "latitude", "longitude"]) {
+    if (payload[field]) payload[field] = Number(payload[field]);
+  }
+  for (const field of ["category_id", "description", "address", "neighborhood", "phone", "whatsapp", "email", "hours", "website", "event_date", "edition_year", "latitude", "longitude", "location", "topic", "label", "value", "reference_year"]) {
+    if (!payload[field]) delete payload[field];
+  }
+  setAdminMessage(adminSaveMessage, "Salvando rascunho privado…");
+  const response = await fetch("/api/v1/admin/catalogo", {
+    method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => null);
+  if (response?.ok) {
+    adminCatalogForm.reset();
+    updateAdminFields();
+    setAdminMessage(adminSaveMessage, "Rascunho salvo. Ele ainda não aparece publicamente nem na resposta da IA.");
+    await loadPendingAdminRecords();
+  } else {
+    const error = await response?.json().catch(() => ({}));
+    setAdminMessage(adminSaveMessage, error?.detail || "Não consegui salvar o rascunho local.", true);
+  }
+});
+
+document.querySelector("#admin-logout").addEventListener("click", async () => {
+  await fetch("/api/v1/admin/session", { method: "DELETE", credentials: "same-origin" }).catch(() => null);
+  adminNav.hidden = true;
+  adminLoginCard.hidden = false;
+  adminWorkspace.hidden = true;
+  setSection("home");
+});
 
 sectionLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
@@ -603,4 +799,4 @@ if (captureMode === "fluxo" || captureMode === "captura-fluxo") {
   );
   addPublicChannels(false);
 }
-if (!captureMode) setSection("home");
+if (!captureMode) setSection(window.location.hash === "#admin" ? "admin" : "home");

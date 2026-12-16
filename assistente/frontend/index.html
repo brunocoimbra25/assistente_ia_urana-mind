@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#0b3978">
     <meta name="description" content="Urana Mind: assistente e guia de Maués, Amazonas.">
     <title>Urana Mind — Maués</title>
-    <link rel="stylesheet" href="styles.css?v=20261215">
-    <script src="app.js?v=20261215" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261215-admin1">
+    <script src="app.js?v=20261215-admin1" defer></script>
   </head>
   <body>
     <div class="portal">
@@ -29,6 +29,7 @@
           <button class="section-link" type="button" data-section="map"><span class="nav-icon" aria-hidden="true">⌖</span><span>Mapa de Maués</span></button>
           <button class="section-link" type="button" data-section="events"><span class="nav-icon" aria-hidden="true">✺</span><span>Eventos</span></button>
           <button class="section-link" type="button" data-section="about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span>Sobre Maués</span></button>
+          <button class="section-link" type="button" data-section="admin" id="admin-nav" hidden><span class="nav-icon" aria-hidden="true">⚙</span><span>Administração</span></button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -65,13 +66,13 @@
             <section class="chat-card" aria-label="Conversa com o assistente">
               <div class="chat-heading">
                 <div><span class="live-dot"></span><strong>Conversa com Urana Mind</strong></div>
-                <span id="remaining" class="remaining">10 perguntas disponíveis</span>
+                <div class="chat-controls"><button id="voice-mode" class="voice-mode" type="button" aria-pressed="false" aria-label="Ativar leitura automática das respostas em voz">Ativar voz</button><span id="remaining" class="remaining">10 perguntas disponíveis</span></div>
               </div>
               <div id="messages" class="messages" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions text">
                 <article class="message assistant-message">
                   <span class="message-avatar" aria-hidden="true">u</span>
                   <div class="bubble-wrap"><span class="speaker">Urana Mind <span>· IA</span></span>
-                    <div class="bubble">Pode perguntar por voz ou texto sobre Maués. A gravação é transcrita neste computador. 😊</div>
+                    <div class="bubble">Pode perguntar por voz ou texto sobre Maués. Eu sempre mostro a resposta por escrito; se quiser, também posso lê-la em voz alta. 😊</div>
                   </div>
                 </article>
               </div>
@@ -79,7 +80,7 @@
               <p id="wait-note" class="wait-note" role="status" hidden>A consulta local está demorando. Você pode aguardar ou tentar de novo em instantes. Sua pergunta não foi enviada à internet. 😊</p>
               <form id="chat-form" class="composer">
                 <label class="sr-only" for="question">Digite sua pergunta sobre Maués</label>
-                <textarea id="question" rows="1" maxlength="2000" placeholder="Escreva sua pergunta sobre Maués…" required></textarea>
+                <textarea id="question" rows="1" maxlength="2000" placeholder="Escreva sua pergunta sobre Maués…" aria-describedby="keyboard-hint voice-status" required></textarea>
                 <button id="record" class="record-button" type="button" aria-label="Gravar pergunta por voz" aria-pressed="false" title="Gravar pergunta por voz">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/></svg>
                 </button>
@@ -87,7 +88,7 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-6-8-2Zm8 2 4-5"/></svg>
                 </button>
               </form>
-              <div class="composer-foot"><span id="voice-status" aria-live="polite">Microfone: gravação local de até 20 segundos</span><span id="char-count">0 / 2000</span></div>
+              <div class="composer-foot"><span><span id="voice-status" aria-live="polite">Microfone: gravação local de até 20 segundos</span><span id="keyboard-hint">Enter envia · Shift+Enter cria outra linha</span></span><span id="char-count">0 / 2000</span></div>
             </section>
 
             <section class="quick-area" aria-label="Sugestões de perguntas">
@@ -99,6 +100,62 @@
                 <button type="button" data-question="Conte uma lenda de Maués.">Cultura e lendas</button>
               </div>
             </section>
+          </section>
+
+          <section class="admin-view" id="admin-view" aria-label="Área administrativa" hidden>
+            <article class="admin-card" id="admin-login-card">
+              <p class="eyebrow">ACESSO RESTRITO AO ADMINISTRADOR</p>
+              <h2>Entrar na administração</h2>
+              <p>Esta área funciona somente neste computador. As credenciais ficam na configuração local e não são enviadas ao GitHub.</p>
+              <form id="admin-login-form" class="admin-form">
+                <label for="admin-username">Login</label><input id="admin-username" name="username" autocomplete="username" required maxlength="80">
+                <label for="admin-password">Senha</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="256">
+                <button class="primary-action" type="submit">Entrar</button>
+              </form>
+              <p id="admin-login-message" class="admin-status" role="status" aria-live="polite">Configure o acesso local uma vez antes do primeiro login.</p>
+            </article>
+
+            <div class="admin-workspace" id="admin-workspace" hidden>
+              <div class="admin-heading"><div><p class="eyebrow">CONTEÚDO PRIVADO</p><h2>Adicionar informações de Maués</h2></div><button id="admin-logout" class="secondary-action" type="button">Sair</button></div>
+              <p>Novos registros ficam como rascunho privado. Só aparecem no site e podem alimentar a assistente depois que você revisar a fonte e publicar. Cadastre apenas informações públicas; não inclua dados pessoais, senhas ou dados de pacientes.</p>
+              <form id="admin-catalog-form" class="admin-form admin-data-form">
+                <label for="admin-kind">Tipo de informação</label>
+                <select id="admin-kind" name="kind" required><option value="establishment">Estabelecimento</option><option value="tourist_place">Ponto turístico</option><option value="public_service">Serviço público</option><option value="event">Evento</option><option value="municipal_fact">Fato municipal</option></select>
+                <label for="admin-category">Categoria</label><select id="admin-category" name="category_id"><option value="">Escolha uma categoria</option></select>
+                <label for="admin-name">Nome/título</label><input id="admin-name" name="name" required maxlength="140">
+                <label for="admin-description">Descrição ou informação resumida</label><textarea id="admin-description" name="description" maxlength="1200" rows="3"></textarea>
+                <div class="admin-record-fields" data-record-kind="public_service establishment tourist_place">
+                  <label for="admin-address">Endereço</label><input id="admin-address" name="address" maxlength="240">
+                  <label for="admin-neighborhood">Bairro ou comunidade</label><input id="admin-neighborhood" name="neighborhood" maxlength="120">
+                  <label for="admin-phone">Telefone público</label><input id="admin-phone" name="phone" maxlength="40">
+                  <label for="admin-whatsapp">WhatsApp público</label><input id="admin-whatsapp" name="whatsapp" maxlength="40">
+                  <label for="admin-email">E-mail institucional/público</label><input id="admin-email" name="email" type="email" maxlength="160">
+                  <label for="admin-hours">Horário publicado</label><input id="admin-hours" name="hours" maxlength="180">
+                  <label for="admin-website">Site oficial</label><input id="admin-website" name="website" type="url" maxlength="500">
+                </div>
+                <div class="admin-record-fields" data-record-kind="tourist_place establishment public_service">
+                  <label for="admin-latitude">Latitude verificada (opcional)</label><input id="admin-latitude" name="latitude" type="number" min="-90" max="90" step="any">
+                  <label for="admin-longitude">Longitude verificada (opcional)</label><input id="admin-longitude" name="longitude" type="number" min="-180" max="180" step="any">
+                </div>
+                <div class="admin-record-fields" data-record-kind="event">
+                  <label for="admin-event-date">Data do evento (se confirmada)</label><input id="admin-event-date" name="event_date" maxlength="30">
+                  <label for="admin-edition-year">Ano da edição</label><input id="admin-edition-year" name="edition_year" type="number" min="1800" max="2200">
+                  <label for="admin-location">Local do evento</label><input id="admin-location" name="location" maxlength="240">
+                </div>
+                <div class="admin-record-fields" data-record-kind="municipal_fact">
+                  <label for="admin-topic">Tema</label><input id="admin-topic" name="topic" maxlength="100">
+                  <label for="admin-label">Rótulo do dado</label><input id="admin-label" name="label" maxlength="180">
+                  <label for="admin-value">Valor/texto</label><textarea id="admin-value" name="value" maxlength="1200" rows="3"></textarea>
+                  <label for="admin-reference-year">Ano de referência</label><input id="admin-reference-year" name="reference_year" maxlength="20">
+                </div>
+                <label for="admin-source-title">Nome da fonte</label><input id="admin-source-title" name="source_title" required maxlength="180">
+                <label for="admin-source-url">Link HTTPS da fonte</label><input id="admin-source-url" name="source_url" type="url" pattern="https://.*" placeholder="https://..." required maxlength="500">
+                <label class="admin-confirm"><input id="admin-confirm-source" type="checkbox" required> Confirmo que esta fonte sustenta o conteúdo informado.</label>
+                <button class="primary-action" type="submit">Salvar como rascunho</button>
+                <p id="admin-save-message" class="admin-status" role="status" aria-live="polite"></p>
+              </form>
+              <section class="pending-admin" aria-labelledby="pending-admin-title"><h3 id="pending-admin-title">Rascunhos pendentes de conferência</h3><div id="admin-pending-list" aria-live="polite"></div></section>
+            </div>
           </section>
 
           <section class="directory-view" id="directory-view" aria-labelledby="directory-title" hidden>

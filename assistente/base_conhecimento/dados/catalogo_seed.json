@@ -167,7 +167,7 @@
       "url": "https://cnes2.datasus.gov.br/Lista_Es_Municipio.asp?NomeEstado=AMAZONAS&VCodMunicipio=130290&VEstado=13",
       "source_type": "oficial_federal",
       "accessed_on": "2026-12-15",
-      "notes": "Confirma nomes e códigos CNES publicados na lista. Não confirma disponibilidade de atendimento, funcionamento em tempo real ou horários de comércio.",
+      "notes": "A lista oficial consultada apresenta 67 nomes e códigos CNES para Maués. A presença na lista confirma apenas o registro cadastral; não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
       "status": "validada"
     },
     {
@@ -448,25 +448,25 @@
       "name": "Hospital de Maués Dona Mundiquinha — Hospital Raimunda Francisca Dinelli da Silva",
       "category_id": "hospital",
       "section": "health",
-      "description": "Unidade identificada no CNES. Confira a ficha oficial para atualização e atendimento.",
+      "description": "Unidade identificada no CNES. Confira a ficha oficial para atualização e atendimento. Listagem CNES sob o código 2018144; o registro cadastral não confirma disponibilidade ou funcionamento atual.",
       "address": "Estrada Miri Moraes, s/n, Prédio Mário Fonseca, Maués/AM, CEP 69193-234",
       "phone": "(92) 3542-1282",
       "hours": "Sempre aberto (conforme ficha CNES consultada)",
       "source_id": "src-cnes-hospital",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Dados cadastrais verificados na ficha CNES; ligar para confirmar antes do deslocamento."
+      "status_note": "Listagem CNES: código 2018144. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
     },
     {
       "id": "bemol-farma-maues",
       "name": "Bemol Farma Maués",
       "category_id": "farmacias",
       "section": "health",
-      "description": "Estabelecimento listado no Cadastro Nacional de Estabelecimentos de Saúde. Endereço, telefone e funcionamento não foram confirmados nesta consulta.",
+      "description": "Estabelecimento listado no Cadastro Nacional de Estabelecimentos de Saúde. Endereço, telefone e funcionamento não foram confirmados nesta consulta. Listagem CNES sob o código 8457735; o registro cadastral não confirma disponibilidade ou funcionamento atual.",
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Somente o nome no cadastro foi confirmado; não há contato ou horário publicado nesta lista."
+      "status_note": "Listagem CNES: código 8457735. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
     },
     {
       "id": "centro-aracy-mafra",
@@ -476,7 +476,8 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 2019493. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 2019493; o registro cadastral não confirma disponibilidade ou funcionamento atual."
     },
     {
       "id": "centro-cecilia-oliveira",
@@ -486,7 +487,8 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 2019485. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 2019485; o registro cadastral não confirma disponibilidade ou funcionamento atual."
     },
     {
       "id": "centro-francisco-sergio",
@@ -496,7 +498,8 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 2019515. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 2019515; o registro cadastral não confirma disponibilidade ou funcionamento atual."
     },
     {
       "id": "centro-irma-veronica",
@@ -506,7 +509,8 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 2019507. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 2019507; o registro cadastral não confirma disponibilidade ou funcionamento atual."
     },
     {
       "id": "centro-jorge-almeida",
@@ -516,7 +520,8 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 2019477. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 2019477; o registro cadastral não confirma disponibilidade ou funcionamento atual."
     },
     {
       "id": "centro-santa-teresa",
@@ -526,7 +531,657 @@
       "source_id": "src-cnes-lista",
       "verified_at": "2026-12-15",
       "status": "confirmado",
-      "status_note": "Nome presente na lista CNES consultada; endereço, telefone e horário não foram incluídos."
+      "status_note": "Listagem CNES: código 7249624. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "description": "Listagem CNES sob o código 7249624; o registro cadastral não confirma disponibilidade ou funcionamento atual."
+    },
+    {
+      "id": "cnes-9818812",
+      "name": "Academia da Saúde de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 9818812. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 9818812. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8185824",
+      "name": "AMA Saúde",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8185824. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8185824. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8164886",
+      "name": "Bioclin Diagnósticos",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8164886. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8164886. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-9879323",
+      "name": "Bioclin Saúde Especializada",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 9879323. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 9879323. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7393830",
+      "name": "CASAI Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7393830. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7393830. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7940211",
+      "name": "Central de Abastecimento Farmacêutico",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7940211. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7940211. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0747394",
+      "name": "Central de Fisioterapia Carolino Dias Santos",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0747394. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0747394. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6421733",
+      "name": "Central de Regulação Regional de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6421733. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6421733. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8270414",
+      "name": "Central Municipal de Regulação de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8270414. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8270414. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6740898",
+      "name": "Centro de Apoio Psicossocial de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6740898. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6740898. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0796360",
+      "name": "Centro de Biodiagnóstico Prof. Edmundo Xavier de Albuquerque",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0796360. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0796360. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-3800601",
+      "name": "Centro de Especialidades Odontológicas de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 3800601. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 3800601. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7312679",
+      "name": "Centro de Testagem e Aconselhamento",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7312679. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7312679. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7836961",
+      "name": "Climom",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7836961. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7836961. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-3801454",
+      "name": "Clínica de Olhos",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 3801454. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 3801454. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7961316",
+      "name": "Clínica Dinelli Saúde",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7961316. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7961316. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8457395",
+      "name": "CONS ODONT Willame Vasconcelos",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8457395. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8457395. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-3034496",
+      "name": "Departamento de Vigilância em Saúde",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 3034496. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 3034496. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-5641659",
+      "name": "Departamento de Vigilância Sanitária",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 5641659. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 5641659. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8473994",
+      "name": "Dona Farma",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8473994. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8473994. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8164649",
+      "name": "Drogam",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8164649. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8164649. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8483078",
+      "name": "Drogaria Compre Bem",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8483078. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8483078. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8483051",
+      "name": "Drogaria Cristina",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8483051. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8483051. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8078955",
+      "name": "Drogaria Dupovo de Itacoatiara II",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8078955. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8078955. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8113394",
+      "name": "Drogaria Pernambuco",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8113394. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8113394. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8164711",
+      "name": "Drogaria Popular",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8164711. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8164711. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8503982",
+      "name": "Farma Mais",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8503982. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8503982. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8108242",
+      "name": "Farmacenter",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8108242. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8108242. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7725027",
+      "name": "Farmácia Popular de Maués",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7725027. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7725027. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0504556",
+      "name": "Fazenda Esperança Nossa Senhora da Piedade",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0504556. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0504556. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-9865721",
+      "name": "Laboratório Popular Citolab",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 9865721. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 9865721. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8185883",
+      "name": "Medimagem Centro de Diagnóstico por Imagem",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8185883. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8185883. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8321558",
+      "name": "MV Odontologia",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8321558. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8321558. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-5774101",
+      "name": "Polo Administrativo II",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 5774101. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 5774101. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7651511",
+      "name": "Polo Base Nova Aldeia",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7651511. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7651511. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7651708",
+      "name": "Polo Base Nova Esperança",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7651708. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7651708. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7651686",
+      "name": "Polo Base Santa Maria",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7651686. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7651686. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7651503",
+      "name": "Polo Base Vila Nova II",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7651503. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7651503. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0150967",
+      "name": "Posto de Saúde Anilson Prado",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0150967. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0150967. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-3302873",
+      "name": "Posto de Saúde Lourival de Freitas Barros",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 3302873. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 3302873. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0150940",
+      "name": "Posto de Saúde Maria Magalhães Ferreira",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0150940. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0150940. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0257117",
+      "name": "Posto de Saúde Maria Mercy dos Santos",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0257117. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0257117. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0150959",
+      "name": "Posto de Saúde Nossa Senhora de Lourdes",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0150959. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0150959. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6806198",
+      "name": "Posto de Saúde Raimundo Góis de Miranda",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6806198. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6806198. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0150975",
+      "name": "Posto de Saúde Sales Pereira da Rocha",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0150975. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0150975. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6787843",
+      "name": "Posto de Saúde Salomão Benchaya MC Comb",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6787843. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6787843. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0257133",
+      "name": "Posto de Saúde Santa Clara",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0257133. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0257133. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0185957",
+      "name": "Posto de Saúde Santa Luzia",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0185957. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0185957. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6787886",
+      "name": "Posto de Saúde Satiro Pereira da Costa",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6787886. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6787886. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-0208132",
+      "name": "Posto de Saúde Sebastiana Nunes",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 0208132. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 0208132. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8164754",
+      "name": "Prime Medicamentos",
+      "category_id": "farmacias",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8164754. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8164754. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-4995716",
+      "name": "Programa Municipal de Imunização",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 4995716. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 4995716. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-6742572",
+      "name": "Secretaria Municipal de Saúde de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 6742572. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 6742572. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-9670696",
+      "name": "UBS Fluvial de Maués",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 9670696. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 9670696. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8158487",
+      "name": "UBS UPP de Maués",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8158487. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8158487. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7930100",
+      "name": "Unidade Básica de Saúde Fluvial de Maués",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7930100. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7930100. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-3647218",
+      "name": "Unidade Básica de Saúde VI",
+      "category_id": "postos-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 3647218. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 3647218. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-7579209",
+      "name": "Unidade de Saúde Prisional de Maués",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 7579209. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 7579209. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
+    },
+    {
+      "id": "cnes-8043817",
+      "name": "Unidade Odontológica Móvel UOM",
+      "category_id": "atendimento-saude",
+      "section": "health",
+      "description": "Listagem CNES sob o código 8043817. O cadastro não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento.",
+      "source_id": "src-cnes-lista",
+      "verified_at": "2026-12-15",
+      "status": "confirmado",
+      "status_note": "Listagem CNES: código 8043817. A página confirma a presença deste nome e código no cadastro, mas não confirma funcionamento atual, endereço, telefone, horário ou disponibilidade de atendimento."
     }
   ],
   "public_services": [

@@ -60,8 +60,10 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 - O protótipo funcional é o site responsivo em `assistente/frontend/`; não há link do Figma.
 - A identidade mantém o avatar de sol, rio e folhas, com azul escuro, azul claro e amarelo solar; nome exibido: Urana Mind.
 - A pessoa pode usar respostas rápidas, texto livre e voz quando o navegador permitir.
+- Todas as respostas são exibidas em texto; a leitura local por voz é opcional. Enter envia e Shift+Enter insere outra linha.
 - A interface mostra limites, fontes, estado de consulta, correção “Não era isso?” e menu fixo para início e canais públicos.
 - A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa, Eventos e Sobre Maués.
+- A aba administrativa foi implementada para login local; a configuração das credenciais e validação prática ainda estão pendentes. Dados novos começam como rascunhos privados até revisão da fonte e publicação.
 - Busca e filtros consultam uma API FastAPI somente leitura; cartões indicam fonte e data, enquanto registros pendentes ficam ocultos.
 - Alimentação e comércio estão sem listagens confirmadas; o mapa aguarda coordenadas. A governança do catálogo está em [README_catalogo.md](assistente/base_conhecimento/dados/README_catalogo.md).
 - A evolução visual e de catálogo está documentada em [RASCUNHO_INTERFACE_EVOLUCAO.MD](docs/RASCUNHO_INTERFACE_EVOLUCAO.MD); capturas atualizadas continuam pendentes.
@@ -99,6 +101,6 @@ Na regressão conversacional histórica de 14/12/2026, 9/15 casos passaram e 6/1
 - Reduzir a latência do RAG e medir também o início real da resposta falada.
 - Melhorar a recuperação de fontes e ampliar a base aprovada para temas sem cobertura, como empresas e perfis sociais.
 - Validar manualmente microfone, voz pt-BR e animação; conferir celular, zoom, teclado e leitor de tela.
-- Confirmar dados dos diretórios e coordenadas; integrar catálogo ao RAG e projetar uma administração privada antes de ampliar a edição dos dados.
+- Configurar e validar a administração privada; confirmar dados dos diretórios e coordenadas; integrar ao RAG somente registros revisados e publicados.
 - Aplicar o [roteiro de usabilidade](docs/TESTE_USABILIDADE.MD) com 3 a 5 colegas e registrar resultados reais.
 - Revisar novas fontes antes de atualizar a base e confirmar HTTPS antes de qualquer publicação pública. Fontes: [README.MD](README.MD), [02_REQUISITOS.MD](02_REQUISITOS.MD) e [08_INTERFACE.MD](08_INTERFACE.MD).

@@ -15,6 +15,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from assistente.backend.admin import router as admin_router
 from assistente.backend.mock_api import router as mock_api_router
 from assistente.backend.catalogo import router as catalog_router
 from assistente.backend.roteador import (
@@ -62,6 +63,7 @@ class ChatResponse(BaseModel):
 app = FastAPI(title="assistente_ia_urana-mind", version="0.1.0")
 app.include_router(mock_api_router)
 app.include_router(catalog_router)
+app.include_router(admin_router)
 assistant_router = AssistantRouter()
 
 

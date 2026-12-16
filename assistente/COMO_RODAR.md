@@ -88,7 +88,19 @@ python -m assistente.dados.criar_catalogo
 
 O arquivo SQLite gerado fica em `assistente/dados/catalogo.db` e é ignorado pelo Git. A API cria a base automaticamente na primeira consulta, se necessário.
 
-## 6. Inicie o backend e abra o site
+## 6. Configure o administrador local (uma vez)
+
+Na raiz do projeto, execute:
+
+```powershell
+python -m assistente.dados.configurar_admin
+```
+
+Informe o login (ou aceite o login padrão) e digite a senha duas vezes. O terminal não mostra a senha; o script guarda somente um hash com salt no `.env`, que é ignorado pelo Git. Reinicie o backend depois da configuração. O acesso é local, a sessão dura uma hora e a área administrativa só aparece depois do login.
+
+Abra `http://127.0.0.1:8000/#admin` para entrar. Registros novos ficam privados e pendentes. Confira a fonte antes de publicar; dados pendentes não aparecem na API pública nem são consultados pela assistente. Não exponha o backend à rede local ou à Internet.
+
+## 7. Inicie o backend e abra o site
 
 Inicie o site pelo PowerShell, na raiz do repositório:
 
@@ -100,7 +112,7 @@ Mantenha o PowerShell aberto e acesse [http://127.0.0.1:8000](http://127.0.0.1:8
 
 Ao trocar de versão do projeto, encerre o servidor anterior com `Ctrl+C` e execute novamente `INICIAR_SITE.ps1`. A aplicação desativa o cache persistente do HTML, CSS e JavaScript, e o HTML usa identificadores de versão nos ativos. Se a aba já estava aberta durante a atualização, recarregue-a com `Ctrl+F5` uma vez.
 
-## 7. Execute os testes fictícios
+## 8. Execute os testes fictícios
 
 Abra outro PowerShell na raiz do repositório e rode:
 

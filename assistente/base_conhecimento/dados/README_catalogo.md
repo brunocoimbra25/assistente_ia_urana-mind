@@ -14,7 +14,7 @@ Campos sem confirmação permanecem vazios. Coordenadas não são estimadas. A t
 
 ## Atualização e governança
 
-O projeto ainda não possui painel administrativo. Para atualizar os dados, o autor revisa a fonte pública, altera o arquivo de seed e a data, aprova a mudança e recria a base. `update_history` registra a carga inicial de registros. Edições posteriores devem registrar entidade, identificador, ação, data, fonte e motivo. Não há edição pública dos dados.
+O painel administrativo local exige uma sessão autenticada; a navegação só aparece depois do login. Credenciais são lidas do `.env` local e a senha fica armazenada como hash com salt, nunca no código ou no Git. A tela aceita pontos turísticos, estabelecimentos, serviços públicos, eventos e fatos municipais com uma fonte HTTPS. Cada entrada começa como `pendente`, não aparece na API pública nem no RAG; o administrador precisa conferir a fonte e confirmar a publicação. `update_history` registra rascunhos e publicações. O backend deve continuar vinculado a `127.0.0.1` e não deve ser exposto à rede.
 
 ```powershell
 python -m assistente.dados.criar_catalogo
@@ -22,7 +22,7 @@ python -m assistente.dados.criar_catalogo
 
 ## Situação do conteúdo
 
-- Confirmados: fatos municipais selecionados em fonte oficial; sede e estrutura municipal; nomes de unidades de saúde listadas no CNES; registro histórico da Praia da Ponta da Maresia e de eventos de 2025.
-- Parcialmente confirmados: alguns registros de saúde têm apenas o nome confirmado; os dados cadastrais não garantem serviço disponível ou funcionamento no momento da consulta.
+- Confirmados: fatos municipais selecionados em fonte oficial; sede e estrutura municipal; 67 nomes e códigos de estabelecimentos listados no CNES; registro histórico da Praia da Ponta da Maresia e de eventos de 2025.
+- Parcialmente confirmados: os registros CNES confirmam apenas nome e código no cadastro, não endereço, telefone, horário, funcionamento atual ou disponibilidade de atendimento.
 - Pendentes e ocultos: locais, empresas e serviços listados apenas pelo autor, até que uma fonte pública independente confirme cada informação.
 - Sem dados confirmados: diretório de alimentação e comércio, coordenadas de mapa, programação futura de eventos, perfis sociais e situação atual de atrações sazonais.
