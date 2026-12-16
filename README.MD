@@ -57,7 +57,7 @@ No PowerShell, na raiz do repositório, rode os testes automatizados:
 python -m unittest discover -s assistente\testes -p 'test*.py' -v
 ```
 
-Na última execução, antes das mudanças atuais de teclado e administração, os 40 testes automatizados passaram em 3,72 segundos. Rode-os novamente depois destas mudanças. Para rodar os 15 casos de conversa, inicie o backend e o Ollama conforme [COMO_RODAR.md](assistente/COMO_RODAR.md) e siga [09_TESTES.MD](09_TESTES.MD). A regressão real mais recente continua sendo a de 15 casos: 9 passaram e 6 falharam; ainda não foi repetida após as correções porque o Ollama não estava acessível.
+Na execução de 15/12/2026, após as mudanças de teclado e administração, os 40 testes automatizados passaram em 4,747 segundos. Para rodar os 15 casos de conversa, inicie o backend e o Ollama conforme [COMO_RODAR.md](assistente/COMO_RODAR.md) e siga [09_TESTES.MD](09_TESTES.MD). A regressão real mais recente continua sendo a de 15 casos: 9 passaram e 6 falharam; ainda não foi repetida após as correções.
 
 ## Estrutura
 
@@ -77,10 +77,10 @@ Bancos SQLite gerados, `.env`, índice vetorial, dependências e modelos locais 
 
 ## Status final da revisão
 
-- **Pronto e testado antes das mudanças atuais:** backend e RAG locais; interface web; entrada por texto; transcrição local disponível; proteção de CPF antes do RAG/LLM; 40 testes automatizados passaram. HTML, JavaScript e CSS agora enviam cabeçalhos para impedir cache persistente e HTML referencia ativos com versão.
+- **Pronto e testado:** backend e RAG locais; interface web; entrada por texto; transcrição local disponível; proteção de CPF antes do RAG/LLM; 40 testes automatizados passaram em 15/12/2026. O índice local contém 106 trechos em 12 arquivos, incluindo a planilha CNES. HTML, JavaScript e CSS enviam cabeçalhos para impedir cache persistente e HTML referencia ativos com versão.
 - **Evolução do portal:** Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa (link externo para GreatSpaces), Eventos e Sobre Maués; busca e filtro local em áreas de catálogo; API FastAPI somente leitura e base SQLite gerada localmente.
 - **Dados disponíveis:** fontes associadas e data de consulta são exibidas; fatos municipais, estrutura da Prefeitura, 67 nomes e códigos listados no CNES e eventos históricos selecionados. Os registros CNES não confirmam funcionamento, endereço, telefone ou disponibilidade. Alimentação, comércio e dados ainda não verificados ficam ocultos.
-- **Parcial nesta evolução:** interface de texto/voz, atalhos de teclado e painel administrativo local implementados. O login ainda precisa ser configurado pelo script local e a área precisa de validação prática; registros ficam pendentes até revisão/publicação. Mapa com marcadores (faltam coordenadas confirmadas), fluxo formal de revisão e integração do catálogo ao RAG seguem pendentes.
+- **Parcial nesta evolução:** interface de texto/voz, atalhos de teclado e painel administrativo local implementados. O login ainda precisa ser configurado pelo script local e a área precisa de validação prática; registros ficam pendentes até revisão/publicação. Mapa com marcadores (faltam coordenadas confirmadas) e sincronização automática do catálogo SQLite com o RAG seguem pendentes; a planilha CNES aprovada já está indexada.
 - **Parcial:** na regressão real de 15 casos, 9 passaram e 6 falharam antes das correções recentes. A precisão do roteador foi 9/15; o handoff após três falhas ainda não funcionava nessa execução. Foram adicionados testes de regressão para os problemas identificados, mas os 15 casos com Ollama ainda precisam ser repetidos. A média textual histórica foi 14,083 s, com 13/15 respostas em até cinco segundos; a meta de áudio em 20 perguntas não foi comprovada.
 - **Pendente:** teste de usabilidade com participantes; validação manual de microfone, voz e animação; testes de acessibilidade em leitor de tela, teclado, zoom de 200% e viewport 360 × 640; confirmação de HTTPS antes de publicação pública.
 - **Sem produção:** não há integração com sistema municipal real. Empresas e perfis sociais continuam sem diretório validado; o assistente deve recusar informação sem fonte adequada.

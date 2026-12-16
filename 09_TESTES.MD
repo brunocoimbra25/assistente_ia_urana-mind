@@ -26,7 +26,7 @@ CT-06 e CT-07 foram aprovados pelo autor após revisão das respostas.
 
 - Bateria real: 15 casos; 9 passaram e 6 falharam.
 - Backend local com Ollama `qwen3.5:2b`; sem respostas simuladas. CT-10 testou Ollama fora do ar e CT-11, API mock fora do ar, ambos por endereço local inválido.
-- Última suíte automatizada executada antes da inclusão do teclado e da administração: `python -m unittest discover -s assistente/testes -p 'test*.py' -q` — 40 testes aprovados em 3,72 s, incluindo roteamento seguro, handoff após falhas, leitura do catálogo e cabeçalhos contra cache persistente. As mudanças mais recentes ainda precisam de uma nova execução.
+- Suíte automatizada executada em 15/12/2026 após as mudanças de teclado e administração: `python -m unittest discover -s assistente/testes -p 'test*.py' -v` — 40 testes aprovados em 4,747 s, incluindo roteamento seguro, handoff após falhas, leitura do catálogo e cabeçalhos contra cache persistente.
 - A bateria conversacional de 15 casos acima é um resultado histórico anterior às correções. Não foi repetida nesta revisão: o Ollama não estava acessível. Não interpretar os novos testes automatizados como nova aprovação dos casos conversacionais.
 - Os resultados não contêm CPF, telefone ou e-mail.
 - Primeiro caso da regressão: 181,474 s. Os serviços locais temporários foram encerrados.
