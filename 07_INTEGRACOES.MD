@@ -44,7 +44,7 @@ Os endpoints documentados do Ollama são POST /api/chat para gerar mensagem e PO
 
 Implementar **Site → Assistente → Ollama → FAQ via RAG**. Esse caminho valida a entrada e a resposta do site, a chamada local ao modelo e a recuperação de fontes antes de adicionar consultas diretas.
 
-O FAQ contém apoio sobre o próprio projeto; os fatos municipais aprovados estão em oito recortes locais de fontes oficiais. O fluxo de teste cobre esses recortes, mas não representa todos os temas da cidade.
+O FAQ contém apoio sobre o próprio projeto; os fatos municipais aprovados estão em 13 recortes locais de fontes públicas revisadas. O fluxo de teste cobre esses recortes, mas não representa todos os temas da cidade.
 
 ## Dados enviados e recebidos
 
@@ -243,7 +243,7 @@ Resposta interna de ingestão, não exibida como conteúdo factual:
 }
 ~~~
 
-O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Em 10/12/2026, o índice local foi recriado com Ollama: 11 arquivos lidos, 39 trechos indexados e oito fontes aprovadas com URL. O índice fica fora do Git e deve ser recriado após alterações nos arquivos locais; isso não atualiza automaticamente o conteúdo publicado pelas fontes.
+O ingestor grava caminho e tipo da fonte, número do trecho, situação do conteúdo, situação de aprovação, URL, data da fonte e data de importação. Em 16/12/2026, o índice local foi recriado com Ollama: 17 arquivos lidos, 117 trechos indexados e 13 fontes aprovadas com URL. O índice fica fora do Git e deve ser recriado após alterações nos arquivos locais; isso não atualiza automaticamente o conteúdo publicado pelas fontes.
 
 O comando manual `python -m assistente.backend.coletar_fontes` busca somente URLs HTTPS de domínios institucionais permitidos no registro aprovado. Ele não envia perguntas, áudios, histórico ou outros dados do usuário. O coletor compara o SHA-256 recebido com `sha256_aprovado`; somente um conteúdo novo ou alterado gera cópia pendente. O texto extraído fica em `assistente/base_conhecimento/pendentes/`, pasta ignorada pelo Git e fora das pastas lidas pelo ingestor. Cada mudança exige revisão do autor; nenhuma fonte é aprovada ou indexada automaticamente. Depois da aprovação, o resumo deve ser parafraseado, manter URL e data da fonte, atualizar o hash aprovado, ser incluído nos arquivos ativos e só então reindexado.
 
@@ -290,20 +290,20 @@ O conector da API tenta uma vez adicional após HTTP 500, 502, 503, 504 ou 429. 
 | Microfone local → Assistente /transcribe → Whisper.cpp | Testada | Whisper.cpp v1.9.6 e modelo multilíngue base instalados localmente. Endpoint testado com fala sintética; permissão de microfone e fala real em português ainda precisam de teste manual. |
 | Resposta do assistente → voz pt-BR local do navegador | Implementada, validação manual pendente | Web Speech API seleciona somente voz marcada como local e pt-BR; animação acompanha fala. Se não houver voz compatível, mantém texto e informa indisponibilidade. O navegador isolado de teste não alcançou o servidor local, então a voz e a animação não foram verificadas visualmente. |
 | Assistente → Ollama /api/chat | Testada localmente | `qwen3.5:2b` e `qwen3.5:0.8b` foram comparados localmente; perguntas e respostas não foram gravadas em arquivo. Os resultados medidos estão em `assistente/testes/medir_desempenho_local.py` e nesta documentação. |
-| Ingestão → Ollama /api/embed | Testada localmente | Em 15/12/2026, `nomic-embed-text-v2-moe` criou embeddings para 106 trechos de 12 arquivos, incluindo os 67 registros CNES da planilha. |
-| RAG → Chroma | Índice local atualizado | Coleção `maues_conhecimento` reconstruída em 15/12/2026 com 106 trechos; verificação confirmou 67 trechos da planilha CNES. O índice permanece fora do Git e deve ser recriado após alterações nos arquivos de conhecimento. |
+| Ingestão → Ollama /api/embed | Testada localmente | Em 16/12/2026, `nomic-embed-text-v2-moe` criou embeddings para 117 trechos de 17 arquivos, incluindo 67 registros CNES e as novas fontes sobre lendas. |
+| RAG → Chroma | Índice local atualizado | Coleção `maues_conhecimento` reconstruída em 16/12/2026 com 117 trechos e 13 fontes aprovadas com URL. O índice permanece fora do Git e deve ser recriado após alterações nos arquivos de conhecimento. |
 | Roteador → SQLite | Testada | Conector de somente leitura verificado com registro fictício. |
 | Roteador → API mock | Testada | Rota local e conector verificados; testes cobrem sucesso, 404 e 5xx com respostas simuladas. |
 | Roteador → CSV | Testada | Conector verificado com dados fictícios. |
 | Administrador local → catálogo SQLite | Implementada; configuração/uso pendentes | O painel guarda novos registros como pendentes, exige uma fonte HTTPS e confirmação do administrador para publicar. A configuração do hash local e a validação prática ainda não foram feitas nesta revisão. |
 | Ingestor → PDF | Testada | Extração de texto verificada no PDF de demonstração; teste de recuperação usa conteúdo fictício. |
 | Ingestor → FAQ | Testada | Leitura e recuperação verificadas com FAQ fictícia. |
-| Suíte automatizada | Testada em 15/12/2026 | 40 testes passaram em 4,747 s após as mudanças de teclado e administração. A regressão real dos 15 casos teve 9 aprovados e 6 falhas; ver [09_TESTES.MD](09_TESTES.MD). |
-| Conteúdo de fontes públicas oficiais | Curado, aprovado e indexado | Oito recortes locais com URLs oficiais e data/ano de referência. A cópia não é busca em tempo real. Empresas e perfis sociais continuam sem diretório validado. |
-| Regressão conversacional | Executada em 14/12/2026 | 15 casos reais no backend local: 9 passaram e 6 falharam. Detalhes e respostas em [09_TESTES.MD](09_TESTES.MD). |
+| Suíte automatizada | Testada em 16/12/2026 | 42 testes passaram em 3,780 s. A bateria conversacional passou em 15/15 casos; ver [09_TESTES.MD](09_TESTES.MD). |
+| Conteúdo de fontes públicas oficiais | Curado, aprovado e indexado | 13 recortes locais com URLs oficiais e data/ano de referência. A cópia não é busca em tempo real. Empresas e perfis sociais continuam sem diretório validado. |
+| Regressão conversacional | Executada em 16/12/2026 | 15 casos no backend local: 15 passaram. CT-10 simulou Ollama indisponível em backend isolado; CT-11 simulou API indisponível, com resposta sustentada no catálogo local. |
 | Coletor de atualizações públicas | Implementado; revisão manual | Executado em 10/12/2026. Seis fontes foram extraídas e os dados A–F foram aprovados, resumidos e incorporados à base; duas páginas do IBGE responderam HTTP 403. O índice foi reconstruído com 39 trechos. As cópias brutas permanecem em pasta local ignorada e nunca são lidas pelo RAG. |
-| Desempenho RAG + LLM | Medido; meta não atingida | Com `qwen3.5:2b` e respostas diretas locais para três perguntas exatas, média 5,59 s, P90 10,62 s e 8/20 até 5 s; 20/20 respostas trouxeram metadados de fontes. O cronômetro termina na resposta do backend, sem medir o início do áudio. A revisão manual da última rodada marcou 10/10 respostas corretas. |
+| Desempenho textual | Medido; meta de voz não comprovada | Em 16/12/2026, 20 respostas textuais do backend tiveram média 0,006 s, P90 0,008 s, 20/20 até 5 s e fonte em 20/20. Dez perguntas distintas foram conferidas manualmente. O cronômetro não mede início do áudio; a meta de resposta falada segue sem comprovação. |
 | Teste de usabilidade com participantes | Pendente | O roteiro anônimo está pronto; ainda é necessário aplicar com cinco pessoas reais e registrar resultados sem identificá-las. |
 | API externa ou sistema municipal real | Planejada | Nenhum serviço real está conectado. Depende de autorização, acesso e nova revisão de privacidade. |
 
-Estado atualizado em 14/12/2026. Nenhuma integração está em produção. A validação manual de microfone, voz de saída, animação e a meta de latência falada continuam pendentes; a regressão conversacional revelou seis falhas. O teste com participantes ainda não ocorreu.
+Estado atualizado em 16/12/2026. Nenhuma integração está em produção; o site roda localmente. A regressão automatizada e conversacional passou, mas a validação de voz de saída não foi possível porque o navegador não tinha voz local pt-BR. Microfone real, animação, acessibilidade manual e teste com participantes continuam pendentes.

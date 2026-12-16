@@ -98,8 +98,9 @@ class FakeEmbedding:
 class FakeLLM:
     model = "fake-test-only"
 
-    def __init__(self, fail=False):
+    def __init__(self, fail=False, content="Resposta fictícia baseada no trecho de teste."):
         self.fail = fail
+        self.content = content
 
     async def chat(self, **_kwargs):
         if self.fail:
@@ -107,7 +108,7 @@ class FakeLLM:
         return {
             "message": {
                 "role": "assistant",
-                "content": "Resposta fictícia baseada no trecho de teste.",
+                "content": self.content,
             }
         }
 
@@ -136,6 +137,24 @@ def make_router(
 
 
 class SourceSuccessTests(unittest.TestCase):
+    def test_respostas_diretas_para_fatos_com_fonte_aprovada(self):
+        router = make_router()
+        cases = (
+            ("Onde fica Maués no estado do Amazonas?", "parte leste", "sema_historia.md"),
+            ("Quando Luséa foi elevada à categoria de vila?", "1833", "sema_historia.md"),
+            ("Em que ano a sede de Maués foi elevada à categoria de cidade?", "1896", "sema_historia.md"),
+            ("Qual foi o valor da produção de guaraná de Maués em 2025?", "20,745 milhões", "ibge_guarana.md"),
+        )
+        for question, answer_part, source_name in cases:
+            with self.subTest(question=question):
+                result = asyncio.run(router.handle(question))
+                self.assertIn(answer_part.casefold(), result.texto.casefold())
+                self.assertTrue(any(source_name in item.get("origem_local", "") for item in result.fontes))
+
+        mayor = asyncio.run(router.handle("Quem aparece como prefeita na estrutura da Prefeitura de Maués?"))
+        self.assertIn("como prefeita", mayor.texto.casefold())
+        self.assertTrue(any("prefeitura_estrutura.md" in item.get("origem_local", "") for item in mayor.fontes))
+
     def test_pergunta_sobre_escopo_lista_temas_e_fonte_faq(self):
         result = asyncio.run(make_router().handle("Sobre quais temas posso perguntar ao Urana Mind?"))
         self.assertEqual(result.intent, "consultar_informacao_maues")
@@ -180,9 +199,9 @@ class SourceSuccessTests(unittest.TestCase):
         self.assertIn("Ouvidoria Municipal de Maués", result.texto)
         self.assertEqual(len(result.fontes), 2)
 
-    def test_oito_fontes_oficiais_marcadas_e_presentes_na_base(self):
+    def test_fontes_oficiais_aprovadas_e_presentes_na_base(self):
         approved = ingest_rag.load_approved_sources()
-        self.assertEqual(len(approved), 8)
+        self.assertEqual(len(approved), 13)
         for relative_path, metadata in approved.items():
             with self.subTest(source=relative_path):
                 self.assertTrue((ingest_rag.BASE_DIR / relative_path).is_file())
@@ -190,7 +209,7 @@ class SourceSuccessTests(unittest.TestCase):
                 self.assertTrue(metadata["data_fonte"])
         chunks, _ = ingest_rag.collect_chunks()
         approved_chunks = [chunk for chunk in chunks if chunk.source_path in approved]
-        self.assertGreaterEqual(len(approved_chunks), 8)
+        self.assertGreaterEqual(len(approved_chunks), len(approved))
         self.assertTrue(any("61.204" in chunk.text for chunk in approved_chunks))
         self.assertTrue(any("20,745" in chunk.text for chunk in approved_chunks))
 
@@ -208,10 +227,7 @@ class SourceSuccessTests(unittest.TestCase):
         self.assertEqual((amount, year), (None, None))
 
     def test_pergunta_sobre_narrativas_culturais_nao_vira_fato_historico(self):
-        fake_text = (
-            "O documento registra narrativas distintas sobre a origem do fruto. "
-            "As narrativas têm origens e versões diferentes."
-        )
+        fake_text = "O documento registra narrativas. São versões distintas, com origens e enredos diferentes."
         approved = {
             "faq/fontes/sema_mitos_cultura.md": {
                 "url": "https://example.invalid/narrativas",
@@ -232,10 +248,7 @@ class SourceSuccessTests(unittest.TestCase):
         self.assertIn("example.invalid/narrativas", result.fontes[0]["url"])
 
     def test_pergunta_sobre_lenda_e_mito_sateremaw_usa_resposta_fundamentada(self):
-        fake_text = (
-            "O plano registra narrativas distintas sobre o fruto. "
-            "As narrativas têm origens e versões diferentes."
-        )
+        fake_text = "O plano registra narrativas. São versões distintas, com origens e enredos diferentes."
         approved = {
             "faq/fontes/sema_mitos_cultura.md": {
                 "url": "https://example.invalid/narrativas",
@@ -490,6 +503,28 @@ class FailureAndFallbackTests(unittest.TestCase):
         result = asyncio.run(router.handle("Conteúdo sobre a história de Maués"))
         self.assertEqual(result.intent, "llm_indisponivel")
         self.assertIn("Tive um problema", result.texto)
+
+    def test_recusa_por_falta_de_evidencia_escala_ate_handoff(self):
+        chunk = RetrievedChunk(
+            text="Trecho fictício que não contém o horário solicitado.",
+            metadata={
+                "source_path": "faq/teste.md",
+                "source_url": "https://example.invalid/teste",
+            },
+        )
+        router = make_router(
+            chunks=[chunk],
+            llm=FakeLLM(content="Não consegui confirmar com as fontes disponíveis."),
+        )
+        state = ConversationState()
+        first = asyncio.run(router.handle("Qual o horário de uma loja fictícia?", state))
+        second = asyncio.run(router.handle("Qual o horário de uma loja fictícia?", state))
+        third = asyncio.run(router.handle("Qual o horário de uma loja fictícia?", state))
+        self.assertEqual(first.intent, "contexto_insuficiente")
+        self.assertEqual(second.intent, "contexto_insuficiente")
+        self.assertTrue(third.handoff)
+        self.assertEqual(third.intent, "falar_com_humano")
+        self.assertTrue(third.fontes)
 
     def test_assunto_fora_do_escopo(self):
         result = asyncio.run(make_router().handle("Me indique um remédio."))

@@ -100,8 +100,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_frontend_envia_cabecalhos_para_nao_reutilizar_arquivos_antigos(self):
         html = self.client.get("/").text
-        self.assertIn("styles.css?v=20261215-admin1", html)
-        self.assertIn("app.js?v=20261215-admin1", html)
+        self.assertRegex(html, r"styles\.css\?v=\d{8}-[a-z0-9]+")
+        self.assertRegex(html, r"app\.js\?v=\d{8}-[a-z0-9]+")
         for path in ("/", "/index.html", "/app.js", "/styles.css"):
             with self.subTest(path=path):
                 response = self.client.get(path)

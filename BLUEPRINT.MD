@@ -62,7 +62,7 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 - A pessoa pode usar respostas rápidas, texto livre e voz quando o navegador permitir.
 - Todas as respostas são exibidas em texto; a leitura local por voz é opcional. Enter envia e Shift+Enter insere outra linha.
 - A interface mostra limites, fontes, estado de consulta, correção “Não era isso?” e menu fixo para início e canais públicos.
-- A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa, Eventos e Sobre Maués.
+- A navegação inclui Início, Assistente IA, Conheça Maués, Lendas e narrativas, Alimentação, Comércio, Saúde, Serviços públicos, Mapa, Eventos e Sobre Maués.
 - A aba administrativa foi implementada para login local; a configuração das credenciais e validação prática ainda estão pendentes. Dados novos começam como rascunhos privados até revisão da fonte e publicação.
 - Busca e filtros consultam uma API FastAPI somente leitura; cartões indicam fonte e data, enquanto registros pendentes ficam ocultos.
 - Alimentação e comércio estão sem listagens confirmadas; o mapa aguarda coordenadas. A governança do catálogo está em [README_catalogo.md](assistente/base_conhecimento/dados/README_catalogo.md).
@@ -79,19 +79,19 @@ Voz de entrada → Whisper.cpp local; voz de saída → navegador, se houver voz
 
 ## 9. Status atual
 
-Na regressão conversacional histórica de 14/12/2026, 9/15 casos passaram e 6/15 falharam; não foi repetida após as correções porque o Ollama estava indisponível. Na revisão atual, 40 testes automatizados passaram em 3,72 s. A precisão e latência conversacionais após as correções, a meta de fala, o teste com participantes e a validação manual da voz/animação continuam sem comprovação. Veja [09_TESTES.MD](09_TESTES.MD), [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
+Em 16/12/2026, 42 testes automatizados passaram em 3,780 s e os 15 casos conversacionais passaram. O benchmark mediu 20/20 respostas textuais em até cinco segundos; isso não mede o início da fala. Voz pt-BR, microfone físico, teclado completo, acessibilidade manual e usabilidade com participantes ainda precisam de validação. O site foi conferido localmente em Chrome e permanece em `http://127.0.0.1:8000/`. Consulte [09_TESTES.MD](09_TESTES.MD), [README.MD](README.MD) e [07_INTEGRACOES.MD](07_INTEGRACOES.MD).
 
 | Requisito Must | Status atual |
 |---|---|
-| RF-01 — Perguntas por voz ou texto | Parcial: texto testado; transcrição local testada com áudio sintético; microfone real precisa de validação manual. |
-| RF-02 — Texto, voz local e animação | Parcial: interface mantém o texto e implementa áudio/animação; validação manual no navegador pendente. |
-| RF-03 — Informações nos temas definidos sobre Maués | Parcial: oito recortes oficiais aprovados; empresas e perfis sociais não têm diretório validado. |
-| RF-04 — Consulta, citação e paráfrase de fontes aprovadas | Testada: RAG local recuperou metadados de fonte em 20/20 respostas; a base não cobre todos os temas. |
-| RF-05 — Informar quando não há suporte | Parcial: fallback em níveis e canais após três falhas têm cobertura unitária nova; repetição real pelo endpoint e conversa Ollama pendentes. |
-| RF-06 — Não pedir nem armazenar dados pessoais ou conversas | Proteção de CPF aplicada antes de RAG/LLM; CT-12 passou e testes confirmam que os conectores não são chamados. |
+| RF-01 — Perguntas por voz ou texto | Parcial: texto passou nos casos; transcrição testada com áudio sintético. Microfone real ainda não validado. |
+| RF-02 — Texto, voz local e animação | Parcial: texto e resposta visual funcionam; Chrome informou que não tinha voz local pt-BR. Áudio e sincronização da animação não foram demonstrados. |
+| RF-03 — Informações nos temas definidos sobre Maués | Parcial: 13 fontes públicas aprovadas e casos de informação passaram; empresas e perfis sociais continuam sem diretório validado. |
+| RF-04 — Consulta, citação e paráfrase de fontes aprovadas | Testada: benchmark teve fonte em 20/20 respostas textuais e 10 perguntas distintas foram conferidas manualmente; cobertura ainda é limitada. |
+| RF-05 — Informar quando não há suporte | Testada: CT-13 percorreu três níveis e apresentou canais públicos/handoff na terceira falha. |
+| RF-06 — Não pedir nem armazenar dados pessoais ou conversas | Testada nos casos e na suíte: CT-12 passou; CPF dos resultados está anonimizado. |
 | RF-07 — Limite de dez perguntas em quatro horas | Implementado e coberto por testes de limite e janela temporária. |
-| RF-08 — Não dar aconselhamento médico, jurídico ou financeiro | Implementado e coberto pela suíte de 40 testes; nova regressão conversacional pendente. |
-| RNF-02 — Uso no celular | Parcial: frontend responsivo e capturas em 520 × 1040 px; teste em 360 × 640 px pendente. |
+| RF-08 — Não dar aconselhamento médico, jurídico ou financeiro | CT-08/09 e suíte automatizada passaram. |
+| RNF-02 — Uso no celular | Parcial: layout responsivo e capturas disponíveis; aparelho e viewport 360 × 640 px ainda não validados manualmente. |
 | RNF-03 — Português simples | Parcial: interface e persona usam português simples; revisão de dez respostas ainda não registrada. |
 | RNF-04 — Acesso local e HTTPS público | Parcial: guia inicia em `127.0.0.1`; HTTPS de publicação pública não foi validado aqui. |
 | RNF-05 — Texto equivalente ao áudio | Parcial: o texto fica visível; voz local e sincronização ainda precisam de validação manual. |

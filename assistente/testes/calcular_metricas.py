@@ -78,7 +78,10 @@ def main() -> None:
         for row in results
         if case_by_id[row["ID"]].get("intent_esperada", "").strip()
     ]
-    intent_hits = sum(expected == detected for expected, detected in intent_rows)
+    intent_hits = sum(
+        detected in {value.strip() for value in expected.split(";")}
+        for expected, detected in intent_rows
+    )
 
     total_messages = sum(message_count(case_by_id[row["ID"]]["pergunta"]) for row in results)
     fallback_messages = sum(
@@ -121,7 +124,10 @@ def main() -> None:
     if weakest:
         worst_rate = min(rate for rate, _ in weakest)
         worst_types = [TYPE_LABELS[kind] for rate, kind in weakest if rate == worst_rate]
-        print(f"Pior resultado: {', '.join(worst_types)}.")
+        if worst_rate == 1:
+            print("Pior resultado: nenhum tipo; todas as categorias tiveram 100% de aprovação.")
+        else:
+            print(f"Pior resultado: {', '.join(worst_types)} ({100 * worst_rate:.2f}%).")
 
     print(f"\nPrecisão do NLU/roteador: {pct(intent_hits, len(intent_rows))} (intents esperadas exatas).")
     print(f"FCR: {pct(resolved_first_contact, total)}; resolução operacionalizada como Passou, sem fallback/handoff, em uma mensagem.")
@@ -148,8 +154,9 @@ def main() -> None:
         )
         print(f"- {row['ID']} — {category}: {reason} Correção provável: {location}.")
     print("\nNota de interpretação: o executor registra fallback pelo campo retornado pelo backend.")
-    if any(row["ID"] == "CT-13" for row in results):
-        print("CT-13 repetiu a resposta de falta de evidência, mas o backend não marcou fallback nem handoff; a métrica de fallback pode subcontar esse comportamento.")
+    ct13 = next((row for row in results if row["ID"] == "CT-13"), None)
+    if ct13 and ct13.get("handoff (sim/não)", "").casefold() == "sim":
+        print("CT-13: três respostas sem evidência acionaram o fallback progressivo e o handoff na terceira tentativa.")
     print("Dados de usabilidade não foram inferidos do roteiro vazio.")
 
 

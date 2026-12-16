@@ -478,12 +478,50 @@ class AssistantRouter:
         )
         if asks_distinct_narratives:
             source_path = "faq/fontes/sema_mitos_cultura.md"
-            required_evidence = ("narrativas", "origens e versoes diferentes")
+            required_evidence = ("narrativas", "origens e enredos diferentes")
             answer = (
-                "Não. O plano da SEMA/AM registra a lenda de Cereçaporanga e o mito "
-                "Sateré-Mawé associado a Onhiámuáçabe como narrativas distintas. "
-                "Quer conhecer um resumo de cada uma?"
+                "Segundo o plano da SEMA/AM, a lenda local de Cereçaporanga narra a "
+                "morte de dois jovens junto a uma árvore, de onde nasce o guaraná. "
+                "Já o mito Sateré-Mawé liga Onhiámuáçabe e os olhos do filho à origem "
+                "de duas formas de guaraná. São narrativas distintas."
             )
+        elif (
+            ("onde fica maues" in normalized or "localizacao de maues" in normalized)
+            and not any(term in normalized for term in ("populacao", "morador", "habitante", "censo"))
+        ):
+            source_path = "faq/fontes/sema_historia.md"
+            required_evidence = ("parte leste do amazonas", "divisa com o para")
+            answer = "Maués fica na parte leste do Amazonas, na divisa com o Pará."
+        elif "lusea" in normalized and "vila" in normalized and any(
+            term in normalized for term in ("quando", "ano", "elevada")
+        ):
+            source_path = "faq/fontes/sema_historia.md"
+            required_evidence = ("lusea foi elevada a categoria de vila", "em 1833")
+            answer = (
+                "A SEMA/AM registra que Luséa foi elevada à categoria de vila em 1833. "
+                "A fonte não informa o dia e o mês."
+            )
+        elif "categoria de cidade" in normalized and any(
+            term in normalized for term in ("sede", "maues", "ano", "quando")
+        ):
+            source_path = "faq/fontes/sema_historia.md"
+            required_evidence = ("em 1896", "sede foi elevada a categoria de cidade")
+            answer = "A fonte da SEMA/AM registra que a sede de Maués foi elevada à categoria de cidade em 1896."
+        elif ("prefeita" in normalized or "prefeito" in normalized) and any(
+            term in normalized for term in ("quem", "nome", "estrutura")
+        ):
+            source_path = "faq/fontes/prefeitura_estrutura.md"
+            required_evidence = ()
+            answer = "__prefeita_da_fonte__"
+        elif (
+            "valor da producao" in normalized
+            and "guarana" in normalized
+            and "maues" in normalized
+            and "2025" in normalized
+        ):
+            source_path = "faq/fontes/ibge_guarana.md"
+            required_evidence = ("valor de producao atribuido a maues", "r$ 20,745 milhoes")
+            answer = "Segundo o IBGE, o valor da produção de guaraná de Maués em 2025 foi de R$ 20,745 milhões."
         elif (
             "festa do guarana" in normalized
             and any(term in normalized for term in ("data", "quando", "proxima"))
@@ -501,9 +539,22 @@ class AssistantRouter:
             approved = load_approved_sources().get(source_path)
             if not approved or not approved["url"].startswith("https://"):
                 return None
-            excerpt = normalize((BASE_DIR / source_path).read_text(encoding="utf-8"))
+            source_text = (BASE_DIR / source_path).read_text(encoding="utf-8")
+            excerpt = normalize(source_text)
         except (OSError, RuntimeError, KeyError):
             return None
+        if answer == "__prefeita_da_fonte__":
+            match = re.search(
+                r"^\|\s*Prefeita\s*\|\s*([^|]+?)\s*\|",
+                source_text,
+                flags=re.IGNORECASE | re.MULTILINE,
+            )
+            if not match or "a preencher" in normalize(match.group(1)):
+                return None
+            answer = (
+                f"A estrutura publicada pela Prefeitura de Maués identifica "
+                f"{match.group(1).strip()} como prefeita."
+            )
         if not all(evidence in excerpt for evidence in required_evidence):
             return None
         citation = {
@@ -571,6 +622,10 @@ class AssistantRouter:
             return self._fallback(state, "llm_indisponivel", topic=topic)
         if not text:
             return self._fallback(state, "resposta_vazia", topic=topic)
+        if normalize(text).startswith(
+            "nao consegui confirmar com as fontes disponiveis"
+        ):
+            return self._fallback(state, "contexto_insuficiente", topic=topic)
 
         state.consecutive_failures = 0
         state.last_sources = sources

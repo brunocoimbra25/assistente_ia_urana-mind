@@ -78,7 +78,7 @@ ollama list
 .\assistente\.venv\Scripts\python.exe -m assistente.backend.ingest_rag
 ```
 
-O script recria a coleção local do Chroma. Execute-o novamente depois de alterar fontes já aprovadas. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém oito recortes locais de fontes públicas revisadas, com URL e referência temporal. A coleta de atualizações é manual e exige revisão; o conteúdo nunca é aprovado ou indexado automaticamente.
+O script recria a coleção local do Chroma. Execute-o novamente depois de alterar fontes já aprovadas. O arquivo `assistente/base_conhecimento/fontes_aprovadas.json` contém 13 recortes locais de fontes públicas revisadas, com URL e referência temporal. A coleta de atualizações é manual e exige revisão; o conteúdo nunca é aprovado ou indexado automaticamente.
 
 Crie também o catálogo estruturado, usado pelas páginas de busca do portal:
 

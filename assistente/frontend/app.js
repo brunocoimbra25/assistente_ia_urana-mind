@@ -429,6 +429,7 @@ const sections = {
     icon: "⌖",
   },
   events: { title: "Eventos", description: "Consulte registros com referência de edição. Datas futuras só aparecem quando houver anúncio confirmado.", categories: ["Eventos"], icon: "✺" },
+  legends: { title: "Lendas e narrativas", description: "Conheça versões das narrativas associadas a Maués, com contexto, fontes e lacunas identificadas.", categories: [], icon: "❖" },
   about: { title: "Sobre Maués", description: "Informações municipais acompanhadas de fonte e ano de referência.", categories: [], icon: "ⓘ" },
   admin: { title: "Administração", description: "Rascunhos privados e informações conferidas.", categories: [], icon: "⚙" },
 };
@@ -554,6 +555,53 @@ function renderMap() {
   note.append(title, text, privacy, link); catalogResults.replaceChildren(note);
 }
 
+function makeLegendCard({ category, title, description, items = [], sourceTitle, sourceUrl }) {
+  const card = document.createElement("article"); card.className = "catalog-card";
+  const label = document.createElement("span"); label.className = "catalog-card-category"; label.textContent = category;
+  const heading = document.createElement("h3"); heading.textContent = title;
+  const summary = document.createElement("p"); summary.textContent = description;
+  card.append(label, heading, summary);
+  if (items.length) {
+    const list = document.createElement("ul"); list.className = "catalog-details";
+    items.forEach((item) => { const row = document.createElement("li"); row.textContent = item; list.append(row); });
+    card.append(list);
+  }
+  const source = document.createElement("p"); source.className = "catalog-source";
+  source.append(document.createTextNode(`Fonte: ${sourceTitle} `));
+  const link = document.createElement("a"); link.href = sourceUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer"; link.textContent = "Abrir fonte";
+  source.append(link); card.append(source);
+  return card;
+}
+
+function renderLegends() {
+  directoryTools.hidden = true; categoryList.hidden = true; catalogEmpty.hidden = true;
+  catalogResults.replaceChildren();
+  const note = document.createElement("div"); note.className = "map-empty";
+  const title = document.createElement("h3"); title.textContent = "Narrativas com versões e contextos próprios";
+  const text = document.createElement("p"); text.textContent = "Mitos e lendas podem ter versões diferentes. Os resumos abaixo identificam a fonte e não são relatos históricos comprovados. Quando a fonte registra apenas o título, a Urana Mind não inventa o enredo.";
+  const ask = document.createElement("button"); ask.type = "button"; ask.className = "primary-action"; ask.textContent = "Perguntar à Urana Mind";
+  ask.addEventListener("click", () => { setSection("assistant"); input.value = "Conte uma lenda de Maués e identifique a fonte."; input.focus(); });
+  note.append(title, text, ask); catalogResults.append(note);
+
+  const sourceSema = "https://www.sema.am.gov.br/wp-content/uploads/2024/04/Plano-de-Gestao-Floresta-Estadual-de-Maues.pdf#page=86";
+  const sourceUea = "https://ppgla.uea.edu.br/wp-content/uploads/2021/06/Narrativas-Satere-Mawe-oralidade-e-dramatizacao.pdf";
+  const sourcePlan = "https://snc.cultura.gov.br/media/3919/docs/planocultura/plano_municipal_de_cultura_-_publicado.pdf#page=10";
+  const sourceAnselmo = "https://museuvirt.com.br/culturamemoria.pdf#page=133";
+  const sourceAca = "https://aca.org.br/historias-e-lendas-amazonicas-194-papagaio-falante-satere-mawe/";
+  const sourceIsa = "https://pib.socioambiental.org/pt/Povo:Sater%C3%A9_Maw%C3%A9";
+  const cards = [
+    { category: "MITO SATERÉ-MAWÉ", title: "Origem do guaraná", description: "Na versão registrada pela SEMA, Onhiámuáçabe é conhecedora das plantas. Depois que seu filho é morto, a narrativa associa os olhos do menino ao surgimento do guaraná e a origem Sateré-Mawé. É uma narrativa cultural, não um fato histórico.", sourceTitle: "SEMA/AM — Plano de Gestão da Floresta Estadual de Maués", sourceUrl: sourceSema },
+    { category: "LENDA LOCAL", title: "Cereçaporanga", description: "Uma jovem se apaixona por um guerreiro de um povo rival. Na lenda descrita pela fonte, os dois morrem junto a uma árvore e ali nasce o guaraná. O plano a distingue do mito Sateré-Mawé e registra sua encenação na Festa do Guaraná.", sourceTitle: "SEMA/AM — Plano de Gestão da Floresta Estadual de Maués", sourceUrl: sourceSema },
+    { category: "ENCENAÇÃO REGISTRADA", title: "Versão Curumim", description: "O Plano Municipal de Cultura registra uma encenação inspirada em texto de Simão Assayag, mas não reproduz o enredo integral. Por isso, esta página confirma a existência da versão, sem completar a história por suposição.", sourceTitle: "Plano Municipal de Cultura de Maués", sourceUrl: sourcePlan },
+    { category: "NARRATIVA ORAL DE MAUÉS", title: "Anselmo e a Cobra Grande", description: "O estudo acadêmico reúne versões em que Anselmo desaparece durante uma pescaria ou travessia no rio Maués-Açu. Alguns relatos o associam a um encantado e à Cobra Grande. Os detalhes variam conforme quem narra.", sourceTitle: "Lino e Ferreira — estudo sobre Anselmo em Maués", sourceUrl: sourceAnselmo },
+    { category: "VERSÃO DRAMATIZADA", title: "Mito do guaraná na pesquisa da UEA", description: "A dissertação de Dilce Pio Nascimento analisa uma dramatização baseada em narrativas Sateré-Mawé registradas por Henrique Uggé. A pesquisa explica que a apresentação inclui escolhas de encenação; não é transcrição literal nem versão única da tradição.", sourceTitle: "UEA — Narrativas Sateré-Mawé: oralidade e dramatização", sourceUrl: sourceUea },
+    { category: "TÍTULOS REGISTRADOS, SEM ENREDO COMPLETO", title: "Outras narrativas Sateré-Mawé", description: "O Plano de Gestão lista os títulos abaixo, mas as páginas consultadas não apresentam os enredos completos. A assistente informa essa lacuna e não os completa com outras lendas.", items: ["História da Nossa Origem", "A Origem da Tucandeira", "Watyama Sa’awy", "A História do Inambú-relógio", "O Primeiro Fogo", "O Sapo Magka’i", "História da Mulher de Parto", "O Homem e os Dois Cachorros", "História da Raposa", "A Mulher que Tinha um Filho Sanguessuga", "História da Ariramba e a Mucura", "A Lenda do Puratíg", "A Lenda da Mandioca", "História do Gavião Real", "História da Origem do Campo da Dança da Tucandeira", "História do Honorato Cobra-Grande"], sourceTitle: "SEMA/AM — Plano de Gestão da Floresta Estadual de Maués", sourceUrl: sourceSema },
+    { category: "CONTEXTO CULTURAL — NÃO É UMA LENDA INDEPENDENTE", title: "Papagaio Falante e o nome Mawé", description: "Um artigo da Associação Comercial do Amazonas usa ‘Papagaio Falante’ ao tratar de identidade Sateré-Mawé e da Tucandeira. O Instituto Socioambiental apresenta outra formulação para o nome Mawé. As fontes devem ser citadas separadamente; não há uma tradução única a afirmar aqui.", sourceTitle: "Associação Comercial do Amazonas", sourceUrl: sourceAca },
+    { category: "CONTEXTO CULTURAL", title: "Outra fonte sobre o nome Mawé", description: "O Instituto Socioambiental apresenta ‘papagaio inteligente e curioso’ como significado de Mawé e ‘lagarta de fogo’ para Sateré. A formulação difere da usada no artigo ‘Papagaio Falante’; atribua cada versão à fonte correspondente.", sourceTitle: "Instituto Socioambiental — Povos Indígenas no Brasil", sourceUrl: sourceIsa },
+  ];
+  cards.forEach((card) => catalogResults.append(makeLegendCard(card)));
+}
+
 directorySearch.addEventListener("input", () => {
   clearTimeout(catalogTimer); catalogTimer = setTimeout(() => { const current = sectionLinks.find((link) => link.classList.contains("is-active"))?.dataset.section; if (current) void loadCatalog(current); }, 180);
 });
@@ -561,6 +609,8 @@ categoryFilter.addEventListener("change", () => { const current = sectionLinks.f
 
 function setSection(sectionId) {
   const section = sections[sectionId] || sections.assistant;
+  const routeName = sectionId === "assistant" ? "assistente" : sectionId;
+  if (window.location.hash !== `#${routeName}`) history.replaceState(null, "", `#${routeName}`);
   directorySearch.value = "";
   categoryFilter.replaceChildren(new Option("Todas as categorias", ""));
   pageTitle.textContent = section.title;
@@ -590,6 +640,7 @@ function setSection(sectionId) {
     if (sectionId === "home") renderHome();
     else if (sectionId === "about") void renderFacts();
     else if (sectionId === "map") renderMap();
+    else if (sectionId === "legends") renderLegends();
     else void loadCatalog(sectionId);
   }
   if (sectionId === "admin") void loadAdminWorkspace();
@@ -799,4 +850,7 @@ if (captureMode === "fluxo" || captureMode === "captura-fluxo") {
   );
   addPublicChannels(false);
 }
-if (!captureMode) setSection(window.location.hash === "#admin" ? "admin" : "home");
+if (!["fluxo", "captura-fluxo", "handoff", "captura-handoff"].includes(captureMode)) {
+  const route = captureMode === "assistente" ? "assistant" : captureMode;
+  setSection(sections[route] ? route : "home");
+}

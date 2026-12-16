@@ -25,7 +25,7 @@ As possíveis sensações abaixo são hipóteses de design, não resultados de p
 
 ## Telas e link do protótipo
 
-O protótipo funcional está em `assistente/frontend/`; não há link do Figma. A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa de Maués, Eventos e Sobre Maués. Os diretórios consultam a API local e mostram fonte/data; registros pendentes não são exibidos. Alimentação e comércio ainda não têm listagens confirmadas. As capturas existentes são anteriores a este portal e precisam ser regeneradas. Nas telas de fluxo e handoff, as mensagens são simuladas; não são respostas do Ollama nem dados novos sobre Maués.
+O protótipo funcional está em `assistente/frontend/`; não há link do Figma. A navegação inclui Início, Assistente IA, Conheça Maués, Alimentação, Comércio, Saúde, Serviços públicos, Mapa de Maués, Eventos, Lendas e narrativas e Sobre Maués. A área de lendas apresenta resumos atribuídos às fontes, separa versões e identifica títulos cujo enredo completo não foi localizado. Os diretórios consultam a API local e mostram fonte/data; registros pendentes não são exibidos. Alimentação e comércio ainda não têm listagens confirmadas. As capturas existentes em `docs/telas/` mostram o fluxo da assistente; as mensagens de conversa e handoff são simuladas, não respostas reais do Ollama nem novos dados municipais.
 
 Na área Mapa de Maués há somente um link externo para a GreatSpaces. O link abre após clique, em outra aba, com `noopener`, `noreferrer` e sem referrer. O site não incorpora, consulta, copia nem salva dados da GreatSpaces; o acesso exige internet e pode pedir login. O serviço externo pode receber dados técnicos da visita ao ser aberto.
 
@@ -37,6 +37,8 @@ Na área Mapa de Maués há somente um link externo para a GreatSpaces. O link a
 | Diretórios e mapa | Navegação para as áreas, busca e filtros; fichas somente com fonte validada; o mapa não mostra marcadores sem coordenadas confirmadas. | Capturas da interface atual pendentes. |
 | Administração local | Rota de login não listada na navegação; após login, formulário de rascunho, lista de pendências, confirmação antes de publicar e saída. | Captura não criada. |
 | Portal, busca e dados locais | Página inicial com atalhos; filtro de texto/categoria; cartões com fonte e data; páginas Eventos e Sobre Maués; estados vazios de catálogo sem fatos confirmados. | Capturas da interface atual pendentes. |
+
+**Verificação no navegador em 16/12/2026:** o site local abriu no Chrome; uma pergunta textual sobre a localização de Maués recebeu resposta com fonte. A leitura por voz foi acionada, mas o navegador informou que não havia voz local pt-BR; o texto continuou visível. As capturas disponíveis são as três listadas acima, não capturas novas de todas as áreas do portal.
 
 ## Mensagens principais
 
@@ -69,7 +71,7 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 | Item | Status | Observação |
 |---|---|---|
 | Leitor de tela | a verificar | Há `aria-live` na conversa e rótulos em controles; falta testar anúncios, ordem e navegação com leitor de tela. |
-| Teclado e foco visível | a verificar | Enter envia; Shift+Enter preserva a quebra de linha. Os controles são elementos nativos; falta percorrer todas as funções por teclado e confirmar foco visível em cada estado. |
+| Teclado e foco visível | a verificar | O código prevê Enter para enviar e Shift+Enter para nova linha; a navegação completa e o foco visível em todos os estados não foram confirmados manualmente. |
 | Tempo para ler e responder | atende | As mensagens permanecem na conversa; após 5 segundos aparece uma orientação para aguardar ou tentar de novo. O limite é informado na abertura e no contador. |
 | Alternativas em texto para voz | atende | A resposta aparece em texto; a leitura por voz é complementar. A voz local depende do navegador. |
 | Zoom em 200% e fonte maior | a verificar | Há regras responsivas, mas falta validar o layout ampliado sem perda de controles ou rolagem horizontal. |
@@ -77,7 +79,7 @@ Status após a implementação. Itens sem teste manual ou medição permanecem �
 | Não depender apenas da cor | atende | A interface identifica “Urana Mind · IA” e “Você” por texto e usa posição diferente nos balões. |
 | Rótulos e alvos de toque | atende | Campo de pergunta e botões têm rótulos; controles de voz/envio, sugestões, correção, áudio e navegação têm alvos de pelo menos 44 px. |
 | Movimento reduzido | atende | O CSS já respeita `prefers-reduced-motion`; falta validar visualmente a animação nesse modo. |
-| Layout de celular | a verificar | A navegação atual foi conferida visualmente em viewport simulado de 390 × 844 px; falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
+| Layout de celular | a verificar | Há capturas de conversa em tamanho de celular; falta validar aparelho real, viewport 360 × 640 px e zoom de 200%. |
 
 ## Melhorias previstas
 

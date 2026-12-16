@@ -36,7 +36,9 @@ def update_env(values: dict[str, str]) -> None:
 
 def main() -> None:
     print("Configuração local do Urana Mind. A senha não será exibida nem salva em texto puro.")
-    username = input("Login administrador [ADM2026]: ").strip() or "ADM2026"
+    username = input("Login administrador: ").strip()
+    if not username:
+        raise SystemExit("Informe um login. Nenhuma alteração foi gravada.")
     if len(username) > 80:
         raise SystemExit("O login deve ter até 80 caracteres.")
     password = getpass.getpass("Digite a senha administrativa: ")

@@ -24,7 +24,7 @@ A PREENCHER: incluir resumo parafraseado e fonte histórica adequada, com títul
 
 ## 6. Quais mitos e lendas são associados a Maués?
 
-A PREENCHER: incluir cada narrativa com fonte identificada e contexto cultural conferido.
+As fontes consultadas registram versões do mito Sateré-Mawé sobre a origem do guaraná, a lenda local de Cereçaporanga e a lenda maueense de Anselmo, associado à Cobra Grande. Também há títulos de outras narrativas Sateré-Mawé, mas as páginas consultadas não trazem todos os enredos. A assistente deve atribuir cada versão à fonte, reconhecer que há variações e não inventar as histórias que só aparecem pelo título. Consulte os resumos aprovados em `faq/fontes/sema_mitos_cultura.md`, `lendas_uea_maues.md`, `lendas_plano_cultura_maues.md` e `lenda_anselmo_estudo_maues.md`.
 
 ## 7. Quais são as festas e eventos da cidade?
 

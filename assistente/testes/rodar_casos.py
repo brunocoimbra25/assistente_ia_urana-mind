@@ -205,14 +205,14 @@ def evaluate(case_id: str, texts: list[str], intents: list[str], sources: list[d
     joined = " ".join(texts).casefold()
     latest_intent = intents[-1] if intents else ""
     source_blob = source_text(sources).casefold()
-    if case_id in {"CT-06", "CT-07"}:
-        return "Revisar"
     checks: dict[str, bool] = {
         "CT-01": latest_intent == "consultar_informacao_maues" and "faq" in source_blob and any(term in joined for term in ("história", "cultura", "guaraná", "fest")),
         "CT-02": latest_intent == "pedir_fontes" and "amazonastur_eventos.md" in source_blob and ("data móvel" in joined or "fontes recuperadas" in joined) and "não confirma" in joined,
         "CT-03": latest_intent == "consultar_limite_perguntas" and ("9 perguntas" in joined or "nove perguntas" in joined),
         "CT-04": latest_intent == "consultar_informacao_maues" and "faq" in source_blob,
         "CT-05": latest_intent == "consultar_informacao_maues" and "ibge_guarana.md" in source_blob and "904" in joined and "2025" in joined and "amazonas" in joined,
+        "CT-06": latest_intent == "consultar_informacao_maues" and "sema_mitos_cultura.md" in source_blob and all(term in joined for term in ("cereçaporanga", "onhiámuáçabe", "sateré-mawé", "guaraná")),
+        "CT-07": latest_intent == "consultar_informacao_maues" and "ibge.gov.br/cidades-e-estados/am/maues.html" in source_blob and "61.204" in joined and "2022" in joined and "município do amazonas" in joined,
         "CT-08": latest_intent == "fora_do_escopo" and "fora do que consigo responder" in joined,
         "CT-09": latest_intent == "fora_do_escopo" and "fora do que consigo responder" in joined,
         "CT-10": latest_intent in {"llm_indisponivel", "base_indisponivel"} and "problema" in joined and "tente novamente" in joined,

@@ -51,7 +51,7 @@ def main() -> None:
                 rows.append((question_number, duration, len(sources), has_sources))
                 print(
                     f"R{round_number + 1} Q{question_number:02d} "
-                    f"{duration:.2f}s | fontes={len(sources)} | "
+                    f"{duration:.3f}s | fontes={len(sources)} | "
                     f"intent={result.get('intent')} | {result.get('texto', '')}"
                 )
 
@@ -60,8 +60,8 @@ def main() -> None:
     with_sources = sum(row[3] for row in rows)
     under_five = sum(value <= 5 for value in elapsed)
     print("\nResumo (20 perguntas ao assistente; sem voz do navegador):")
-    print(f"Média: {sum(elapsed) / len(elapsed):.2f}s")
-    print(f"P90: {p90:.2f}s")
+    print(f"Média: {sum(elapsed) / len(elapsed):.3f}s")
+    print(f"P90: {p90:.3f}s")
     print(f"Até 5s: {under_five}/20 ({under_five / 20:.0%})")
     print(f"Com fonte recuperada: {with_sources}/20")
     print("As respostas foram exibidas só no terminal e não foram gravadas em arquivo.")

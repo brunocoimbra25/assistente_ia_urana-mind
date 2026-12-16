@@ -54,6 +54,36 @@
       "data_fonte": "consulta 2026-12-10",
       "sha256_aprovado": "36457b5dec4979b9f17f15a1a603226bd035cd3349a54d1b8e3add1b2e7c2fca",
       "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/lendas_uea_maues.md",
+      "url": "https://ppgla.uea.edu.br/wp-content/uploads/2021/06/Narrativas-Satere-Mawe-oralidade-e-dramatizacao.pdf",
+      "data_fonte": "Dissertação defendida em 2013; pp. 46–49; consulta 2026-12-16",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/lendas_plano_cultura_maues.md",
+      "url": "https://snc.cultura.gov.br/media/3919/docs/planocultura/plano_municipal_de_cultura_-_publicado.pdf#page=10",
+      "data_fonte": "Plano Municipal de Cultura 2016–2026, Lei Municipal nº 261/2015; pp. 10 e 14; consulta 2026-12-16",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/lenda_anselmo_estudo_maues.md",
+      "url": "https://museuvirt.com.br/culturamemoria.pdf#page=133",
+      "data_fonte": "Capítulo de Lino e Ferreira em Cultura, Memória e Imaginário, 2024; consulta 2026-12-16",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/papagaio_falante_aca.md",
+      "url": "https://aca.org.br/historias-e-lendas-amazonicas-194-papagaio-falante-satere-mawe/",
+      "data_fonte": "Artigo publicado em 2024; consulta 2026-12-16",
+      "status": "aprovada"
+    },
+    {
+      "caminho": "faq/fontes/nome_mawe_isa.md",
+      "url": "https://pib.socioambiental.org/pt/Povo:Sater%C3%A9_Maw%C3%A9",
+      "data_fonte": "Consulta 2026-12-16; seção Nome",
+      "status": "aprovada"
     }
   ]
 }
